@@ -1,0 +1,448 @@
+<rdf:RDF
+    xmlns:dct="http://purl.org/dc/terms/"
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:pao="http://example.org/pao#"
+    xmlns:owl="http://www.w3.org/2002/07/owl#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema#" > 
+  <rdf:Description rdf:about="http://example.org/pao#ChildIdentityCard">
+    <rdfs:subClassOf rdf:resource="http://example.org/pao#IdentityDocument"/>
+    <rdfs:label xml:lang="en">Child Identity Card (KIA)</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#personReference">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://example.org/pao#Citizen"/>
+    <rdfs:label xml:lang="en">person reference</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#hasParent">
+    <owl:inverseOf rdf:resource="http://example.org/pao#hasChild"/>
+    <rdfs:range rdf:resource="http://example.org/pao#Citizen"/>
+    <rdfs:domain rdf:resource="http://example.org/pao#Citizen"/>
+    <rdfs:label xml:lang="en">has parent</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#hasFamilyMember">
+    <rdfs:range rdf:resource="http://example.org/pao#Citizen"/>
+    <rdfs:domain rdf:resource="http://example.org/pao#FamilyUnit"/>
+    <rdfs:label xml:lang="en">has family member</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#City">
+    <rdfs:subClassOf rdf:resource="http://example.org/pao#AdministrativeRegion"/>
+    <rdfs:label xml:lang="en">City</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#ParentChildRelationship">
+    <rdfs:subClassOf rdf:resource="http://example.org/pao#FamilyRelationship"/>
+    <rdfs:label xml:lang="en">Parent-Child Relationship</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#statusValidUntil">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:domain rdf:resource="http://example.org/pao#DocumentStatusAssertion"/>
+    <rdfs:label xml:lang="en">status valid until</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#sourcedFrom">
+    <rdfs:range rdf:resource="http://example.org/pao#DataProvenance"/>
+    <rdfs:domain rdf:resource="http://example.org/pao#DocumentStatusAssertion"/>
+    <rdfs:label xml:lang="en">sourced from</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#hasIdentity">
+    <rdfs:range rdf:resource="http://example.org/pao#PersonalIdentity"/>
+    <rdfs:domain rdf:resource="http://example.org/pao#Citizen"/>
+    <rdfs:label xml:lang="en">has identity</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#PopulationAdministrationCertificate">
+    <rdfs:subClassOf rdf:resource="http://example.org/pao#PopulationDocument"/>
+    <rdfs:label xml:lang="en">Population Administration Certificate</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#DeathCertificate">
+    <rdfs:subClassOf rdf:resource="http://example.org/pao#CivilRegistrationDocument"/>
+    <rdfs:label xml:lang="en">Death Certificate (Akta Kematian)</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#RevokedStatus">
+    <rdfs:label xml:lang="id">Dicabut</rdfs:label>
+    <rdf:type rdf:resource="http://example.org/pao#DocumentStatus"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#District">
+    <rdfs:subClassOf rdf:resource="http://example.org/pao#AdministrativeRegion"/>
+    <rdfs:label xml:lang="en">District</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#sourceName">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://example.org/pao#DataProvenance"/>
+    <rdfs:label xml:lang="en">source name</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#UnknownStatus">
+    <rdfs:label xml:lang="id">Tidak Diketahui</rdfs:label>
+    <rdf:type rdf:resource="http://example.org/pao#DocumentStatus"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#ChildRecognitionCertificate">
+    <rdfs:subClassOf rdf:resource="http://example.org/pao#CivilRegistrationDocument"/>
+    <rdfs:label xml:lang="en">Child Recognition Certificate (Akta Pengakuan Anak)</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#InvalidStatus">
+    <rdfs:label xml:lang="id">Tidak Valid</rdfs:label>
+    <rdf:type rdf:resource="http://example.org/pao#DocumentStatus"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#hasDocument">
+    <rdfs:range rdf:resource="http://example.org/pao#PopulationDocument"/>
+    <rdfs:domain rdf:resource="http://example.org/pao#Citizen"/>
+    <rdfs:label xml:lang="en">has document</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#documentDescription">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://example.org/pao#PopulationDocument"/>
+    <rdfs:label xml:lang="en">document description</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#birthDate">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <rdfs:domain rdf:resource="http://example.org/pao#Person"/>
+    <rdfs:label xml:lang="en">birth date</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#IdentityDocument">
+    <rdfs:subClassOf rdf:resource="http://example.org/pao#PopulationDocument"/>
+    <rdfs:label xml:lang="en">Identity Document</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#ActiveStatus">
+    <rdfs:label xml:lang="id">Aktif</rdfs:label>
+    <rdf:type rdf:resource="http://example.org/pao#DocumentStatus"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#sourceType">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://example.org/pao#DataProvenance"/>
+    <rdfs:label xml:lang="en">source type</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#FamilyUnit">
+    <rdfs:subClassOf rdf:resource="http://example.org/pao#Family"/>
+    <rdfs:label xml:lang="en">Family Unit</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#documentExpiryDate">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <rdfs:domain rdf:resource="http://example.org/pao#PopulationDocument"/>
+    <rdfs:label xml:lang="en">document expiry date</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#Person">
+    <rdfs:label xml:lang="en">Person</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#InactiveStatus">
+    <rdfs:label xml:lang="id">Tidak Aktif</rdfs:label>
+    <rdf:type rdf:resource="http://example.org/pao#DocumentStatus"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#belongsToFamily">
+    <owl:inverseOf rdf:resource="http://example.org/pao#hasFamilyMember"/>
+    <rdfs:range rdf:resource="http://example.org/pao#FamilyUnit"/>
+    <rdfs:domain rdf:resource="http://example.org/pao#Citizen"/>
+    <rdfs:label xml:lang="en">belongs to family</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#Identity">
+    <rdfs:label xml:lang="en">Identity</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#MovingCertificate">
+    <rdfs:subClassOf rdf:resource="http://example.org/pao#PopulationAdministrationCertificate"/>
+    <rdfs:label xml:lang="en">Moving Certificate (Surat Pindah)</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#documentLastUpdated">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:domain rdf:resource="http://example.org/pao#PopulationDocument"/>
+    <rdfs:label xml:lang="en">document last updated</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#OfficialDataSource">
+    <rdfs:subClassOf rdf:resource="http://example.org/pao#DataProvenance"/>
+    <rdfs:label xml:lang="en">Official Data Source</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#issuedInRegion">
+    <rdfs:range rdf:resource="http://example.org/pao#AdministrativeRegion"/>
+    <rdfs:domain rdf:resource="http://example.org/pao#PopulationDocument"/>
+    <rdfs:label xml:lang="en">issued in region</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#hasFather">
+    <rdfs:subPropertyOf rdf:resource="http://example.org/pao#hasParent"/>
+    <rdfs:range rdf:resource="http://example.org/pao#Citizen"/>
+    <rdfs:domain rdf:resource="http://example.org/pao#Citizen"/>
+    <rdfs:label xml:lang="en">has father</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#FamilyCard">
+    <rdfs:subClassOf rdf:resource="http://example.org/pao#FamilyDocument"/>
+    <rdfs:label xml:lang="en">Family Card (Kartu Keluarga)</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#PersonalIdentity">
+    <rdfs:subClassOf rdf:resource="http://example.org/pao#Identity"/>
+    <rdfs:label xml:lang="en">Personal Identity</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#Province">
+    <rdfs:subClassOf rdf:resource="http://example.org/pao#AdministrativeRegion"/>
+    <rdfs:label xml:lang="en">Province</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#DocumentType">
+    <rdfs:label xml:lang="en">Document Type</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#sourceUpdatedAt">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:domain rdf:resource="http://example.org/pao#DataProvenance"/>
+    <rdfs:label xml:lang="en">source updated at</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#identityReference">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://example.org/pao#PersonalIdentity"/>
+    <rdfs:label xml:lang="en">identity reference</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#OtherPopulationCertificate">
+    <rdfs:subClassOf rdf:resource="http://example.org/pao#PopulationAdministrationCertificate"/>
+    <rdfs:label xml:lang="en">Other Population Certificate</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#ElectronicIdentityCard">
+    <rdfs:subClassOf rdf:resource="http://example.org/pao#IdentityDocument"/>
+    <rdfs:label xml:lang="en">Electronic Identity Card (KTP Elektronik)</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#assertsStatus">
+    <rdfs:range rdf:resource="http://example.org/pao#DocumentStatus"/>
+    <rdfs:domain rdf:resource="http://example.org/pao#DocumentStatusAssertion"/>
+    <rdfs:label xml:lang="en">asserts status</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#FamilyRelationship">
+    <rdfs:label xml:lang="en">Family Relationship</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#DocumentStatus">
+    <rdfs:label xml:lang="en">Document Status</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#hasChild">
+    <rdfs:range rdf:resource="http://example.org/pao#Citizen"/>
+    <rdfs:domain rdf:resource="http://example.org/pao#Citizen"/>
+    <rdfs:label xml:lang="en">has child</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao">
+    <dct:license rdf:resource="https://opensource.org/licenses/MIT"/>
+    <dct:creator>PAO Semantic Project</dct:creator>
+    <dct:title xml:lang="en">Population Administration Ontology (PAO)</dct:title>
+    <owl:versionIRI rdf:resource="http://example.org/pao/1.0.0"/>
+    <owl:versionInfo>1.0.0</owl:versionInfo>
+    <rdfs:comment xml:lang="id">Ontologi administrasi kependudukan untuk pencarian informasi layanan berbasis Semantic Web. Data pribadi sensitif tetap berada di PostgreSQL; graf RDF menggunakan referensi pseudonim.</rdfs:comment>
+    <rdfs:label xml:lang="en">Population Administration Ontology (PAO)</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#statusNote">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://example.org/pao#DocumentStatusAssertion"/>
+    <rdfs:label xml:lang="en">status note</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#BirthCertificate">
+    <rdfs:subClassOf rdf:resource="http://example.org/pao#CivilRegistrationDocument"/>
+    <rdfs:label xml:lang="en">Birth Certificate (Akta Kelahiran)</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#Village">
+    <rdfs:subClassOf rdf:resource="http://example.org/pao#AdministrativeRegion"/>
+    <rdfs:label xml:lang="en">Village</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#statusValidFrom">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:domain rdf:resource="http://example.org/pao#DocumentStatusAssertion"/>
+    <rdfs:label xml:lang="en">status valid from</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#fullName">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://example.org/pao#Person"/>
+    <rdfs:label xml:lang="en">full name</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#DocumentStatusAssertion">
+    <rdfs:label xml:lang="en">Document Status Assertion</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#DataProvenance">
+    <rdfs:label xml:lang="en">Data Provenance</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#FamilyMembership">
+    <rdfs:subClassOf rdf:resource="http://example.org/pao#FamilyRelationship"/>
+    <rdfs:label xml:lang="en">Family Membership</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#SpouseRelationship">
+    <rdfs:subClassOf rdf:resource="http://example.org/pao#FamilyRelationship"/>
+    <rdfs:label xml:lang="en">Spouse Relationship</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#issuedBy">
+    <rdfs:range rdf:resource="http://example.org/pao#GovernmentInstitution"/>
+    <rdfs:domain rdf:resource="http://example.org/pao#PopulationDocument"/>
+    <rdfs:label xml:lang="en">issued by</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#ArrivalCertificate">
+    <rdfs:subClassOf rdf:resource="http://example.org/pao#PopulationAdministrationCertificate"/>
+    <rdfs:label xml:lang="en">Arrival Certificate (Surat Datang)</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#genderCode">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://example.org/pao#Person"/>
+    <rdfs:label xml:lang="en">gender code</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#SyntheticDataSource">
+    <rdfs:subClassOf rdf:resource="http://example.org/pao#DataProvenance"/>
+    <rdfs:label xml:lang="en">Synthetic Data Source</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#PopulationDocument">
+    <rdfs:label xml:lang="en">Population Document</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#AdministrativeRegion">
+    <rdfs:label xml:lang="en">Administrative Region</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#FamilyDocument">
+    <rdfs:subClassOf rdf:resource="http://example.org/pao#PopulationDocument"/>
+    <rdfs:label xml:lang="en">Family Document</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#hasDocumentType">
+    <rdfs:range rdf:resource="http://example.org/pao#DocumentType"/>
+    <rdfs:domain rdf:resource="http://example.org/pao#PopulationDocument"/>
+    <rdfs:label xml:lang="en">has document type</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#hasStatusAssertion">
+    <rdfs:range rdf:resource="http://example.org/pao#DocumentStatusAssertion"/>
+    <rdfs:domain rdf:resource="http://example.org/pao#PopulationDocument"/>
+    <rdfs:label xml:lang="en">has status assertion</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#TemporaryResidenceCertificate">
+    <rdfs:subClassOf rdf:resource="http://example.org/pao#PopulationAdministrationCertificate"/>
+    <rdfs:label xml:lang="en">Temporary Residence Certificate (SKTKS)</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#Regency">
+    <rdfs:subClassOf rdf:resource="http://example.org/pao#AdministrativeRegion"/>
+    <rdfs:label xml:lang="en">Regency</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#documentIssueDate">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <rdfs:domain rdf:resource="http://example.org/pao#PopulationDocument"/>
+    <rdfs:label xml:lang="en">document issue date</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#documentReference">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://example.org/pao#PopulationDocument"/>
+    <rdfs:label xml:lang="en">document reference</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#Citizen">
+    <rdfs:subClassOf rdf:resource="http://example.org/pao#Person"/>
+    <rdfs:label xml:lang="en">Citizen</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#statusRecordedAt">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:domain rdf:resource="http://example.org/pao#DocumentStatusAssertion"/>
+    <rdfs:label xml:lang="en">status recorded at</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#hasMother">
+    <rdfs:subPropertyOf rdf:resource="http://example.org/pao#hasParent"/>
+    <rdfs:range rdf:resource="http://example.org/pao#Citizen"/>
+    <rdfs:domain rdf:resource="http://example.org/pao#Citizen"/>
+    <rdfs:label xml:lang="en">has mother</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#GovernmentInstitution">
+    <rdfs:label xml:lang="en">Government Institution</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#ChildLegitimationCertificate">
+    <rdfs:subClassOf rdf:resource="http://example.org/pao#CivilRegistrationDocument"/>
+    <rdfs:label xml:lang="en">Child Legitimation Certificate (Akta Pengesahan Anak)</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#Family">
+    <rdfs:label xml:lang="en">Family</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#sourceVersion">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://example.org/pao#DataProvenance"/>
+    <rdfs:label xml:lang="en">source version</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#MarriageCertificate">
+    <rdfs:subClassOf rdf:resource="http://example.org/pao#CivilRegistrationDocument"/>
+    <rdfs:label xml:lang="en">Marriage Certificate (Akta Perkawinan)</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#residesIn">
+    <rdfs:range rdf:resource="http://example.org/pao#AdministrativeRegion"/>
+    <rdfs:domain rdf:resource="http://example.org/pao#Citizen"/>
+    <rdfs:label xml:lang="en">resides in</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#CivilRegistrationDocument">
+    <rdfs:subClassOf rdf:resource="http://example.org/pao#PopulationDocument"/>
+    <rdfs:label xml:lang="en">Civil Registration Document</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/pao#DivorceCertificate">
+    <rdfs:subClassOf rdf:resource="http://example.org/pao#CivilRegistrationDocument"/>
+    <rdfs:label xml:lang="en">Divorce Certificate (Akta Perceraian)</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+</rdf:RDF>

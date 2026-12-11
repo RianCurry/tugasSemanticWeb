@@ -1,0 +1,3 @@
+@prefix pao: <http://example.org/pao#> .
+
+pao:document_invalid a pao:CivilRegistrationDocument .

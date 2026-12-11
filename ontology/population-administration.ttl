@@ -1,0 +1,368 @@
+@prefix pao:  <http://example.org/pao#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+<http://example.org/pao> a owl:Ontology ;
+    rdfs:label "Population Administration Ontology (PAO)"@en ;
+    rdfs:comment "Ontologi administrasi kependudukan untuk pencarian informasi layanan berbasis Semantic Web. Data pribadi sensitif tetap berada di PostgreSQL; graf RDF menggunakan referensi pseudonim."@id ;
+    owl:versionInfo "1.0.0" ;
+    owl:versionIRI <http://example.org/pao/1.0.0> ;
+    dct:title "Population Administration Ontology (PAO)"@en ;
+    dct:creator "PAO Semantic Project" ;
+    dct:license <https://opensource.org/licenses/MIT> .
+
+############################################################
+# 5.2 Class Hierarchy
+############################################################
+
+pao:Person a owl:Class ;
+    rdfs:label "Person"@en .
+
+pao:Citizen a owl:Class ;
+    rdfs:label "Citizen"@en ;
+    rdfs:subClassOf pao:Person .
+
+pao:Identity a owl:Class ;
+    rdfs:label "Identity"@en .
+
+pao:PersonalIdentity a owl:Class ;
+    rdfs:label "Personal Identity"@en ;
+    rdfs:subClassOf pao:Identity .
+
+pao:Family a owl:Class ;
+    rdfs:label "Family"@en .
+
+pao:FamilyUnit a owl:Class ;
+    rdfs:label "Family Unit"@en ;
+    rdfs:subClassOf pao:Family .
+
+pao:FamilyRelationship a owl:Class ;
+    rdfs:label "Family Relationship"@en .
+
+pao:ParentChildRelationship a owl:Class ;
+    rdfs:label "Parent-Child Relationship"@en ;
+    rdfs:subClassOf pao:FamilyRelationship .
+
+pao:SpouseRelationship a owl:Class ;
+    rdfs:label "Spouse Relationship"@en ;
+    rdfs:subClassOf pao:FamilyRelationship .
+
+pao:FamilyMembership a owl:Class ;
+    rdfs:label "Family Membership"@en ;
+    rdfs:subClassOf pao:FamilyRelationship .
+
+pao:PopulationDocument a owl:Class ;
+    rdfs:label "Population Document"@en .
+
+pao:IdentityDocument a owl:Class ;
+    rdfs:label "Identity Document"@en ;
+    rdfs:subClassOf pao:PopulationDocument .
+
+pao:ElectronicIdentityCard a owl:Class ;
+    rdfs:label "Electronic Identity Card (KTP Elektronik)"@en ;
+    rdfs:subClassOf pao:IdentityDocument .
+
+pao:ChildIdentityCard a owl:Class ;
+    rdfs:label "Child Identity Card (KIA)"@en ;
+    rdfs:subClassOf pao:IdentityDocument .
+
+pao:FamilyDocument a owl:Class ;
+    rdfs:label "Family Document"@en ;
+    rdfs:subClassOf pao:PopulationDocument .
+
+pao:FamilyCard a owl:Class ;
+    rdfs:label "Family Card (Kartu Keluarga)"@en ;
+    rdfs:subClassOf pao:FamilyDocument .
+
+pao:CivilRegistrationDocument a owl:Class ;
+    rdfs:label "Civil Registration Document"@en ;
+    rdfs:subClassOf pao:PopulationDocument .
+
+pao:BirthCertificate a owl:Class ;
+    rdfs:label "Birth Certificate (Akta Kelahiran)"@en ;
+    rdfs:subClassOf pao:CivilRegistrationDocument .
+
+pao:DeathCertificate a owl:Class ;
+    rdfs:label "Death Certificate (Akta Kematian)"@en ;
+    rdfs:subClassOf pao:CivilRegistrationDocument .
+
+pao:MarriageCertificate a owl:Class ;
+    rdfs:label "Marriage Certificate (Akta Perkawinan)"@en ;
+    rdfs:subClassOf pao:CivilRegistrationDocument .
+
+pao:DivorceCertificate a owl:Class ;
+    rdfs:label "Divorce Certificate (Akta Perceraian)"@en ;
+    rdfs:subClassOf pao:CivilRegistrationDocument .
+
+pao:ChildRecognitionCertificate a owl:Class ;
+    rdfs:label "Child Recognition Certificate (Akta Pengakuan Anak)"@en ;
+    rdfs:subClassOf pao:CivilRegistrationDocument .
+
+pao:ChildLegitimationCertificate a owl:Class ;
+    rdfs:label "Child Legitimation Certificate (Akta Pengesahan Anak)"@en ;
+    rdfs:subClassOf pao:CivilRegistrationDocument .
+
+pao:PopulationAdministrationCertificate a owl:Class ;
+    rdfs:label "Population Administration Certificate"@en ;
+    rdfs:subClassOf pao:PopulationDocument .
+
+pao:MovingCertificate a owl:Class ;
+    rdfs:label "Moving Certificate (Surat Pindah)"@en ;
+    rdfs:subClassOf pao:PopulationAdministrationCertificate .
+
+pao:ArrivalCertificate a owl:Class ;
+    rdfs:label "Arrival Certificate (Surat Datang)"@en ;
+    rdfs:subClassOf pao:PopulationAdministrationCertificate .
+
+pao:TemporaryResidenceCertificate a owl:Class ;
+    rdfs:label "Temporary Residence Certificate (SKTKS)"@en ;
+    rdfs:subClassOf pao:PopulationAdministrationCertificate .
+
+pao:OtherPopulationCertificate a owl:Class ;
+    rdfs:label "Other Population Certificate"@en ;
+    rdfs:subClassOf pao:PopulationAdministrationCertificate .
+
+pao:DocumentType a owl:Class ;
+    rdfs:label "Document Type"@en .
+
+pao:DocumentStatus a owl:Class ;
+    rdfs:label "Document Status"@en .
+
+pao:DocumentStatusAssertion a owl:Class ;
+    rdfs:label "Document Status Assertion"@en .
+
+pao:AdministrativeRegion a owl:Class ;
+    rdfs:label "Administrative Region"@en .
+
+pao:Province a owl:Class ;
+    rdfs:label "Province"@en ;
+    rdfs:subClassOf pao:AdministrativeRegion .
+
+pao:Regency a owl:Class ;
+    rdfs:label "Regency"@en ;
+    rdfs:subClassOf pao:AdministrativeRegion .
+
+pao:City a owl:Class ;
+    rdfs:label "City"@en ;
+    rdfs:subClassOf pao:AdministrativeRegion .
+
+pao:District a owl:Class ;
+    rdfs:label "District"@en ;
+    rdfs:subClassOf pao:AdministrativeRegion .
+
+pao:Village a owl:Class ;
+    rdfs:label "Village"@en ;
+    rdfs:subClassOf pao:AdministrativeRegion .
+
+pao:GovernmentInstitution a owl:Class ;
+    rdfs:label "Government Institution"@en .
+
+pao:DataProvenance a owl:Class ;
+    rdfs:label "Data Provenance"@en .
+
+pao:SyntheticDataSource a owl:Class ;
+    rdfs:label "Synthetic Data Source"@en ;
+    rdfs:subClassOf pao:DataProvenance .
+
+pao:OfficialDataSource a owl:Class ;
+    rdfs:label "Official Data Source"@en ;
+    rdfs:subClassOf pao:DataProvenance .
+
+############################################################
+# 5.3 Object Properties
+############################################################
+
+pao:hasIdentity a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "has identity"@en ;
+    rdfs:domain pao:Citizen ;
+    rdfs:range pao:PersonalIdentity .
+
+pao:hasMother a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "has mother"@en ;
+    rdfs:domain pao:Citizen ;
+    rdfs:range pao:Citizen ;
+    rdfs:subPropertyOf pao:hasParent .
+
+pao:hasFather a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "has father"@en ;
+    rdfs:domain pao:Citizen ;
+    rdfs:range pao:Citizen ;
+    rdfs:subPropertyOf pao:hasParent .
+
+pao:hasParent a owl:ObjectProperty ;
+    rdfs:label "has parent"@en ;
+    rdfs:domain pao:Citizen ;
+    rdfs:range pao:Citizen ;
+    owl:inverseOf pao:hasChild .
+
+pao:hasChild a owl:ObjectProperty ;
+    rdfs:label "has child"@en ;
+    rdfs:domain pao:Citizen ;
+    rdfs:range pao:Citizen .
+
+pao:belongsToFamily a owl:ObjectProperty ;
+    rdfs:label "belongs to family"@en ;
+    rdfs:domain pao:Citizen ;
+    rdfs:range pao:FamilyUnit ;
+    owl:inverseOf pao:hasFamilyMember .
+
+pao:hasFamilyMember a owl:ObjectProperty ;
+    rdfs:label "has family member"@en ;
+    rdfs:domain pao:FamilyUnit ;
+    rdfs:range pao:Citizen .
+
+pao:hasDocument a owl:ObjectProperty ;
+    rdfs:label "has document"@en ;
+    rdfs:domain pao:Citizen ;
+    rdfs:range pao:PopulationDocument .
+
+pao:hasDocumentType a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "has document type"@en ;
+    rdfs:domain pao:PopulationDocument ;
+    rdfs:range pao:DocumentType .
+
+pao:hasStatusAssertion a owl:ObjectProperty ;
+    rdfs:label "has status assertion"@en ;
+    rdfs:domain pao:PopulationDocument ;
+    rdfs:range pao:DocumentStatusAssertion .
+
+pao:assertsStatus a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "asserts status"@en ;
+    rdfs:domain pao:DocumentStatusAssertion ;
+    rdfs:range pao:DocumentStatus .
+
+pao:issuedBy a owl:ObjectProperty ;
+    rdfs:label "issued by"@en ;
+    rdfs:domain pao:PopulationDocument ;
+    rdfs:range pao:GovernmentInstitution .
+
+pao:issuedInRegion a owl:ObjectProperty ;
+    rdfs:label "issued in region"@en ;
+    rdfs:domain pao:PopulationDocument ;
+    rdfs:range pao:AdministrativeRegion .
+
+pao:residesIn a owl:ObjectProperty ;
+    rdfs:label "resides in"@en ;
+    rdfs:domain pao:Citizen ;
+    rdfs:range pao:AdministrativeRegion .
+
+pao:sourcedFrom a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "sourced from"@en ;
+    rdfs:domain pao:DocumentStatusAssertion ;
+    rdfs:range pao:DataProvenance .
+
+############################################################
+# 5.4 Data Properties
+############################################################
+
+pao:personReference a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "person reference"@en ;
+    rdfs:domain pao:Citizen ;
+    rdfs:range xsd:string .
+
+pao:fullName a owl:DatatypeProperty ;
+    rdfs:label "full name"@en ;
+    rdfs:domain pao:Person ;
+    rdfs:range xsd:string .
+
+pao:birthDate a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "birth date"@en ;
+    rdfs:domain pao:Person ;
+    rdfs:range xsd:date .
+
+pao:genderCode a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "gender code"@en ;
+    rdfs:domain pao:Person ;
+    rdfs:range xsd:string .
+
+pao:identityReference a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "identity reference"@en ;
+    rdfs:domain pao:PersonalIdentity ;
+    rdfs:range xsd:string .
+
+pao:documentReference a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "document reference"@en ;
+    rdfs:domain pao:PopulationDocument ;
+    rdfs:range xsd:string .
+
+pao:documentIssueDate a owl:DatatypeProperty ;
+    rdfs:label "document issue date"@en ;
+    rdfs:domain pao:PopulationDocument ;
+    rdfs:range xsd:date .
+
+pao:documentExpiryDate a owl:DatatypeProperty ;
+    rdfs:label "document expiry date"@en ;
+    rdfs:domain pao:PopulationDocument ;
+    rdfs:range xsd:date .
+
+pao:documentLastUpdated a owl:DatatypeProperty ;
+    rdfs:label "document last updated"@en ;
+    rdfs:domain pao:PopulationDocument ;
+    rdfs:range xsd:dateTime .
+
+pao:documentDescription a owl:DatatypeProperty ;
+    rdfs:label "document description"@en ;
+    rdfs:domain pao:PopulationDocument ;
+    rdfs:range xsd:string .
+
+pao:statusValidFrom a owl:DatatypeProperty ;
+    rdfs:label "status valid from"@en ;
+    rdfs:domain pao:DocumentStatusAssertion ;
+    rdfs:range xsd:dateTime .
+
+pao:statusValidUntil a owl:DatatypeProperty ;
+    rdfs:label "status valid until"@en ;
+    rdfs:domain pao:DocumentStatusAssertion ;
+    rdfs:range xsd:dateTime .
+
+pao:statusRecordedAt a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "status recorded at"@en ;
+    rdfs:domain pao:DocumentStatusAssertion ;
+    rdfs:range xsd:dateTime .
+
+pao:statusNote a owl:DatatypeProperty ;
+    rdfs:label "status note"@en ;
+    rdfs:domain pao:DocumentStatusAssertion ;
+    rdfs:range xsd:string .
+
+pao:sourceName a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "source name"@en ;
+    rdfs:domain pao:DataProvenance ;
+    rdfs:range xsd:string .
+
+pao:sourceType a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "source type"@en ;
+    rdfs:domain pao:DataProvenance ;
+    rdfs:range xsd:string .
+
+pao:sourceVersion a owl:DatatypeProperty ;
+    rdfs:label "source version"@en ;
+    rdfs:domain pao:DataProvenance ;
+    rdfs:range xsd:string .
+
+pao:sourceUpdatedAt a owl:DatatypeProperty ;
+    rdfs:label "source updated at"@en ;
+    rdfs:domain pao:DataProvenance ;
+    rdfs:range xsd:dateTime .
+
+############################################################
+# 5.6 Document Status Individuals
+############################################################
+
+pao:ActiveStatus a pao:DocumentStatus ;
+    rdfs:label "Aktif"@id .
+
+pao:InactiveStatus a pao:DocumentStatus ;
+    rdfs:label "Tidak Aktif"@id .
+
+pao:InvalidStatus a pao:DocumentStatus ;
+    rdfs:label "Tidak Valid"@id .
+
+pao:RevokedStatus a pao:DocumentStatus ;
+    rdfs:label "Dicabut"@id .
+
+pao:UnknownStatus a pao:DocumentStatus ;
+    rdfs:label "Tidak Diketahui"@id .

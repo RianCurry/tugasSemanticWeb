@@ -1,0 +1,130 @@
+@prefix pao:  <http://example.org/pao#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+############################################################
+# Synthetic individuals (pseudonymous, no real PII)
+# Mirrors the PostgreSQL synthetic dataset in PHASE 2.
+############################################################
+
+pao:syntheticSource a pao:SyntheticDataSource ;
+    rdfs:label "Sumber data sintetis DUKCAPIL_SIMULASI"@id ;
+    pao:sourceName "DUKCAPIL_SIMULASI" ;
+    pao:sourceType "SYNTHETIC" ;
+    pao:sourceVersion "1.0.0" ;
+    pao:sourceUpdatedAt "2026-12-08T00:00:00"^^xsd:dateTime .
+
+############################################################
+# Administrative regions and institution
+############################################################
+
+pao:province_java_barat a pao:Province ;
+    rdfs:label "Jawa Barat"@id .
+
+pao:city_bandung a pao:City ;
+    rdfs:label "Kota Bandung"@id .
+
+pao:district_sukajadi a pao:District ;
+    rdfs:label "Kecamatan Sukajadi"@id .
+
+pao:village_sukawarna a pao:Village ;
+    rdfs:label "Kelurahan Sukawarna"@id .
+
+pao:disdukcapil_bandung a pao:GovernmentInstitution ;
+    rdfs:label "Disdukcapil Kota Bandung"@id .
+
+############################################################
+# Document types (individuals, not subclasses)
+############################################################
+
+pao:ktpType a pao:DocumentType ;
+    rdfs:label "KTP Elektronik"@id .
+
+pao:birthCertificateType a pao:DocumentType ;
+    rdfs:label "Akta Kelahiran"@id .
+
+############################################################
+# Citizens and identities
+############################################################
+
+pao:person_001 a pao:Citizen ;
+    rdfs:label "Warga Sintetis 001"@id ;
+    pao:personReference "SYN-0001" ;
+    pao:fullName "Warga Sintetis Satu" ;
+    pao:birthDate "1990-01-01"^^xsd:date ;
+    pao:genderCode "MALE" ;
+    pao:hasIdentity pao:identity_001 ;
+    pao:hasDocument pao:document_001 ;
+    pao:hasDocument pao:document_002 ;
+    pao:hasMother pao:person_002 ;
+    pao:belongsToFamily pao:family_001 ;
+    pao:residesIn pao:village_sukawarna .
+
+pao:person_002 a pao:Citizen ;
+    rdfs:label "Warga Sintetis 002"@id ;
+    pao:personReference "SYN-0002" ;
+    pao:fullName "Warga Sintetis Dua" ;
+    pao:birthDate "1965-05-05"^^xsd:date ;
+    pao:genderCode "FEMALE" ;
+    pao:hasIdentity pao:identity_002 ;
+    pao:belongsToFamily pao:family_001 ;
+    pao:residesIn pao:village_sukawarna .
+
+pao:person_003 a pao:Citizen ;
+    rdfs:label "Warga Sintetis 003"@id ;
+    pao:personReference "SYN-0003" ;
+    pao:fullName "Warga Sintetis Tiga" ;
+    pao:birthDate "1988-09-09"^^xsd:date ;
+    pao:genderCode "MALE" ;
+    pao:hasIdentity pao:identity_003 ;
+    pao:residesIn pao:city_bandung .
+
+pao:identity_001 a pao:PersonalIdentity ;
+    pao:identityReference "SYN-ID-0001" .
+
+pao:identity_002 a pao:PersonalIdentity ;
+    pao:identityReference "SYN-ID-0002" .
+
+pao:identity_003 a pao:PersonalIdentity ;
+    pao:identityReference "SYN-ID-0003" .
+
+pao:family_001 a pao:FamilyUnit ;
+    rdfs:label "Keluarga Sintetis 001"@id ;
+    pao:hasFamilyMember pao:person_001, pao:person_002 .
+
+############################################################
+# Documents and status assertions
+############################################################
+
+pao:document_001 a pao:ElectronicIdentityCard ;
+    rdfs:label "KTP Elektronik Sintetis 001"@id ;
+    pao:documentReference "SYN-DOC-0001" ;
+    pao:hasDocumentType pao:ktpType ;
+    pao:hasStatusAssertion pao:statusAssertion_001 ;
+    pao:issuedBy pao:disdukcapil_bandung ;
+    pao:issuedInRegion pao:city_bandung ;
+    pao:documentIssueDate "2020-01-01"^^xsd:date ;
+    pao:documentLastUpdated "2026-12-08T00:00:00"^^xsd:dateTime .
+
+pao:document_002 a pao:BirthCertificate ;
+    rdfs:label "Akta Kelahiran Sintetis 001"@id ;
+    pao:documentReference "SYN-DOC-0002" ;
+    pao:hasDocumentType pao:birthCertificateType ;
+    pao:hasStatusAssertion pao:statusAssertion_002 ;
+    pao:issuedBy pao:disdukcapil_bandung ;
+    pao:issuedInRegion pao:city_bandung ;
+    pao:documentIssueDate "1990-01-15"^^xsd:date ;
+    pao:documentLastUpdated "2026-12-08T00:00:00"^^xsd:dateTime .
+
+pao:statusAssertion_001 a pao:DocumentStatusAssertion ;
+    pao:assertsStatus pao:ActiveStatus ;
+    pao:sourcedFrom pao:syntheticSource ;
+    pao:statusValidFrom "2020-01-01T00:00:00"^^xsd:dateTime ;
+    pao:statusRecordedAt "2026-12-08T00:00:00"^^xsd:dateTime .
+
+pao:statusAssertion_002 a pao:DocumentStatusAssertion ;
+    pao:assertsStatus pao:ActiveStatus ;
+    pao:sourcedFrom pao:syntheticSource ;
+    pao:statusValidFrom "1990-01-15T00:00:00"^^xsd:dateTime ;
+    pao:statusRecordedAt "2026-12-08T00:00:00"^^xsd:dateTime .

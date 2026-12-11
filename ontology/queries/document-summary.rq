@@ -1,0 +1,18 @@
+PREFIX pao:  <http://example.org/pao#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Ringkasan dokumen beserta kategori (subclass closure) dan status terakhir.
+SELECT ?document ?documentReference ?category ?status ?source
+WHERE {
+    ?document a ?category .
+    ?category rdfs:subClassOf* pao:PopulationDocument .
+    ?document pao:documentReference ?documentReference .
+
+    OPTIONAL {
+        ?document pao:hasStatusAssertion ?assertion .
+        ?assertion pao:assertsStatus ?status .
+        ?assertion pao:sourcedFrom ?source .
+    }
+}
+ORDER BY ?documentReference ?category

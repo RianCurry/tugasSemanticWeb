@@ -1,0 +1,12 @@
+PREFIX pao: <http://example.org/pao#>
+
+# Relasi keluarga sintetis: warga beserta referensi ibunya.
+SELECT ?person ?personReference ?motherReference
+WHERE {
+    ?person pao:personReference ?personReference .
+    OPTIONAL {
+        ?person pao:hasMother ?mother .
+        ?mother pao:personReference ?motherReference .
+    }
+}
+ORDER BY ?personReference

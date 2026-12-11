@@ -1,0 +1,103 @@
+@prefix pao:  <http://example.org/pao#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+############################################################
+# 5.8 SHACL Validation Shapes
+############################################################
+
+pao:DocumentShape a sh:NodeShape ;
+    rdfs:label "Population document shape"@en ;
+    sh:targetClass pao:PopulationDocument ;
+
+    sh:property [
+        sh:path pao:hasDocumentType ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class pao:DocumentType ;
+        sh:message "Dokumen wajib memiliki tepat satu tipe dokumen."@id ;
+    ] ;
+
+    sh:property [
+        sh:path pao:documentReference ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Dokumen wajib memiliki tepat satu referensi pseudonim."@id ;
+    ] .
+
+pao:StatusAssertionShape a sh:NodeShape ;
+    rdfs:label "Document status assertion shape"@en ;
+    sh:targetClass pao:DocumentStatusAssertion ;
+
+    sh:property [
+        sh:path pao:assertsStatus ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class pao:DocumentStatus ;
+        sh:message "Setiap assertion status wajib menunjuk tepat satu status."@id ;
+    ] ;
+
+    sh:property [
+        sh:path pao:sourcedFrom ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class pao:DataProvenance ;
+        sh:message "Setiap assertion status wajib memiliki tepat satu provenance."@id ;
+    ] .
+
+pao:PersonShape a sh:NodeShape ;
+    rdfs:label "Person shape"@en ;
+    sh:targetClass pao:Person ;
+
+    sh:property [
+        sh:path pao:personReference ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Setiap person wajib memiliki tepat satu referensi pseudonim."@id ;
+    ] .
+
+pao:CitizenShape a sh:NodeShape ;
+    rdfs:label "Citizen shape"@en ;
+    sh:targetClass pao:Citizen ;
+
+    sh:property [
+        sh:path pao:hasIdentity ;
+        sh:maxCount 1 ;
+        sh:message "Identitas utama warga paling banyak satu."@id ;
+    ] ;
+
+    sh:property [
+        sh:path pao:hasMother ;
+        sh:maxCount 1 ;
+        sh:message "Relasi ibu kandung aktif paling banyak satu."@id ;
+    ] ;
+
+    sh:property [
+        sh:path pao:hasFather ;
+        sh:maxCount 1 ;
+        sh:message "Relasi ayah kandung aktif paling banyak satu."@id ;
+    ] .
+
+pao:ProvenanceShape a sh:NodeShape ;
+    rdfs:label "Data provenance shape"@en ;
+    sh:targetClass pao:DataProvenance ;
+
+    sh:property [
+        sh:path pao:sourceName ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Sumber data wajib memiliki nama."@id ;
+    ] ;
+
+    sh:property [
+        sh:path pao:sourceType ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:in ( "SYNTHETIC" "OFFICIAL" ) ;
+        sh:message "Tipe sumber data harus SYNTHETIC atau OFFICIAL."@id ;
+    ] .
