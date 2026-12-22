@@ -29,15 +29,39 @@ return [
     |
     */
 
-    'fuseki' => [
-        'base_url' => env('FUSEKI_BASE_URL', 'http://127.0.0.1:3030'),
-        'dataset' => env('FUSEKI_DATASET', 'pao'),
-        'query_path' => env('FUSEKI_QUERY_PATH', '/query'),
-        'update_path' => env('FUSEKI_UPDATE_PATH', '/update'),
-        'username' => env('FUSEKI_USERNAME'),
-        'password' => env('FUSEKI_PASSWORD'),
-        'timeout' => (int) env('FUSEKI_TIMEOUT', 5),
-    ],
+    'fuseki' => (function (): array {
+        $endpoint = env('SPARQL_ENDPOINT');
+        $baseUrl = env('FUSEKI_BASE_URL', 'http://127.0.0.1:3030');
+        $dataset = env('FUSEKI_DATASET', 'pao');
+        $queryPath = env('FUSEKI_QUERY_PATH', '/query');
+
+        if (is_string($endpoint) && $endpoint !== '') {
+            $parts = parse_url($endpoint);
+            if (is_array($parts) && isset($parts['scheme'], $parts['host'])) {
+                $baseUrl = $parts['scheme'].'://'.$parts['host'].(isset($parts['port']) ? ':'.$parts['port'] : '');
+                $path = trim($parts['path'] ?? '', '/');
+                $segments = $path === '' ? [] : explode('/', $path);
+                $last = end($segments);
+                if ($last !== false && in_array($last, ['query', 'sparql'], true)) {
+                    array_pop($segments);
+                    $queryPath = '/'.$last;
+                }
+                if ($segments !== []) {
+                    $dataset = implode('/', $segments);
+                }
+            }
+        }
+
+        return [
+            'base_url' => $baseUrl,
+            'dataset' => $dataset,
+            'query_path' => $queryPath,
+            'update_path' => env('FUSEKI_UPDATE_PATH', '/update'),
+            'username' => env('FUSEKI_USERNAME'),
+            'password' => env('FUSEKI_PASSWORD'),
+            'timeout' => (int) env('FUSEKI_TIMEOUT', 5),
+        ];
+    })(),
 
     /*
     |--------------------------------------------------------------------------

@@ -1,0 +1,65 @@
+# Local development only. Not for production.
+# Usage: copy .env.example to .env, set APP_KEY/PII_HMAC_KEY, then:
+#   docker compose up --build
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_URL: http://localhost:${APP_PORT:-8080}
+      APP_KEY: ${APP_KEY:-}
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: ${DB_DATABASE:-pao}
+      DB_USERNAME: ${DB_USERNAME:-pao}
+      DB_PASSWORD: ${DB_PASSWORD:-secret}
+      DB_SSLMODE: disable
+      SESSION_DRIVER: database
+      CACHE_STORE: database
+      QUEUE_CONNECTION: database
+      RUN_MIGRATIONS: "true"
+      SEED_REFERENCE: "false"
+      FUSEKI_BASE_URL: http://fuseki:3030
+      FUSEKI_DATASET: ${FUSEKI_DATASET:-pao}
+      FUSEKI_QUERY_PATH: /query
+      FUSEKI_UPDATE_PATH: /update
+      PII_HMAC_KEY: ${PII_HMAC_KEY:-}
+      TRUSTED_PROXIES: "*"
+    depends_on:
+      db:
+        condition: service_healthy
+      fuseki:
+        condition: service_started
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${DB_DATABASE:-pao}
+      POSTGRES_USER: ${DB_USERNAME:-pao}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-secret}
+    ports:
+      - "${FORWARD_DB_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-pao} -d ${DB_DATABASE:-pao}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Demo/local Fuseki (ephemeral by default). Do not treat as persistent production store.
+  fuseki:
+    build:
+      context: .
+      dockerfile: docker/fuseki.Dockerfile
+    ports:
+      - "${FORWARD_FUSEKI_PORT:-3030}:3030"
+
+volumes:
+  pgdata:

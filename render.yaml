@@ -1,0 +1,73 @@
+# Render Blueprint (reference). Review before use. Do NOT commit secrets.
+# Free tier limitations: web services sleep on idle; no persistent disk for Fuseki.
+# PostgreSQL should be provisioned externally (e.g. Neon) for persistence on free setups.
+services:
+  - type: web
+    name: pao-semantic-app
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: APP_NAME
+        value: PAO Semantic
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_URL
+        sync: false
+      - key: APP_KEY
+        generateValue: true
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: warning
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "5432"
+      - key: DB_DATABASE
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_SSLMODE
+        value: require
+      - key: SESSION_DRIVER
+        value: database
+      - key: SESSION_SECURE_COOKIE
+        value: "true"
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: database
+      - key: TRUSTED_PROXIES
+        value: "*"
+      - key: PII_HMAC_KEY
+        sync: false
+      - key: RUN_MIGRATIONS
+        value: "true"
+      - key: SEED_REFERENCE
+        value: "false"
+      - key: FUSEKI_BASE_URL
+        sync: false
+      - key: FUSEKI_DATASET
+        value: pao
+      - key: FUSEKI_QUERY_PATH
+        value: /query
+      - key: FUSEKI_UPDATE_PATH
+        value: /update
+      - key: FUSEKI_TIMEOUT
+        value: "5"
+
+  # Optional demo Fuseki (NOT persistent on free tier). Prefer private/self-hosted Fuseki.
+  # - type: web
+  #   name: pao-semantic-fuseki
+  #   runtime: docker
+  #   plan: free
+  #   dockerfilePath: ./docker/fuseki.Dockerfile
+  #   healthCheckPath: /$/ping
