@@ -15,7 +15,7 @@ COPY vite.config.js ./
 COPY --from=vendor /app/vendor ./vendor
 RUN npm run build
 
-FROM php:8.2-fpm-alpine AS app
+FROM php:8.4-fpm-alpine AS app
 
 RUN apk add --no-cache \
     bash curl nginx supervisor gettext \
