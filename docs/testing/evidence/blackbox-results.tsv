@@ -1,0 +1,50 @@
+No	Fitur	Skenario	Diharapkan	Aktual	Status
+1	Health	GET /api/v1/health	200	200	Berhasil
+2	Health	Status database ok	mengandung:"status":"ok"	ditemukan	Berhasil
+3	Health	Fuseki testing reachable	mengandung:"status":"reachable"	ditemukan	Berhasil
+4	Halaman utama	GET / tanpa login	200	200	Berhasil
+5	Halaman utama	GET /login	200	200	Berhasil
+6	Autentikasi	GET /dashboard tanpa login	302	302	Berhasil
+7	Autentikasi	Login admin pengujian (web)	302	302	Berhasil
+8	Autentikasi	Login password salah	302	302	Berhasil
+9	Autentikasi	Login admin pengujian (API)	200	200	Berhasil
+10	Autentikasi	Token API diterbitkan	non-kosong	non-kosong	Berhasil
+11	Autentikasi	GET /api/v1/auth/me	200	200	Berhasil
+12	Autentikasi	Logout API	200	200	Berhasil
+13	Autentikasi	Token setelah logout ditolak	401	401	Berhasil
+14	Otorisasi	Dashboard admin tanpa login	302	302	Berhasil
+15	Otorisasi	Operator ke /admin/users (sesi)	403	403	Berhasil
+16	Otorisasi	Administrator ke /admin/users	200	200	Berhasil
+17	Otorisasi	Administrator ke /admin/audit-logs	200	200	Berhasil
+18	Otorisasi	Researcher ke /admin/users	403	403	Berhasil
+19	Pencarian	Public dua atribut valid	200	200	Berhasil
+20	Pencarian	Hasil publik dua atribut	mengandung:Cocok penuh	ditemukan	Berhasil
+21	Pencarian	Public lebih dari dua atribut	200	200	Berhasil
+22	Pencarian	Public satu atribut	302	302	Berhasil
+23	Pencarian	Public atribut kosong	302	302	Berhasil
+24	Pencarian	Public data tidak ditemukan	200	200	Berhasil
+25	Pencarian	Status tidak ditemukan	mengandung:Tidak ditemukan	ditemukan	Berhasil
+26	Pencarian	Variasi huruf besar	200	200	Berhasil
+27	Pencarian	Spasi berlebih	200	200	Berhasil
+28	Pencarian	Nama mirip	200	200	Berhasil
+29	Pencarian	Kombinasi berbeda	200	200	Berhasil
+30	Pencarian	Public menolak identity_number (web)	302	302	Berhasil
+31	Pencarian	Operator menerima identity_number (API)	200	200	Berhasil
+32	Pencarian	Pencarian API tanpa login	401	401	Berhasil
+33	Pencarian	Enrichment tersedia saat Fuseki hidup	200	200	Berhasil
+34	Pencarian	Status semantik available	mengandung:"semantic":{"status":"available"	ditemukan	Berhasil
+35	Detail penduduk	Operator membuka detail	200	200	Berhasil
+36	Detail dokumen	Operator membuka detail	200	200	Berhasil
+37	Detail dokumen	Menampilkan referensi	mengandung:3cacecc8-0f57-4777-b68a-64dee26ff0b6	ditemukan	Berhasil
+38	Detail dokumen	Operator membuka riwayat	200	200	Berhasil
+39	Detail dokumen	Super Admin membuka detail	200	200	Berhasil
+40	Detail dokumen	Researcher ditolak	403	403	Berhasil
+41	Detail dokumen	API dokumen berdasarkan ID numerik	200	200	Berhasil
+42	Detail dokumen	ID dokumen dimanipulasi	404	404	Berhasil
+43	Detail dokumen	ID penduduk dimanipulasi	404	404	Berhasil
+44	Keamanan	Tanpa autentikasi ke API dokumen	401	401	Berhasil
+45	Keamanan	Injeksi SQL pada pencarian	200	200	Berhasil
+46	Keamanan	Injeksi SPARQL pada pencarian	200	200	Berhasil
+47	Keamanan	Endpoint SPARQL tidak terekspos	404	404	Berhasil
+48	Keamanan	Respons API dokumen	200	200	Berhasil
+49	Keamanan	Nomor dokumen sensitif tidak bocor	tidak mengandung:"document_number"	tidak ditemukan	Berhasil

@@ -5,13 +5,14 @@ namespace App\Http\Controllers\Web\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
 class OntologyController extends Controller
 {
     public function index(): View
     {
-        $this->authorize('view-ontology');
+        Gate::authorize('view-ontology');
 
         $config = config('pao.ontology');
         $path = (string) ($config['path'] ?? base_path('ontology'));

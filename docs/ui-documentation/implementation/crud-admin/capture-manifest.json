@@ -1,0 +1,69 @@
+{
+  "email": "crud.demo.1797687976861@pao.test",
+  "srUrl": "http://127.0.0.1:8765/admin/staff-registrations/3",
+  "results": [
+    {
+      "name": "Create form",
+      "rel": "staff-registration/01-create-form.png",
+      "ok": true,
+      "url": "http://127.0.0.1:8765/pendaftaran-petugas",
+      "file": "/home/lian/proyek/simantic-desember/docs/ui-documentation/implementation/crud-admin/staff-registration/01-create-form.png"
+    },
+    {
+      "name": "Create success",
+      "rel": "staff-registration/02-create-success.png",
+      "ok": true,
+      "url": "http://127.0.0.1:8765/pendaftaran-petugas/berhasil",
+      "file": "/home/lian/proyek/simantic-desember/docs/ui-documentation/implementation/crud-admin/staff-registration/02-create-success.png"
+    },
+    {
+      "name": "Read list before",
+      "rel": "staff-registration/03-read-list.png",
+      "ok": true,
+      "url": "http://127.0.0.1:8765/admin/staff-registrations",
+      "file": "/home/lian/proyek/simantic-desember/docs/ui-documentation/implementation/crud-admin/staff-registration/03-read-list.png"
+    },
+    {
+      "name": "Read detail",
+      "rel": "staff-registration/04-read-detail.png",
+      "ok": true,
+      "url": "http://127.0.0.1:8765/admin/staff-registrations/3",
+      "file": "/home/lian/proyek/simantic-desember/docs/ui-documentation/implementation/crud-admin/staff-registration/04-read-detail.png"
+    },
+    {
+      "name": "Update form",
+      "rel": "staff-registration/05-update-form.png",
+      "ok": true,
+      "url": "http://127.0.0.1:8765/admin/staff-registrations/3",
+      "file": "/home/lian/proyek/simantic-desember/docs/ui-documentation/implementation/crud-admin/staff-registration/05-update-form.png"
+    },
+    {
+      "name": "Update success",
+      "rel": "staff-registration/06-update-success.png",
+      "ok": true,
+      "url": "http://127.0.0.1:8765/admin/staff-registrations/3",
+      "file": "/home/lian/proyek/simantic-desember/docs/ui-documentation/implementation/crud-admin/staff-registration/06-update-success.png"
+    },
+    {
+      "name": "Delete unavailable",
+      "rel": "staff-registration/07-delete-unavailable.png",
+      "ok": true,
+      "url": "http://127.0.0.1:8765/admin/staff-registrations/3 (tidak ada tombol/dialog hapus pada implementasi)",
+      "file": "/home/lian/proyek/simantic-desember/docs/ui-documentation/implementation/crud-admin/staff-registration/07-delete-unavailable.png"
+    },
+    {
+      "name": "Pengguna read list",
+      "rel": "pengguna/03-read-list.png",
+      "ok": true,
+      "url": "http://127.0.0.1:8765/admin/users",
+      "file": "/home/lian/proyek/simantic-desember/docs/ui-documentation/implementation/crud-admin/pengguna/03-read-list.png"
+    },
+    {
+      "name": "Pengguna unavailable operations",
+      "rel": "pengguna/07-unavailable-operations.png",
+      "ok": true,
+      "url": "http://127.0.0.1:8765/admin/users (read-only: tidak ada create/update/delete)",
+      "file": "/home/lian/proyek/simantic-desember/docs/ui-documentation/implementation/crud-admin/pengguna/07-unavailable-operations.png"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dokumentasi Pengujian Ontologi PAO Semantic</title>
+<style>
+  :root { --bg:#f6f8fb; --card:#ffffff; --ink:#1f2937; --muted:#5b6472; --line:#d9e1ea; --ok:#166534; --okbg:#dcfce7; --fail:#991b1b; --failbg:#fee2e2; --accent:#0f4c81; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: "Segoe UI", Arial, sans-serif; background:var(--bg); color:var(--ink); line-height:1.45; }
+  .wrap { max-width: 1366px; margin: 0 auto; padding: 24px; }
+  .header { background:linear-gradient(135deg,#0f4c81,#1a6aa3); color:white; padding:28px 28px 22px; border-radius:14px; box-shadow:0 2px 8px rgba(15,76,129,.18); }
+  .header h1 { margin:0 0 8px; font-size:30px; letter-spacing:.2px; }
+  .header p { margin:4px 0; color:#e7f1f8; }
+  .meta { margin-top:12px; font-size:14px; color:#d7e8f5; }
+  .section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px; margin-top:20px; box-shadow:0 1px 2px rgba(0,0,0,.04); }
+  h2 { margin:0 0 6px; font-size:22px; color:#123b5e; }
+  h3 { margin:18px 0 8px; font-size:16px; color:#123b5e; }
+  .sub { color:var(--muted); margin:0 0 14px; font-size:14px; }
+  .cmd { background:#f1f5f9; border:1px solid #dbe5ef; padding:10px 12px; border-radius:8px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:13px; margin:8px 0 12px; }
+  pre { background:#0f172a; color:#e5eef7; padding:16px; border-radius:10px; overflow:auto; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:13px; line-height:1.5; margin:10px 0 0; white-space:pre-wrap; word-break:break-word; }
+  .badge { display:inline-block; padding:6px 12px; border-radius:999px; font-size:12px; font-weight:700; letter-spacing:.3px; vertical-align:middle; }
+  .badge.ok { background:var(--okbg); color:var(--ok); border:1px solid #86efac; }
+  .badge.fail { background:var(--failbg); color:var(--fail); border:1px solid #fca5a5; }
+  .row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:6px 0 10px; }
+  table { width:100%; border-collapse:collapse; margin-top:10px; font-size:14px; }
+  th, td { border:1px solid var(--line); padding:10px 10px; vertical-align:top; }
+  th { background:#f3f7fb; color:#123b5e; text-align:left; }
+  .pill { display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700; }
+  .pill.ok { background:var(--okbg); color:var(--ok); }
+  .pill.fail { background:var(--failbg); color:var(--fail); }
+  .note { font-size:13px; color:var(--muted); margin-top:12px; }
+  .footer { margin:18px 4px 4px; font-size:12px; color:var(--muted); }
+  .grid2 { display:grid; grid-template-columns:1fr; gap:16px; }
+  .kpi { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:12px; margin-top:14px; }
+  .kpi .box { border:1px solid var(--line); background:#fbfdff; border-radius:10px; padding:12px; }
+  .kpi .label { font-size:12px; color:var(--muted); }
+  .kpi .value { font-size:20px; font-weight:700; color:#123b5e; margin-top:4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header" id="top">
+    <h1>Dokumentasi Pengujian Ontologi PAO Semantic</h1>
+    <p>Bukti eksekusi nyata pengujian validasi ontologi dan pemeriksaan konsistensi reasoner HermiT.</p>
+    <div class="meta">Waktu pengujian: <strong>2026-12-20 10:50:55 WIB</strong> &nbsp;|&nbsp; Lingkungan: Linux (lokal proyek) &nbsp;|&nbsp; Sumber output: log eksekusi aktual</div>
+  </div>
+
+  <div class="section" id="ringkasan">
+    <div class="row"><h2 style="margin:0">Ringkasan Hasil Pengujian</h2> <span class="badge ok">SEMUA PENGUJIAN TERDETEKSI BERHASIL</span></div>
+    <p class="sub">Ringkasan ini diturunkan dari output log aktual, bukan isian manual.</p>
+    <div class="kpi">
+      <div class="box"><div class="label">Status Validasi Ontologi</div><div class="value">LULUS</div></div>
+      <div class="box"><div class="label">Status HermiT</div><div class="value">CONSISTENT</div></div>
+      <div class="box"><div class="label">Unsatisfiable Classes</div><div class="value">0</div></div>
+      <div class="box"><div class="label">Kueri SPARQL Lulus</div><div class="value">2/2</div></div>
+    </div>
+    <table>
+      <thead><tr><th style="width:56px">No</th><th>Pengujian</th><th style="width:260px">Status (berdasarkan output aktual)</th></tr></thead>
+      <tbody><tr><td>1</td><td>Validasi sintaks file Turtle (.ttl)</td><td><span class='pill ok'>BERHASIL</span></td></tr><tr><td>2</td><td>Kesetaraan representasi OWL RDF/XML dan Turtle</td><td><span class='pill ok'>BERHASIL</span></td></tr><tr><td>3</td><td>Validasi SHACL data sintetis valid (conforms)</td><td><span class='pill ok'>BERHASIL</span></td></tr><tr><td>4</td><td>Validasi SHACL data tidak valid (violation terdeteksi)</td><td><span class='pill ok'>BERHASIL</span></td></tr><tr><td>5</td><td>Eksekusi kueri document-summary.rq</td><td><span class='pill ok'>BERHASIL</span></td></tr><tr><td>6</td><td>Eksekusi kueri person-family.rq</td><td><span class='pill ok'>BERHASIL</span></td></tr><tr><td>7</td><td>Konsistensi ontologi HermiT</td><td><span class='pill ok'>Consistent: true</span></td></tr><tr><td>8</td><td>Unsatisfiable classes HermiT</td><td><span class='pill ok'>0</span></td></tr><tr><td>9</td><td>Inferensi ElectronicIdentityCard</td><td><span class='pill ok'>BERHASIL</span></td></tr><tr><td>10</td><td>Inferensi document_001</td><td><span class='pill ok'>BERHASIL</span></td></tr></tbody>
+    </table>
+    <p class="note">Catatan: pesan "SEMUA VALIDASI LULUS" ditampilkan hanya karena dihasilkan oleh skrip <code>validate.sh</code> pada log aktual.</p>
+  </div>
+
+  <div class="section" id="validasi">
+    <div class="row"><h2 style="margin:0">1. Pengujian Validasi Ontologi</h2> <span class="badge ok">BERHASIL</span></div>
+    <p class="sub">Skrip: <code>tools/validation/validate.sh</code> (Apache Jena riot/shacl/arq). Output disimpan ke <code>docs/testing/evidence/ontology-validation.txt</code>.</p>
+    <h3>Perintah yang dijalankan</h3>
+    <div class="cmd">./tools/validation/validate.sh</div>
+    <h3>Output terminal aktual</h3>
+    <pre>[validation] 1/5 Memeriksa sintaks Turtle...
+[main] INFO org.apache.jena.riot - File: ontology/population-administration.ttl
+[main] INFO org.apache.jena.riot - File: ontology/population-shapes.ttl
+[main] INFO org.apache.jena.riot - File: ontology/synthetic-individuals.ttl
+[main] INFO org.apache.jena.riot - File: ontology/fixtures/invalid-document.ttl
+[validation] 2/5 Memeriksa kesetaraan OWL (RDF/XML) dan Turtle...
+[validation] 3/5 Menggabungkan ontologi untuk target SHACL...
+[validation] 4/5 Menjalankan SHACL pada data sintetis (harus conforms)...
+[validation]     Menjalankan SHACL pada fixture invalid (harus violation)...
+[validation] 5/5 Menjalankan query SPARQL contoh...
+[validation]     OK: ontology/queries/document-summary.rq
+[validation]     OK: ontology/queries/person-family.rq
+[validation] SEMUA VALIDASI LULUS.
+</pre>
+  </div>
+
+  <div class="section" id="hermit">
+    <div class="row"><h2 style="margin:0">2. Pengujian Konsistensi Ontologi Menggunakan HermiT</h2> <span class="badge ok">BERHASIL</span></div>
+    <p class="sub">Skrip: <code>tools/reasoner/run.sh</code> (HermiT + OWL API). Output disimpan ke <code>docs/testing/evidence/reasoner-hermit.txt</code>.</p>
+    <h3>Perintah yang dijalankan</h3>
+    <div class="cmd">./tools/reasoner/run.sh</div>
+    <h3>Output terminal aktual</h3>
+    <pre>[reasoner] Mengonversi ABox sintetis ke RDF/XML...
+[reasoner] Menjalankan HermiT...
+Consistent: true
+Unsatisfiable classes: 0
+Superclasses of &lt;http://example.org/pao#ElectronicIdentityCard&gt;:
+  - http://www.w3.org/2002/07/owl#Thing
+  - http://example.org/pao#IdentityDocument
+  - http://example.org/pao#PopulationDocument
+Types of &lt;http://example.org/pao#document_001&gt;:
+  - http://www.w3.org/2002/07/owl#Thing
+  - http://example.org/pao#ElectronicIdentityCard
+  - http://example.org/pao#IdentityDocument
+  - http://example.org/pao#PopulationDocument
+</pre>
+    <p class="note">Verifikasi yang diharapkan: Consistent: true; Unsatisfiable classes: 0; inferensi ElectronicIdentityCard mencakup owl#Thing, pao#IdentityDocument, pao#PopulationDocument; inferensi document_001 mencakup owl#Thing, pao#ElectronicIdentityCard, pao#IdentityDocument, pao#PopulationDocument.</p>
+  </div>
+
+  <div class="footer">Dokumen ini dibuat otomatis dari log eksekusi aktual untuk keperluan dokumentasi akademik PAO Semantic. Tidak ada hasil pengujian yang diisi manual.</div>
+</div>
+</body>
+</html>

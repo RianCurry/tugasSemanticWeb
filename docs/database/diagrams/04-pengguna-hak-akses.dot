@@ -1,0 +1,101 @@
+digraph G {
+graph [rankdir=LR, labelloc=t, fontsize=18, fontname="Helvetica", label="PAO Semantic - Pengguna dan Hak Akses", splines=spline, nodesep=0.5, ranksep=0.8, pad=0.3, overlap=false];
+node [shape=plain, fontname="Helvetica", fontsize=10];
+edge [fontname="Helvetica", fontsize=9, color="#555555", arrowsize=0.8];
+"users" [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD BGCOLOR="#2F5F8F" COLSPAN="3"><FONT COLOR="white"><B>users</B></FONT></TD></TR>
+<TR><TD BGCOLOR="#E8EEF5"><B>Kolom</B></TD><TD BGCOLOR="#E8EEF5"><B>Tipe</B></TD><TD BGCOLOR="#E8EEF5"><B>Key</B></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#FFF9DB"><B>id</B></TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">PK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">name</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(255)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">email</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(255)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">email_verified_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">password</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(255)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">remember_token</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(100)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">created_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">updated_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">account_status</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(20)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">phone</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(30)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">institution</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(255)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">organizational_unit</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(255)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">position</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(255)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">jurisdiction</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(255)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">suspended_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+</TABLE>>];
+"roles" [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD BGCOLOR="#2F5F8F" COLSPAN="3"><FONT COLOR="white"><B>roles</B></FONT></TD></TR>
+<TR><TD BGCOLOR="#E8EEF5"><B>Kolom</B></TD><TD BGCOLOR="#E8EEF5"><B>Tipe</B></TD><TD BGCOLOR="#E8EEF5"><B>Key</B></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#FFF9DB"><B>id</B></TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">PK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">name</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(50)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">description</TD><TD ALIGN="LEFT" BGCOLOR="white">text</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">created_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">updated_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+</TABLE>>];
+"permissions" [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD BGCOLOR="#2F5F8F" COLSPAN="3"><FONT COLOR="white"><B>permissions</B></FONT></TD></TR>
+<TR><TD BGCOLOR="#E8EEF5"><B>Kolom</B></TD><TD BGCOLOR="#E8EEF5"><B>Tipe</B></TD><TD BGCOLOR="#E8EEF5"><B>Key</B></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#FFF9DB"><B>id</B></TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">PK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">name</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(255)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">description</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(255)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">created_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">updated_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+</TABLE>>];
+"user_roles" [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD BGCOLOR="#2F5F8F" COLSPAN="3"><FONT COLOR="white"><B>user_roles</B></FONT></TD></TR>
+<TR><TD BGCOLOR="#E8EEF5"><B>Kolom</B></TD><TD BGCOLOR="#E8EEF5"><B>Tipe</B></TD><TD BGCOLOR="#E8EEF5"><B>Key</B></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#FFF9DB"><B>id</B></TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">PK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#F0FAF0"><B>user_id</B></TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">FK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#F0FAF0"><B>role_id</B></TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">FK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">created_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">updated_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+</TABLE>>];
+"role_permissions" [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD BGCOLOR="#2F5F8F" COLSPAN="3"><FONT COLOR="white"><B>role_permissions</B></FONT></TD></TR>
+<TR><TD BGCOLOR="#E8EEF5"><B>Kolom</B></TD><TD BGCOLOR="#E8EEF5"><B>Tipe</B></TD><TD BGCOLOR="#E8EEF5"><B>Key</B></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#FFF9DB"><B>id</B></TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">PK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#F0FAF0"><B>role_id</B></TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">FK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#F0FAF0"><B>permission_id</B></TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">FK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">created_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">updated_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+</TABLE>>];
+"staff_registrations" [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD BGCOLOR="#2F5F8F" COLSPAN="3"><FONT COLOR="white"><B>staff_registrations</B></FONT></TD></TR>
+<TR><TD BGCOLOR="#E8EEF5"><B>Kolom</B></TD><TD BGCOLOR="#E8EEF5"><B>Tipe</B></TD><TD BGCOLOR="#E8EEF5"><B>Key</B></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#FFF9DB"><B>id</B></TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">PK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#F0FAF0"><B>user_id</B></TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">FK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">full_name</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(255)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">email</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(255)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">phone</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(30)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">institution</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(255)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">organizational_unit</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(255)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">position</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(255)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">jurisdiction</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(255)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">access_reason</TD><TD ALIGN="LEFT" BGCOLOR="white">text</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">supporting_document_path</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(255)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">status</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(20)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#F0FAF0"><B>reviewed_by</B></TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">FK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">reviewed_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">rejection_reason</TD><TD ALIGN="LEFT" BGCOLOR="white">text</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">created_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">updated_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+</TABLE>>];
+"personal_access_tokens" [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD BGCOLOR="#2F5F8F" COLSPAN="3"><FONT COLOR="white"><B>personal_access_tokens</B></FONT></TD></TR>
+<TR><TD BGCOLOR="#E8EEF5"><B>Kolom</B></TD><TD BGCOLOR="#E8EEF5"><B>Tipe</B></TD><TD BGCOLOR="#E8EEF5"><B>Key</B></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#FFF9DB"><B>id</B></TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">PK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">tokenable_type</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(255)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">tokenable_id</TD><TD ALIGN="LEFT" BGCOLOR="white">bigint</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">name</TD><TD ALIGN="LEFT" BGCOLOR="white">text</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">token</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(64)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">abilities</TD><TD ALIGN="LEFT" BGCOLOR="white">text</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">last_used_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">expires_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">created_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">updated_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+</TABLE>>];
+"role_permissions" -> "roles" [label="role_id -&gt; id"];
+"role_permissions" -> "permissions" [label="permission_id -&gt; id"];
+"staff_registrations" -> "users" [label="reviewed_by -&gt; id"];
+"staff_registrations" -> "users" [label="user_id -&gt; id"];
+"user_roles" -> "roles" [label="role_id -&gt; id"];
+"user_roles" -> "users" [label="user_id -&gt; id"];
+}

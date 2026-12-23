@@ -58,13 +58,13 @@
             <dl class="kv">
                 <dt>Pencarian penduduk</dt>
                 <dd>{{ \Illuminate\Support\Facades\Gate::allows('search-citizens') ? 'Diizinkan' : 'Tidak diizinkan' }}</dd>
-                <dt>Administrasi pengguna</dt>
+                <dt>Administrasi sistem</dt>
                 <dd>{{ \Illuminate\Support\Facades\Gate::allows('access-admin') ? 'Diizinkan' : 'Tidak diizinkan' }}</dd>
                 <dt>Audit log</dt>
                 <dd>{{ \Illuminate\Support\Facades\Gate::allows('view-audit-logs') ? 'Diizinkan' : 'Tidak diizinkan' }}</dd>
                 <dt>Ontologi</dt>
                 <dd>{{ \Illuminate\Support\Facades\Gate::allows('view-ontology') ? 'Diizinkan' : 'Tidak diizinkan' }}</dd>
-                <dt>Pengelolaan sumber data</dt>
+                <dt>Sumber data & status sistem</dt>
                 <dd>{{ \Illuminate\Support\Facades\Gate::allows('manage-sources') ? 'Diizinkan' : 'Tidak diizinkan' }}</dd>
             </dl>
             <div class="form-actions" style="margin-top: 1.25rem;">
@@ -72,7 +72,9 @@
                     @csrf
                     <button class="btn btn-danger" type="submit">Keluar dari sesi</button>
                 </form>
-                <a class="btn" href="{{ route('status.show') }}">Status sistem</a>
+                @can('view-system-status')
+                <a class="btn" href="{{ route('admin.status.show') }}">Status sistem</a>
+                @endcan
             </div>
         </div>
     </section>

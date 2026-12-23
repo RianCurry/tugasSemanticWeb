@@ -18,7 +18,7 @@
             </p>
         </div>
         <div class="inline">
-            <a class="btn btn-primary" href="{{ route('status.show') }}">Periksa ulang</a>
+            <a class="btn btn-primary" href="{{ route('admin.status.show') }}">Periksa ulang</a>
             <a class="btn" href="{{ route('health') }}">JSON /health</a>
         </div>
     </div>

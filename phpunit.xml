@@ -29,6 +29,12 @@
         <env name="DB_DATABASE" value="pao_test"/>
         <env name="DB_USERNAME" value="pao"/>
         <env name="DB_URL" value=""/>
+        <env name="FUSEKI_BASE_URL" value="http://127.0.0.1:3031"/>
+        <env name="FUSEKI_DATASET" value="pao_test"/>
+        <env name="FUSEKI_QUERY_PATH" value="/query"/>
+        <env name="FUSEKI_UPDATE_PATH" value="/update"/>
+        <env name="FUSEKI_TIMEOUT" value="3"/>
+        <env name="PII_HMAC_KEY" value="phpunit-testing-only-key"/>
         <env name="MAIL_MAILER" value="array"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>

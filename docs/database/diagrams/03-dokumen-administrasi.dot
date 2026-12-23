@@ -1,0 +1,115 @@
+digraph G {
+graph [rankdir=LR, labelloc=t, fontsize=18, fontname="Helvetica", label="PAO Semantic - Dokumen Administrasi", splines=spline, nodesep=0.5, ranksep=0.8, pad=0.3, overlap=false];
+node [shape=plain, fontname="Helvetica", fontsize=10];
+edge [fontname="Helvetica", fontsize=9, color="#555555", arrowsize=0.8];
+"documents" [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD BGCOLOR="#2F5F8F" COLSPAN="3"><FONT COLOR="white"><B>documents</B></FONT></TD></TR>
+<TR><TD BGCOLOR="#E8EEF5"><B>Kolom</B></TD><TD BGCOLOR="#E8EEF5"><B>Tipe</B></TD><TD BGCOLOR="#E8EEF5"><B>Key</B></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#FFF9DB"><B>id</B></TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">PK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">document_reference</TD><TD ALIGN="LEFT" BGCOLOR="white">uuid</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#F0FAF0"><B>document_type_id</B></TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">FK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#F0FAF0"><B>family_id</B></TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">FK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#F0FAF0"><B>issued_by_id</B></TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">FK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#F0FAF0"><B>issued_region_id</B></TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">FK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#F0FAF0"><B>data_source_id</B></TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">FK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">document_number_encrypted</TD><TD ALIGN="LEFT" BGCOLOR="white">text</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">document_number_hash</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(255)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">issue_date</TD><TD ALIGN="LEFT" BGCOLOR="white">date</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">expiry_date</TD><TD ALIGN="LEFT" BGCOLOR="white">date</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">last_updated</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">created_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">updated_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+</TABLE>>];
+"document_types" [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD BGCOLOR="#2F5F8F" COLSPAN="3"><FONT COLOR="white"><B>document_types</B></FONT></TD></TR>
+<TR><TD BGCOLOR="#E8EEF5"><B>Kolom</B></TD><TD BGCOLOR="#E8EEF5"><B>Tipe</B></TD><TD BGCOLOR="#E8EEF5"><B>Key</B></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#FFF9DB"><B>id</B></TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">PK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">code</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(50)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">name</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(150)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">category</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(100)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">description</TD><TD ALIGN="LEFT" BGCOLOR="white">text</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">created_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">updated_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+</TABLE>>];
+"document_statuses" [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD BGCOLOR="#2F5F8F" COLSPAN="3"><FONT COLOR="white"><B>document_statuses</B></FONT></TD></TR>
+<TR><TD BGCOLOR="#E8EEF5"><B>Kolom</B></TD><TD BGCOLOR="#E8EEF5"><B>Tipe</B></TD><TD BGCOLOR="#E8EEF5"><B>Key</B></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#FFF9DB"><B>id</B></TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">PK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">code</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(50)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">name</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(100)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">description</TD><TD ALIGN="LEFT" BGCOLOR="white">text</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">created_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">updated_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+</TABLE>>];
+"document_status_history" [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD BGCOLOR="#2F5F8F" COLSPAN="3"><FONT COLOR="white"><B>document_status_history</B></FONT></TD></TR>
+<TR><TD BGCOLOR="#E8EEF5"><B>Kolom</B></TD><TD BGCOLOR="#E8EEF5"><B>Tipe</B></TD><TD BGCOLOR="#E8EEF5"><B>Key</B></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#FFF9DB"><B>id</B></TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">PK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#F0FAF0"><B>document_id</B></TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">FK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#F0FAF0"><B>status_id</B></TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">FK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#F0FAF0"><B>data_source_id</B></TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">FK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">valid_from</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">valid_until</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">recorded_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">status_note</TD><TD ALIGN="LEFT" BGCOLOR="white">text</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">created_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">updated_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+</TABLE>>];
+"document_subjects" [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD BGCOLOR="#2F5F8F" COLSPAN="3"><FONT COLOR="white"><B>document_subjects</B></FONT></TD></TR>
+<TR><TD BGCOLOR="#E8EEF5"><B>Kolom</B></TD><TD BGCOLOR="#E8EEF5"><B>Tipe</B></TD><TD BGCOLOR="#E8EEF5"><B>Key</B></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#FFF9DB"><B>id</B></TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">PK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#F0FAF0"><B>document_id</B></TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">FK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#F0FAF0"><B>person_id</B></TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">FK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">subject_role</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(50)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">created_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">updated_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+</TABLE>>];
+"government_institutions" [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD BGCOLOR="#2F5F8F" COLSPAN="3"><FONT COLOR="white"><B>government_institutions</B></FONT></TD></TR>
+<TR><TD BGCOLOR="#E8EEF5"><B>Kolom</B></TD><TD BGCOLOR="#E8EEF5"><B>Tipe</B></TD><TD BGCOLOR="#E8EEF5"><B>Key</B></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#FFF9DB"><B>id</B></TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">PK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">institution_code</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(50)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">institution_name</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(255)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#F0FAF0"><B>region_id</B></TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">FK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">created_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">updated_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+</TABLE>>];
+"persons" [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD BGCOLOR="#2F5F8F" COLSPAN="3"><FONT COLOR="white"><B>persons</B></FONT></TD></TR>
+<TR><TD BGCOLOR="#E8EEF5"><B>Kolom</B></TD><TD BGCOLOR="#E8EEF5"><B>Tipe</B></TD><TD BGCOLOR="#E8EEF5"><B>Key</B></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#FFF9DB"><B>id</B></TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">PK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">person_reference</TD><TD ALIGN="LEFT" BGCOLOR="white">uuid</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">full_name</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(255)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">birth_date</TD><TD ALIGN="LEFT" BGCOLOR="white">date</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">gender_code</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(20)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#F0FAF0"><B>birth_region_id</B></TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">FK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">created_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">updated_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+</TABLE>>];
+"users" [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD BGCOLOR="#2F5F8F" COLSPAN="3"><FONT COLOR="white"><B>users</B></FONT></TD></TR>
+<TR><TD BGCOLOR="#E8EEF5"><B>Kolom</B></TD><TD BGCOLOR="#E8EEF5"><B>Tipe</B></TD><TD BGCOLOR="#E8EEF5"><B>Key</B></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#FFF9DB"><B>id</B></TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">PK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">name</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(255)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">email</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(255)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">email_verified_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">password</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(255)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">remember_token</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(100)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">created_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">updated_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">account_status</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(20)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">phone</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(30)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">institution</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(255)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">organizational_unit</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(255)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">position</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(255)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">jurisdiction</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(255)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">suspended_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+</TABLE>>];
+"document_status_history" -> "document_statuses" [label="status_id -&gt; id"];
+"document_status_history" -> "documents" [label="document_id -&gt; id"];
+"document_subjects" -> "persons" [label="person_id -&gt; id"];
+"document_subjects" -> "documents" [label="document_id -&gt; id"];
+"documents" -> "government_institutions" [label="issued_by_id -&gt; id"];
+"documents" -> "document_types" [label="document_type_id -&gt; id"];
+}

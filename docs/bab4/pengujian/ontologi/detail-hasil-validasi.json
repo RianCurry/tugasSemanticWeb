@@ -1,0 +1,51 @@
+{
+  "timestamp": "2026-12-18T13:08:20.922466+07:00",
+  "shapes_file": "ontology/population-shapes.ttl",
+  "node_shapes": [
+    "<http://example.org/pao#CitizenShape>",
+    "<http://example.org/pao#DocumentShape>",
+    "<http://example.org/pao#PersonShape>",
+    "<http://example.org/pao#ProvenanceShape>",
+    "<http://example.org/pao#StatusAssertionShape>"
+  ],
+  "node_shape_count": 5,
+  "data_valid": {
+    "files": [
+      "ontology/population-administration.ttl",
+      "ontology/synthetic-individuals.ttl"
+    ],
+    "conforms": true,
+    "violation_count": 0,
+    "violations": [],
+    "report_text_excerpt": "Conforms",
+    "exit_code": 0
+  },
+  "data_invalid": {
+    "files": [
+      "ontology/population-administration.ttl",
+      "ontology/fixtures/invalid-document.ttl"
+    ],
+    "conforms": false,
+    "violation_count": 2,
+    "violations": [
+      {
+        "?focus": "<http://example.org/pao#document_invalid>",
+        "?path": "<http://example.org/pao#documentReference>",
+        "?severity": "<http://www.w3.org/ns/shacl#Violation>",
+        "?message": "\"Dokumen wajib memiliki tepat satu referensi pseudonim.\"@id",
+        "?sourceShape": "_:B870f574b2c015dd58fc184dc3ad6b690",
+        "?constraint": "<http://www.w3.org/ns/shacl#MinCountConstraintComponent>"
+      },
+      {
+        "?focus": "<http://example.org/pao#document_invalid>",
+        "?path": "<http://example.org/pao#hasDocumentType>",
+        "?severity": "<http://www.w3.org/ns/shacl#Violation>",
+        "?message": "\"Dokumen wajib memiliki tepat satu tipe dokumen.\"@id",
+        "?sourceShape": "_:B584155a43a943c881b6885a56adeafaa",
+        "?constraint": "<http://www.w3.org/ns/shacl#MinCountConstraintComponent>"
+      }
+    ],
+    "report_text_excerpt": "Node=<http://example.org/pao#document_invalid>\n  Path=<http://example.org/pao#documentReference>\n  Message: Dokumen wajib memiliki tepat satu referensi pseudonim.\nNode=<http://example.org/pao#document_invalid>\n  Path=<http://example.org/pao#hasDocumentType>\n  Message: Dokumen wajib memiliki tepat satu tipe dokumen.",
+    "exit_code": 0
+  }
+}

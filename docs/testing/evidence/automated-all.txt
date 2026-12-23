@@ -1,0 +1,241 @@
+
+   PASS  Tests\Unit\ExampleTest
+  ✓ that true is true                                                    0.01s  
+
+   PASS  Tests\Unit\SearchNormalizerTest
+  ✓ names are trimmed collapsed and lower cased                          0.98s  
+  ✓ dates are normalised to iso format                                   0.04s  
+  ✓ invalid date is rejected                                             0.04s  
+  ✓ identity number is reduced to digits                                 0.04s  
+  ✓ blank values are dropped from criteria                               0.04s  
+
+   PASS  Tests\Unit\SparqlServiceTest
+  ✓ literals are escaped for sparql                                      0.11s  
+  ✓ valid iri is accepted                                                0.05s  
+  ✓ injection attempts are rejected                                      0.04s  
+  ✓ javascript or relative iri is rejected                               0.04s  
+  ✓ empty person list returns no rows                                    0.04s  
+  ✓ document query walks the subclass hierarchy                          0.14s  
+
+   PASS  Tests\Feature\ApiIntegrationTest
+  ✓ health endpoints are consistent across aliases                       2.05s  
+  ✓ api auth alias issues and accepts a token                            0.71s  
+  ✓ search alias matches the versioned contract                          0.52s  
+  ✓ search alias requires authentication and returns json                0.32s  
+  ✓ search results are paginated and page size is bounded                0.44s  
+  ✓ unknown api routes return json errors                                0.36s  
+
+   PASS  Tests\Feature\AuthTest
+  ✓ login screen is available to guests                                  0.26s  
+  ✓ valid web credentials authenticate the user                          0.55s  
+  ✓ invalid web credentials are rejected                                 0.50s  
+  ✓ authenticated user can logout from web                               0.24s  
+  ✓ dashboard requires authentication                                    0.29s  
+  ✓ api login returns token and roles                                    0.26s  
+  ✓ api login rejects invalid credentials                                0.47s  
+  ✓ api me requires authentication                                       0.22s  
+  ✓ api me returns the authenticated user                                0.21s  
+  ✓ api logout revokes the current token                                 0.26s  
+  ✓ admin endpoint requires authentication                               0.26s  
+  ✓ non admin is forbidden from admin endpoint                           0.22s  
+  ✓ administrator can list users                                         0.24s  
+  ✓ login is rate limited                                                0.73s  
+
+   PASS  Tests\Feature\CitizenSearchTest
+  ✓ single attribute search is rejected                                  0.30s  
+  ✓ two attribute search returns exact match                             0.30s  
+  ✓ partial name returns strong match                                    0.28s  
+  ✓ unknown citizen returns no match                                     0.30s  
+  ✓ multiple candidates return ambiguous match                           0.31s  
+  ✓ search can match mother name                                         0.31s  
+  ✓ search can match identity number                                     0.31s  
+  ✓ audit log does not store raw identity values                         0.30s  
+  ✓ user without search permission is forbidden                          0.35s  
+  ✓ search requires authentication                                       0.20s  
+  ✓ search is rate limited per user                                      0.31s  
+
+   PASS  Tests\Feature\CitizenServiceTest
+  ✓ it creates citizen with protected identity                           0.19s  
+  ✓ profile masks identity number                                        0.13s  
+  ✓ duplicate identity number is rejected                                0.11s  
+  ✓ full name is required                                                0.09s  
+  ✓ it finds citizen by reference                                        0.10s  
+  ✓ it returns null for invalid reference                                0.10s  
+  ✓ profile exposes parent names from relationships                      0.13s  
+  ✓ identity hash is stored without plaintext                            0.11s  
+
+   PASS  Tests\Feature\DatabaseSchemaTest
+  ✓ all canonical tables exist                                           0.16s  
+  ✓ pg trgm extension and search index exist                             0.11s  
+  ✓ person relationship cannot reference itself                          0.11s  
+  ✓ only one open mother relationship per person                         0.12s  
+  ✓ semantic mapping requires exactly one owner                          0.09s  
+  ✓ semantic mapping rejects multiple owners                             0.12s  
+  ✓ search audit criteria count cannot be negative                       0.11s  
+  ✓ data source type is restricted                                       0.10s  
+  ✓ pii cloak round trips and fingerprints deterministically             0.09s  
+  ✓ eloquent relationships resolve                                       0.18s  
+
+   PASS  Tests\Feature\DocumentApiTest
+  ✓ guest cannot access documents                                        0.36s  
+  ✓ roles without document access are forbidden                          0.42s  
+  ✓ operator can view document information without sensitive number      0.42s  
+  ✓ document can be resolved by numeric id and alias route               0.36s  
+  ✓ history returns ordered status assertions with provenance            0.41s  
+  ✓ unknown document returns not found                                   0.35s  
+
+   PASS  Tests\Feature\DocumentPolicyTest
+  ✓ roles allowed to view documents                                      0.58s  
+  ✓ roles denied document access still receive forbidden                 0.44s  
+  ✓ guest cannot view documents                                          0.37s  
+  ✓ super admin can open document detail from web                        0.52s  
+  ✓ web document detail is forbidden for restricted roles                0.40s  
+
+   PASS  Tests\Feature\DocumentServiceTest
+  ✓ document is resolved by reference and primary key                    0.31s  
+  ✓ unknown identifier is not found                                      0.22s  
+  ✓ summary exposes classification status and provenance                 0.25s  
+  ✓ latest status prefers the entry effective at reference time          0.26s  
+  ✓ latest status falls back to newest record when nothing is effective  0.29s  
+  ✓ history is ordered from newest to oldest                             0.35s  
+
+   PASS  Tests\Feature\DummyPopulationSeederTest
+  ✓ seeder creates exactly 100 marked dummy persons idempotently        11.94s  
+  ✓ family memberships and relationships are consistent                  8.06s  
+  ✓ documents and statuses cover complete and incomplete scenarios       7.19s  
+  ✓ search scenarios work with dummy data                                7.43s  
+  ✓ dummy residents have consistent region hierarchy                     6.92s  
+  ✓ purge command only removes marked dummy data                         9.63s  
+
+   PASS  Tests\Feature\EntityResolutionServiceTest
+  ✓ all attributes matching exactly yields exact                         0.16s  
+  ✓ partial name match yields strong                                     0.12s  
+  ✓ conflicting attribute excludes candidate                             0.12s  
+  ✓ multiple qualifying candidates are ambiguous                         0.11s  
+  ✓ mother name is matched through relationship                          0.20s  
+  ✓ identity number is matched by fingerprint                            0.14s  
+
+   PASS  Tests\Feature\ExampleTest
+  ✓ the application returns a successful response                        0.06s  
+
+   PASS  Tests\Feature\FamilyServiceTest
+  ✓ it creates family with reference                                     0.10s  
+  ✓ it adds active members with roles                                    0.14s  
+  ✓ membership is historical when moving family                          0.15s  
+  ✓ duplicate membership on same date is rejected                        0.11s  
+  ✓ membership can be ended                                              0.16s  
+  ✓ family members are scoped by date                                    0.14s  
+  ✓ cannot create head without person                                    0.08s  
+
+   PASS  Tests\Feature\FusekiClientTest
+  ✓ select returns plain binding values                                  0.07s  
+  ✓ select posts the query to the dataset endpoint                       0.04s  
+  ✓ query failure raises semantic unavailable                            0.08s  
+  ✓ unconfigured client raises semantic unavailable                      0.03s  
+  ✓ ping returns false when fuseki is down                               0.03s  
+
+   PASS  Tests\Feature\FusekiIntegrationTest
+  ✓ configuration points to isolated test instance                       0.11s  
+  ✓ publish and verify against test graph                                1.22s  
+  ✓ sparql and stored queries return semantic documents and family       1.17s  
+  ✓ graph replace and update are observable                              0.54s  
+  ✓ fuseki outage keeps postgresql search and marks semantic unavailabl… 0.62s  
+  ✓ query failure raises unavailable exception                           0.10s  
+
+   PASS  Tests\Feature\HealthCheckTest
+  ✓ health endpoint reports database and reachable fuseki                0.11s  
+  ✓ web health alias matches the api contract                            0.11s  
+  ✓ health degrades gracefully when fuseki is down                       0.09s  
+  ✓ health marks fuseki as unconfigured without a base url               0.10s  
+
+   PASS  Tests\Feature\OntologyValidationTest
+  ✓ ontology artifacts are present                                       0.05s  
+  ✓ ontology owl shacl and sparql pipeline passes                       36.51s  
+
+   PASS  Tests\Feature\PublicSearchAndRegistrationTest
+  ✓ guest can search without login and results hide sensitive data       0.29s  
+  ✓ public search rejects identity number field                          0.28s  
+  ✓ guest cannot access dashboard or admin                               0.30s  
+  ✓ staff registration creates pending account without role              0.35s  
+  ✓ pending account cannot login or access dashboard                     0.30s  
+  ✓ non admin cannot approve registration                                0.28s  
+  ✓ public cannot approve registration                                   0.26s  
+  ✓ super admin can approve registration and assign role                 0.35s  
+  ✓ admin instansi can approve registration in same institution          0.37s  
+  ✓ admin instansi cannot approve registration for other institution     0.27s  
+  ✓ admin instansi cannot assign super admin role                        0.30s  
+  ✓ admin instansi cannot approve without permission                     0.33s  
+  ✓ admin cannot approve own registration                                0.31s  
+  ✓ admin can reject registration                                        0.35s  
+  ✓ cannot reprocess processed registration                              0.30s  
+  ✓ privilege escalation via request is blocked                          0.38s  
+  ✓ bootstrap super admin command creates user without default credenti… 0.30s  
+  ✓ bootstrap super admin command refuses when already exists            0.34s  
+  ✓ public search handles fuseki unavailable                             0.38s  
+
+   PASS  Tests\Feature\RdfGraphBuilderTest
+  ✓ graph is pseudonymous and contains semantic relations                0.35s  
+
+   PASS  Tests\Feature\RelationshipServiceTest
+  ✓ person cannot relate to themselves                                   0.10s  
+  ✓ it records mother and father relationships                           0.15s  
+  ✓ duplicate active mother is rejected                                  0.12s  
+  ✓ assigning new mother closes previous relationship                    0.15s  
+  ✓ relationship can be ended                                            0.13s  
+  ✓ database rejects self relationship even without service              0.10s  
+  ✓ invalid valid range is rejected                                      0.10s  
+
+   PASS  Tests\Feature\SearchPerformanceTest
+  ✓ search p95 stays within the three second budget                      1.91s  
+
+   PASS  Tests\Feature\SecurityTest
+  ✓ search and document api do not expose sensitive numbers              0.43s  
+  ✓ web citizen and document pages do not expose sensitive numbers       0.53s  
+  ✓ guest cannot access sensitive web pages                              0.38s  
+  ✓ web login is rate limited                                            0.69s  
+  ✓ search audit does not store raw identity values                      0.41s  
+  ✓ person names are escaped to prevent xss                              0.38s  
+  ✓ authenticated api rate limiter blocks excessive requests             0.31s  
+  ✓ sparql is not exposed through the application                        0.30s  
+  ✓ search input cannot inject sql                                       0.33s  
+
+   PASS  Tests\Feature\SemanticSearchTest
+  ✓ search still works when fuseki is unavailable                        0.32s  
+  ✓ search works when fuseki is not configured                           0.29s  
+  ✓ semantic documents are merged when fuseki responds                   0.31s  
+
+   PASS  Tests\Feature\SemanticSyncServiceTest
+  ✓ mappings are created for all resource types                          0.18s  
+  ✓ publish uploads ontology and abox to fuseki                          0.19s  
+  ✓ verify states semantic unavailable when fuseki is down               0.12s  
+  ✓ verify counts document subclasses                                    0.14s  
+  ✓ mappings are idempotent                                              0.12s  
+
+   PASS  Tests\Feature\TestingAdminSeederTest
+  ✓ seeder creates one active administrator with hashed password         0.24s  
+  ✓ seeder is idempotent                                                 0.23s  
+  ✓ seeded admin can login and open dashboard                            0.30s  
+  ✓ seeded admin can login through api                                   0.24s  
+  ✓ wrong password is rejected                                           0.41s  
+  ✓ seeder refuses to run outside local and testing                      0.20s  
+
+   PASS  Tests\Feature\WebFrontendTest
+  ✓ guests are redirected from protected pages                           0.31s  
+  ✓ guest can open public search page                                    0.30s  
+  ✓ operator can open dashboard and search form                          0.44s  
+  ✓ search requires at least two attributes                              0.32s  
+  ✓ search results render match status and documents                     0.48s  
+  ✓ search results hide raw identity numbers                             0.44s  
+  ✓ ambiguous search shows manual verification notice                    0.40s  
+  ✓ citizen detail masks identity numbers                                0.42s  
+  ✓ citizen detail returns not found for invalid reference               0.30s  
+  ✓ operator can view document detail and history                        0.50s  
+  ✓ document pages are forbidden for researcher                          0.40s  
+  ✓ sources and status pages render                                      0.46s  
+  ✓ account page shows roles and capabilities                            0.41s  
+  ✓ admin pages enforce role restrictions                                0.53s  
+  ✓ search is visible in audit log for administrator                     0.47s  
+
+  Tests:    181 passed (1903 assertions)
+  Duration: 139.59s
+

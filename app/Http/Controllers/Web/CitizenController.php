@@ -6,13 +6,14 @@ use App\Http\Controllers\Controller;
 use App\Models\Document;
 use App\Services\Citizen\CitizenService;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
 class CitizenController extends Controller
 {
     public function show(string $reference, CitizenService $citizens): View
     {
-        $this->authorize('search-citizens');
+        Gate::authorize('access-admin');
 
         $person = $citizens->findByReference($reference);
 

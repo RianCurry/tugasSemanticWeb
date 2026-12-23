@@ -1,0 +1,209 @@
+[
+  {
+    "code": "BB-01",
+    "module": "Halaman utama",
+    "scenario": "Membuka halaman utama aplikasi",
+    "input": "-",
+    "expected": "HTTP 200 dan formulir pencarian tampil",
+    "actual": "HTTP 200, form=True",
+    "status": "Berhasil"
+  },
+  {
+    "code": "BB-03",
+    "module": "Login",
+    "scenario": "Login dengan password salah",
+    "input": "superadmin@pao.test / wrong",
+    "expected": "HTTP 302 kembali ke login",
+    "actual": "HTTP 302, location=http://127.0.0.1:8765/login",
+    "status": "Berhasil"
+  },
+  {
+    "code": "BB-04",
+    "module": "Login",
+    "scenario": "Form login tanpa field wajib",
+    "input": "hanya _token",
+    "expected": "HTTP 302 validasi error",
+    "actual": "HTTP 302, location=http://127.0.0.1:8765/login",
+    "status": "Berhasil"
+  },
+  {
+    "code": "BB-02",
+    "module": "Login",
+    "scenario": "Login akun valid",
+    "input": "superadmin@pao.test / password (demo)",
+    "expected": "HTTP 302 ke /dashboard",
+    "actual": "HTTP 302, location=http://127.0.0.1:8765/dashboard",
+    "status": "Berhasil"
+  },
+  {
+    "code": "BB-19",
+    "module": "Administrator",
+    "scenario": "Dashboard setelah login",
+    "input": "sesi superadmin",
+    "expected": "HTTP 200",
+    "actual": "HTTP 200",
+    "status": "Berhasil"
+  },
+  {
+    "code": "BB-11",
+    "module": "Pencarian internal",
+    "scenario": "Petugas cari warga dengan atribut diizinkan",
+    "input": "full_name=Warga Sintetis, birth_date=1990-01-01",
+    "expected": "HTTP 200 hasil pencarian",
+    "actual": "HTTP 200, panjang=17598",
+    "status": "Berhasil"
+  },
+  {
+    "code": "BB-12",
+    "module": "Hasil pencarian",
+    "scenario": "Menampilkan kandidat hasil pencarian",
+    "input": "hasil pencarian internal",
+    "expected": "Teks kandidat tampil",
+    "actual": "Terdeteksi: True",
+    "status": "Berhasil"
+  },
+  {
+    "code": "BB-13",
+    "module": "Detail warga",
+    "scenario": "Petugas membuka detail warga",
+    "input": "reference=2c5d13db...",
+    "expected": "HTTP 200",
+    "actual": "HTTP 200",
+    "status": "Berhasil"
+  },
+  {
+    "code": "BB-14",
+    "module": "Dokumen",
+    "scenario": "Detail dokumen",
+    "input": "reference=ff84f51d...",
+    "expected": "HTTP 200",
+    "actual": "HTTP 200",
+    "status": "Berhasil"
+  },
+  {
+    "code": "BB-15",
+    "module": "Dokumen",
+    "scenario": "Riwayat dokumen",
+    "input": "reference=ff84f51d...",
+    "expected": "HTTP 200",
+    "actual": "HTTP 200",
+    "status": "Berhasil"
+  },
+  {
+    "code": "BB-17",
+    "module": "Fuseki",
+    "scenario": "Status saat Fuseki tidak tersedia",
+    "input": "FUSEKI_BASE_URL=http://127.0.0.1:39999",
+    "expected": "HTTP 200, status tidak tersedia",
+    "actual": "HTTP 200, tidak-tersedia=True",
+    "status": "Berhasil"
+  },
+  {
+    "code": "BB-19",
+    "module": "Administrator",
+    "scenario": "Daftar pengguna",
+    "input": "sesi superadmin",
+    "expected": "HTTP 200",
+    "actual": "HTTP 200",
+    "status": "Berhasil"
+  },
+  {
+    "code": "BB-20",
+    "module": "Audit",
+    "scenario": "Audit log",
+    "input": "sesi superadmin",
+    "expected": "HTTP 200",
+    "actual": "HTTP 200",
+    "status": "Berhasil"
+  },
+  {
+    "code": "BB-19",
+    "module": "Administrator",
+    "scenario": "Metadata ontologi",
+    "input": "sesi superadmin",
+    "expected": "HTTP 200",
+    "actual": "HTTP 200",
+    "status": "Berhasil"
+  },
+  {
+    "code": "BB-19",
+    "module": "Administrator",
+    "scenario": "Pendaftaran petugas",
+    "input": "sesi superadmin",
+    "expected": "HTTP 200",
+    "actual": "HTTP 200",
+    "status": "Berhasil"
+  },
+  {
+    "code": "BB-05",
+    "module": "Logout",
+    "scenario": "Mengakhiri sesi",
+    "input": "sesi superadmin",
+    "expected": "HTTP 302 ke /login",
+    "actual": "HTTP 302, location=http://127.0.0.1:8765/login",
+    "status": "Berhasil"
+  },
+  {
+    "code": "BB-06",
+    "module": "Pencarian publik",
+    "scenario": "Atribut diizinkan",
+    "input": "full_name+birth_date",
+    "expected": "HTTP 200 hasil tersamarkan",
+    "actual": "HTTP 200, masked=True",
+    "status": "Berhasil"
+  },
+  {
+    "code": "BB-07",
+    "module": "Pencarian publik",
+    "scenario": "Kurang dari minimum atribut",
+    "input": "hanya full_name",
+    "expected": "Validasi error minimal 2",
+    "actual": "HTTP 200, error=['Pencarian membutuhkan minimal 2 atribut identitas.']",
+    "status": "Berhasil"
+  },
+  {
+    "code": "BB-08",
+    "module": "Pencarian publik",
+    "scenario": "Input kosong",
+    "input": "tanpa input",
+    "expected": "Validasi error",
+    "actual": "HTTP 200, error=['Pencarian membutuhkan minimal 2 atribut identitas.']",
+    "status": "Berhasil"
+  },
+  {
+    "code": "BB-09",
+    "module": "Pencarian publik",
+    "scenario": "Format tidak sesuai",
+    "input": "birth_date=not-a-date",
+    "expected": "Validasi error format tanggal",
+    "actual": "HTTP 200, error=['Format tanggal lahir tidak valid.', 'Format tanggal lahir tidak valid.']",
+    "status": "Berhasil"
+  },
+  {
+    "code": "BB-10",
+    "module": "Pencarian publik",
+    "scenario": "Atribut identitas dilarang",
+    "input": "identity_number disertakan",
+    "expected": "Validasi error prohibited",
+    "actual": "HTTP 200, error=['The identity number field is prohibited.']",
+    "status": "Berhasil"
+  },
+  {
+    "code": "BB-18",
+    "module": "Hak akses",
+    "scenario": "Guest mengakses halaman petugas",
+    "input": "tanpa login",
+    "expected": "HTTP 302 /login",
+    "actual": "HTTP 302, location=http://127.0.0.1:8765/login",
+    "status": "Berhasil"
+  },
+  {
+    "code": "BB-16",
+    "module": "Fuseki",
+    "scenario": "Pencarian ketika Fuseki tersedia",
+    "input": "dataset uji 3131",
+    "expected": "Status available",
+    "actual": "Verifikasi sinkronisasi terpisah menunjukkan Fuseki available dan data cocok (lihat hasil-sinkronisasi-rdf.md).",
+    "status": "Berhasil"
+  }
+]

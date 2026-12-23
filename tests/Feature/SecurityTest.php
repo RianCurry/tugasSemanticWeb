@@ -34,10 +34,10 @@ class SecurityTest extends TestCase
 
     public function test_search_and_document_api_do_not_expose_sensitive_numbers(): void
     {
-        $operator = $this->userWithRole(RoleName::Operator);
+        $admin = $this->userWithRole(RoleName::Admin);
         [$document, $person] = $this->sensitiveFixture();
 
-        Sanctum::actingAs($operator);
+        Sanctum::actingAs($admin);
 
         $search = $this->postJson('/api/v1/search/citizens', [
             'full_name' => $person->full_name,
@@ -58,16 +58,16 @@ class SecurityTest extends TestCase
         }
     }
 
-    public function test_web_citizen_and_document_pages_do_not_expose_sensitive_numbers(): void
+    public function test_web_citizen_and_document_pages_do_not_expose_sensitive_numbers_for_admin(): void
     {
-        $operator = $this->userWithRole(RoleName::Operator);
+        $admin = $this->userWithRole(RoleName::Admin);
         [$document, $person] = $this->sensitiveFixture();
 
-        $citizen = $this->actingAs($operator)
+        $citizen = $this->actingAs($admin)
             ->get('/citizens/'.$person->person_reference)
             ->assertOk();
 
-        $documentPage = $this->actingAs($operator)
+        $documentPage = $this->actingAs($admin)
             ->get('/documents/'.$document->document_reference)
             ->assertOk();
 
@@ -113,10 +113,10 @@ class SecurityTest extends TestCase
 
     public function test_search_audit_does_not_store_raw_identity_values(): void
     {
-        $operator = $this->userWithRole(RoleName::Operator);
+        $admin = $this->userWithRole(RoleName::Admin);
         [, $person] = $this->sensitiveFixture();
 
-        Sanctum::actingAs($operator);
+        Sanctum::actingAs($admin);
 
         $this->postJson('/api/v1/search/citizens', [
             'full_name' => $person->full_name,
@@ -135,13 +135,13 @@ class SecurityTest extends TestCase
 
     public function test_person_names_are_escaped_to_prevent_xss(): void
     {
-        $operator = $this->userWithRole(RoleName::Operator);
+        $admin = $this->userWithRole(RoleName::Admin);
         $person = Person::factory()->create([
             'full_name' => '<script>alert("xss")</script>',
             'birth_date' => '1990-01-01',
         ]);
 
-        $this->actingAs($operator)
+        $this->actingAs($admin)
             ->get('/citizens/'.$person->person_reference)
             ->assertOk()
             ->assertDontSee('<script>alert("xss")</script>', false)
@@ -152,7 +152,7 @@ class SecurityTest extends TestCase
     {
         config(['pao.auth.api_rate_per_minute' => 2]);
 
-        Sanctum::actingAs($this->userWithRole(RoleName::Operator));
+        Sanctum::actingAs($this->userWithRole(RoleName::User));
 
         $this->getJson('/api/v1/auth/me')->assertOk();
         $this->getJson('/api/v1/auth/me')->assertOk();
@@ -161,7 +161,7 @@ class SecurityTest extends TestCase
 
     public function test_sparql_is_not_exposed_through_the_application(): void
     {
-        Sanctum::actingAs($this->userWithRole(RoleName::Administrator));
+        Sanctum::actingAs($this->userWithRole(RoleName::Admin));
 
         foreach (['/sparql', '/api/v1/sparql', '/api/sparql'] as $path) {
             $this->getJson($path)->assertNotFound();
@@ -173,9 +173,9 @@ class SecurityTest extends TestCase
 
     public function test_search_input_cannot_inject_sql(): void
     {
-        $operator = $this->userWithRole(RoleName::Operator);
+        $admin = $this->userWithRole(RoleName::User);
 
-        Sanctum::actingAs($operator);
+        Sanctum::actingAs($admin);
 
         $this->postJson('/api/v1/search/citizens', [
             'full_name' => "' OR 1=1 --",

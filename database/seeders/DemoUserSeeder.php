@@ -24,10 +24,22 @@ class DemoUserSeeder extends Seeder
         $password = (string) env('PAO_DEMO_PASSWORD', 'password');
 
         $accounts = [
-            ['name' => 'Administrator Demo', 'email' => 'admin@pao.test', 'role' => RoleName::Administrator],
-            ['name' => 'Operator Demo', 'email' => 'operator@pao.test', 'role' => RoleName::Operator],
-            ['name' => 'Data Manager Demo', 'email' => 'data@pao.test', 'role' => RoleName::DataManager],
-            ['name' => 'Researcher Demo', 'email' => 'researcher@pao.test', 'role' => RoleName::Researcher],
+            [
+                'name' => 'Admin Demo',
+                'email' => 'admin@pao.test',
+                'role' => RoleName::Admin,
+                'institution' => 'Disdukcapil Kota Bandung',
+                'organizational_unit' => 'Sekretariat',
+                'position' => 'Administrator Sistem',
+            ],
+            [
+                'name' => 'User Demo',
+                'email' => 'user@pao.test',
+                'role' => RoleName::User,
+                'institution' => null,
+                'organizational_unit' => null,
+                'position' => null,
+            ],
         ];
 
         foreach ($accounts as $account) {
@@ -38,11 +50,15 @@ class DemoUserSeeder extends Seeder
                 [
                     'name' => $account['name'],
                     'password' => Hash::make($password),
+                    'account_status' => 'active',
                     'email_verified_at' => now(),
+                    'institution' => $account['institution'] ?? null,
+                    'organizational_unit' => $account['organizational_unit'] ?? null,
+                    'position' => $account['position'] ?? null,
                 ],
             );
 
-            $user->roles()->syncWithoutDetaching([$role->id]);
+            $user->roles()->sync([$role->id]);
         }
     }
 }

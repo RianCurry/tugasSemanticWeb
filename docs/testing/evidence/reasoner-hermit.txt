@@ -1,0 +1,13 @@
+[reasoner] Mengonversi ABox sintetis ke RDF/XML...
+[reasoner] Menjalankan HermiT...
+Consistent: true
+Unsatisfiable classes: 0
+Superclasses of <http://example.org/pao#ElectronicIdentityCard>:
+  - http://www.w3.org/2002/07/owl#Thing
+  - http://example.org/pao#IdentityDocument
+  - http://example.org/pao#PopulationDocument
+Types of <http://example.org/pao#document_001>:
+  - http://www.w3.org/2002/07/owl#Thing
+  - http://example.org/pao#ElectronicIdentityCard
+  - http://example.org/pao#IdentityDocument
+  - http://example.org/pao#PopulationDocument

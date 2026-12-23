@@ -34,6 +34,9 @@
         </div>
         <div class="inline">
             <a class="btn btn-primary" href="{{ route('search.index') }}">Pencarian baru</a>
+            @guest
+                <a class="btn" href="{{ route('login') }}">Masuk</a>
+            @endguest
         </div>
     </div>
 
@@ -42,15 +45,23 @@
             <div class="inline" style="justify-content: space-between;">
                 <div class="inline">
                     <span class="badge {{ $statusBadge }}">{{ $statusLabel }}</span>
+                    @unless($publicMode ?? false)
                     <span class="badge {{ $result['semantic_status'] === 'available' ? 'badge-success' : 'badge-muted' }}">
                         Semantic: {{ $result['semantic_status'] === 'available' ? 'tersedia' : 'tidak tersedia' }}
                     </span>
+                    @endunless
                 </div>
                 <span class="muted small">Per halaman {{ $result['per_page'] }}</span>
             </div>
 
             @if ($statusNote !== '')
                 <p class="muted small" style="margin: .75rem 0 0;">{{ $statusNote }}</p>
+            @endif
+
+            @if (!($publicMode ?? false) && $result['semantic_status'] !== 'available')
+                <p class="muted small" style="margin:.75rem 0 0;">
+                    Enrichment semantik sedang tidak tersedia; hasil di bawah berasal dari pencarian basis data operasional.
+                </p>
             @endif
 
             @if ($apiStatus === 'ambiguous_match')
@@ -71,26 +82,36 @@
 
     @forelse ($result['candidates'] as $candidate)
         @php
-            $reference = (string) $candidate['person_reference'];
-            $maskedReference = strlen($reference) > 12
+            $reference = (string) ($candidate['person_reference'] ?? '');
+            $maskedReference = $reference !== '' && strlen($reference) > 12
                 ? substr($reference, 0, 8).'…'.substr($reference, -4)
-                : $reference;
+                : ($reference !== '' ? $reference : '—');
         @endphp
         <section class="card" style="margin-bottom: 1rem;">
             <div class="card-header">
                 <div>
                     <h2 class="card-title">{{ $candidate['full_name'] }}</h2>
-                    <div class="muted small mono" title="Referensi pseudonim">{{ $maskedReference }}</div>
+                    @unless($publicMode ?? false)
+                        <div class="muted small mono" title="Referensi pseudonim">{{ $maskedReference }}</div>
+                    @endunless
                 </div>
                 <div class="inline">
                     <span class="badge badge-info">Skor {{ number_format((float) $candidate['match_score'], 2) }}</span>
-                    <a class="btn btn-sm" href="{{ route('citizens.show', ['reference' => $reference]) }}">Detail penduduk</a>
+                    @if(!($publicMode ?? false) && $reference !== '')
+                        <a class="btn btn-sm" href="{{ route('citizens.show', ['reference' => $reference]) }}">Detail penduduk</a>
+                    @endif
                 </div>
             </div>
             <div class="card-body">
                 <dl class="kv" style="margin-bottom: 1rem;">
                     <dt>Tanggal lahir</dt>
-                    <dd>{{ $candidate['birth_date'] ? \Illuminate\Support\Carbon::parse($candidate['birth_date'])->format('d/m/Y') : '—' }}</dd>
+                    <dd>
+                        @if(!empty($candidate['birth_date']))
+                            {{ ($publicMode ?? false) ? $candidate['birth_date'] : \Illuminate\Support\Carbon::parse($candidate['birth_date'])->format('d/m/Y') }}
+                        @else
+                            —
+                        @endif
+                    </dd>
                     <dt>Jenis kelamin</dt>
                     <dd>{{ $candidate['gender_code'] === 'MALE' ? 'Laki-laki' : ($candidate['gender_code'] === 'FEMALE' ? 'Perempuan' : '—') }}</dd>
                     <dt>Atribut cocok</dt>
@@ -115,9 +136,11 @@
                                     <th>Jenis</th>
                                     <th>Kategori</th>
                                     <th>Status</th>
+                                    @unless($publicMode ?? false)
                                     <th>Sumber</th>
                                     <th>Pembaruan</th>
                                     <th></th>
+                                    @endunless
                                 </tr>
                             </thead>
                             <tbody>
@@ -133,11 +156,15 @@
                                                 <span class="badge badge-muted">Belum tercatat</span>
                                             @endif
                                         </td>
+                                        @unless($publicMode ?? false)
                                         <td>{{ $document['source'] ?? '—' }}</td>
                                         <td>{{ $formatDate($document['last_updated']) }}</td>
                                         <td>
-                                            <a class="btn btn-sm" href="{{ route('documents.show', ['document' => $document['document_reference']]) }}">Lihat</a>
+                                            @if(!empty($document['document_reference']))
+                                                <a class="btn btn-sm" href="{{ route('documents.show', ['document' => $document['document_reference']]) }}">Lihat</a>
+                                            @endif
                                         </td>
+                                        @endunless
                                     </tr>
                                 @endforeach
                             </tbody>

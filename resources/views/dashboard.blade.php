@@ -29,29 +29,27 @@
             </p>
         </div>
         <div class="inline">
-            @can('search-citizens')
-                <a class="btn btn-primary" href="{{ route('search.index') }}">Mulai pencarian</a>
-            @endcan
-            <a class="btn" href="{{ route('status.show') }}">Lihat status sistem</a>
+            <a class="btn btn-primary" href="{{ route('search.index') }}">Mulai pencarian</a>
+            <a class="btn" href="{{ route('admin.status.show') }}">Lihat status sistem</a>
         </div>
     </div>
 
-    <section class="grid grid-4" aria-label="Ringkasan pencarian">
+    <section class="grid grid-4" aria-label="Ringkasan data">
+        <div class="card"><div class="card-body stat">
+            <div class="stat-value">{{ number_format($counts['persons'] ?? 0, 0, ',', '.') }}</div>
+            <div class="stat-label">Total penduduk</div>
+        </div></div>
+        <div class="card"><div class="card-body stat">
+            <div class="stat-value">{{ number_format($counts['families'] ?? 0, 0, ',', '.') }}</div>
+            <div class="stat-label">Total keluarga</div>
+        </div></div>
+        <div class="card"><div class="card-body stat">
+            <div class="stat-value">{{ number_format($counts['documents'] ?? 0, 0, ',', '.') }}</div>
+            <div class="stat-label">Total dokumen</div>
+        </div></div>
         <div class="card"><div class="card-body stat">
             <div class="stat-value">{{ number_format($counts['searches'], 0, ',', '.') }}</div>
             <div class="stat-label">Total pencarian</div>
-        </div></div>
-        <div class="card"><div class="card-body stat">
-            <div class="stat-value">{{ number_format($counts['found'], 0, ',', '.') }}</div>
-            <div class="stat-label">Hasil ditemukan</div>
-        </div></div>
-        <div class="card"><div class="card-body stat">
-            <div class="stat-value">{{ number_format($counts['ambiguous'], 0, ',', '.') }}</div>
-            <div class="stat-label">Hasil ambigu</div>
-        </div></div>
-        <div class="card"><div class="card-body stat">
-            <div class="stat-value">{{ number_format($counts['no_match'], 0, ',', '.') }}</div>
-            <div class="stat-label">Tidak ditemukan</div>
         </div></div>
     </section>
 
@@ -92,7 +90,7 @@
     <section class="card" style="margin-top: 1rem;">
         <div class="card-header">
             <h2 class="card-title">Pembaruan sumber data</h2>
-            <a class="small" href="{{ route('sources.index') }}">Lihat semua sumber</a>
+            <a class="small" href="{{ route('admin.sources.index') }}">Lihat semua sumber</a>
         </div>
         @if ($sources->isEmpty())
             <div class="empty">Belum ada sumber data yang terdaftar.</div>

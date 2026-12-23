@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UI-11 Status Sistem — PAO Semantic (Mockup)</title><link rel="stylesheet" href="../shared.css"></head>
+<body>
+<header class="site-header">
+  <div class="brand"><span class="brand-mark">PAO</span> PAO Semantic</div>
+  <nav class="nav"><a class="" href="UI-05.html">Dashboard</a><a class="" href="UI-01.html">Pencarian</a><a class="" href="UI-10.html">Sumber</a><a class="active" href="UI-11.html">Status</a><a href="UI-13.html" class="">Pengguna</a><a href="UI-14.html" class="">Pendaftaran</a><a href="UI-15.html" class="">Audit</a><a href="UI-16.html" class="">Ontologi</a></nav>
+  <div class="user-menu"><span><strong>Admin Sistem</strong> · Administrator</span><span class="btn btn-sm">Keluar</span></div>
+</header>
+<main class="container">
+<div class="page-header">
+  <div><h1 class="page-title">Status sistem</h1><p class="page-subtitle">Pemeriksaan langsung koneksi PostgreSQL dan Apache Jena Fuseki. Diperbarui pada 19/12/2026 15:00:00.</p></div>
+  <div class="inline"><span class="btn btn-primary">Periksa ulang</span><span class="btn">JSON /health</span></div>
+</div>
+<section class="card" style="margin-bottom:16px"><div class="card-body"><div class="inline" style="justify-content:space-between"><div><span class="badge badge-success">Layanan utama beroperasi</span> <span class="muted small">Lingkungan local</span></div><span class="muted small">Laravel 12.x · PHP 8.3.x</span></div></div></section>
+<div class="grid grid-2">
+  <section class="card"><div class="card-header"><h2 class="card-title">PostgreSQL</h2></div><div class="card-body"><dl class="kv"><dt>Status</dt><dd><span class="badge badge-success">Terhubung</span></dd><dt>Latensi</dt><dd>3 ms</dd></dl></div></section>
+  <section class="card"><div class="card-header"><h2 class="card-title">Apache Jena Fuseki</h2></div><div class="card-body"><dl class="kv"><dt>Status</dt><dd><span class="badge badge-muted">Belum dikonfigurasi</span></dd><dt>HTTP status</dt><dd>—</dd><dt>Latensi</dt><dd>—</dd></dl><p class="muted small" style="margin:14px 0 0">Fuseki bersifat internal. Bila tidak tersedia, pencarian berbasis PostgreSQL tetap berjalan.</p></div></section>
+</div>
+<section class="card" style="margin-top:16px"><div class="card-header"><h2 class="card-title">Informasi aplikasi</h2></div><div class="card-body"><dl class="kv"><dt>Nama</dt><dd>PAO Semantic</dd><dt>Lingkungan</dt><dd>local</dd><dt>Versi Laravel</dt><dd>12.x</dd><dt>Versi PHP</dt><dd>8.3.x</dd></dl></div></section>
+</main>
+<footer class="footer">PAO Semantic · Sistem informasi administrasi kependudukan berbasis ontologi</footer>
+</body></html>

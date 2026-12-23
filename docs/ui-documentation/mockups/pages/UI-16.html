@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UI-16 Audit Log — PAO Semantic (Mockup)</title><link rel="stylesheet" href="../shared.css"></head>
+<body>
+<header class="site-header">
+  <div class="brand"><span class="brand-mark">PAO</span> PAO Semantic</div>
+  <nav class="nav"><a class="" href="UI-05.html">Dashboard</a><a class="" href="UI-01.html">Pencarian</a><a class="" href="UI-10.html">Sumber</a><a class="" href="UI-11.html">Status</a><a href="UI-13.html" class="">Pengguna</a><a href="UI-14.html" class="">Pendaftaran</a><a href="UI-15.html" class="active">Audit</a><a href="UI-16.html" class="">Ontologi</a></nav>
+  <div class="user-menu"><span><strong>Admin Sistem</strong> · Administrator</span><span class="btn btn-sm">Keluar</span></div>
+</header>
+<main class="container">
+<div class="page-header">
+  <div><h1 class="page-title">Audit log</h1><p class="page-subtitle">Jejak pencarian disimpan tanpa nilai identitas mentah. Setiap baris hanya memuat metadata pencarian dan sidik jari kriteria (fingerprint).</p></div>
+</div>
+<section class="grid grid-4" style="margin-bottom:16px">
+  <div class="card"><div class="card-body"><div class="stat-value">128</div><div class="stat-label">Total pencarian</div></div></div>
+  <div class="card"><div class="card-body"><div class="stat-value">84</div><div class="stat-label">Ditemukan</div></div></div>
+  <div class="card"><div class="card-body"><div class="stat-value">12</div><div class="stat-label">Ambigu</div></div></div>
+  <div class="card"><div class="card-body"><div class="stat-value">32</div><div class="stat-label">Tidak ditemukan</div></div></div>
+</section>
+<section class="card"><div class="card-header"><h2 class="card-title">Aktivitas pencarian</h2><span class="muted small">128 catatan</span></div>
+  <div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Pengguna</th><th>Tipe</th><th>Jumlah atribut</th><th>Hasil</th></tr></thead><tbody>
+    <tr><td>19/12/2026 14:21</td><td>Operator Demo<div class="muted small">operator@pao.test</div></td><td>citizen</td><td>2</td><td><span class="badge badge-success">Cocok penuh</span></td></tr>
+    <tr><td>19/12/2026 14:10</td><td>Admin Sistem<div class="muted small">admin@pao.test</div></td><td>citizen</td><td>3</td><td><span class="badge badge-warning">Ambigu</span></td></tr>
+    <tr><td>19/12/2026 13:55</td><td>Operator Demo<div class="muted small">operator@pao.test</div></td><td>citizen</td><td>2</td><td><span class="badge badge-muted">Tidak ditemukan</span></td></tr>
+    <tr><td>19/12/2026 13:40</td><td>Operator Demo<div class="muted small">operator@pao.test</div></td><td>citizen</td><td>2</td><td><span class="badge badge-info">Cocok kuat</span></td></tr>
+  </tbody></table></div>
+</section>
+</main>
+<footer class="footer">PAO Semantic · Sistem informasi administrasi kependudukan berbasis ontologi</footer>
+</body></html>

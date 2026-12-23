@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>pao.public</title>
+        <!-- Tell the browser to be responsive to screen width -->
+        <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+        <link rel="icon" type="image/png" sizes="16x16" href="favicon.png">
+        <!-- Bootstrap 3.3.5 -->
+        <link rel="stylesheet" href="bower/admin-lte/bootstrap/css/bootstrap.min.css">
+        <!-- Font Awesome -->
+        <link rel="stylesheet" href="bower/font-awesome/css/font-awesome.min.css">
+        <!-- Ionicons -->
+        <link rel="stylesheet" href="bower/ionicons/css/ionicons.min.css">
+        <!-- DataTables -->
+        <link rel="stylesheet" href="bower/datatables.net-bs/css/dataTables.bootstrap.min.css">
+        <link rel="stylesheet" href="bower/datatables.net-buttons-bs/css/buttons.bootstrap.min.css">
+        <!-- Code Mirror -->
+        <link rel="stylesheet" href="bower/codemirror/codemirror.css">
+        <!-- Fonts -->
+        <link href='fonts/indieflower/indie-flower.css' rel='stylesheet' type='text/css'>
+        <link href='fonts/source-sans-pro/source-sans-pro.css' rel='stylesheet' type='text/css'>
+
+        <!-- Theme style -->
+        <link rel="stylesheet" href="bower/admin-lte/dist/css/AdminLTE.min.css">
+        <!-- Salvattore -->
+        <link rel="stylesheet" href="bower/salvattore/salvattore.css">
+        <!-- AdminLTE Skins. Choose a skin from the css/skins
+           folder instead of downloading all of them to reduce the load. -->
+        <link rel="stylesheet" href="bower/admin-lte/dist/css/skins/_all-skins.min.css">
+        <!-- SchemaSpy -->
+        <link rel="stylesheet" href="schemaSpy.css">
+
+        <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+        <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+        <!--[if lt IE 9]>
+        <script src="bower/html5shiv/html5shiv.min.js"></script>
+        <script src="bower/respond/respond.min.js"></script>
+        <![endif]-->
+    </head>
+    <!-- ADD THE CLASS layout-top-nav TO REMOVE THE SIDEBAR. -->
+    <body class="hold-transition skin-blue layout-top-nav">
+        <div class="wrapper">
+            <header class="main-header">
+                <nav class="navbar navbar-static-top">
+                    <div class="container">
+                        <div class="navbar-header">
+                            <a href="index.html" class="navbar-brand"><b>pao</b></a><span class="navbar-brand" style="padding-left: 0">.public</span>
+                            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse"><i class="fa fa-bars"></i></button>
+                        </div>
+
+                        <!-- Collect the nav links, forms, and other content for toggling -->
+                        <div class="collapse navbar-collapse pull-left" id="navbar-collapse">
+                            <ul class="nav navbar-nav">
+                                <li><a href="index.html">Tables <span class="sr-only">(current)</span></a></li>
+                                <li><a href="columns.html" title="All of the columns in the schema">Columns</a></li>
+                                <li><a href="constraints.html" title="Useful for diagnosing error messages that just give constraint name or number">Constraints</a></li>
+                                <li><a href="relationships.html" title="Diagram of table relationships">Relationships</a></li>
+                                <li><a href="orphans.html" title="View of tables with neither parents nor children">Orphan&nbsp;Tables</a></li>
+                                <li><a href="anomalies.html" title="Things that might not be quite right">Anomalies</a></li>
+                                <li><a href="routines.html" title="Procedures and functions">Routines</a></li>
+                            </ul>
+                        </div>
+                        <!-- /.navbar-collapse -->
+                        <!-- Navbar Right Menu -->
+                    </div>
+                    <!-- /.container-fluid -->
+                </nav>
+            </header>
+            <!-- Main content -->
+            <!-- Full Width Column -->
+            <div class="content-wrapper">
+                <!-- Content Header (Page header) -->
+                <section class="content-header">
+                    <h1>All Relationships</h1>
+                </section>
+                <!-- Main content -->
+                <section class="content">
+                    <div class="box box-primary">
+                        <div class="box-header with-border">
+                            <i class="fa fa-code-fork"></i>
+                            <h3 class="box-title">Diagrams</h3>
+                        </div>
+                        <div class="box-body">
+                            <div class="nav-tabs-custom">
+                                <!-- Tabs within a box -->
+                                <h5>By default only columns that are primary keys, foreign keys or indexes are shown.</h5>
+                                <ul class="nav nav-tabs pull-left ui-sortable-handle">
+                                    <li class="active"><a href="#compactDegreeImg-chart" data-toggle="tab" aria-expanded="true">Compact</a></li>
+                                    <li class=""><a href="#largeDegreeImg-chart" data-toggle="tab" aria-expanded="true">Large</a></li>
+                                    <li class=""><a href="#compactimpliedDegreeImg-chart" data-toggle="tab" aria-expanded="true">Compact Implied</a></li>
+                                    <li class=""><a href="#largeimpliedDegreeImg-chart" data-toggle="tab" aria-expanded="true">Large Implied</a></li>
+                                </ul>
+                                <div class="tab-content no-padding">
+                                    <div class="chart tab-pane active" id="compactDegreeImg-chart" style="position: relative; overflow-x:auto;">
+                                        <map id="compactRelationshipsDiagram" name="compactRelationshipsDiagram">
+<area shape="rect" id="node1" href="tables/document_status_history.html" target="_top" title="document_status_history" alt="" coords="1088,2035,1387,2275">
+<area shape="rect" id="node6" href="tables/documents.html" target="_top" title="documents" alt="" coords="709,1747,1025,2075">
+<area shape="rect" id="node7" href="tables/data_sources.html" target="_top" title="data_sources" alt="" coords="422,2293,613,2417">
+<area shape="rect" id="node18" href="tables/document_statuses.html" target="_top" title="document_statuses" alt="" coords="742,2093,991,2246">
+<area shape="rect" id="node2" href="tables/administrative_regions.html" target="_top" title="administrative_regions" alt="" coords="47,1935,327,2117">
+<area shape="rect" id="node3" href="tables/permissions.html" target="_top" title="permissions" alt="" coords="776,64,957,217">
+<area shape="rect" id="node4" href="tables/persons.html" target="_top" title="persons" alt="" coords="764,1340,969,1581">
+<area shape="rect" id="node5" href="tables/family_memberships.html" target="_top" title="family_memberships" alt="" coords="1108,864,1367,1075">
+<area shape="rect" id="node9" href="tables/families.html" target="_top" title="families" alt="" coords="418,1535,618,1687">
+<area shape="rect" id="node16" href="tables/document_types.html" target="_top" title="document_types" alt="" coords="408,1705,628,1858">
+<area shape="rect" id="node17" href="tables/government_institutions.html" target="_top" title="government_institutions" alt="" coords="371,1876,665,2058">
+<area shape="rect" id="node8" href="tables/person_relationships.html" target="_top" title="person_relationships" alt="" coords="1107,1093,1368,1305">
+<area shape="rect" id="node10" href="tables/document_subjects.html" target="_top" title="document_subjects" alt="" coords="1115,1523,1360,1734">
+<area shape="rect" id="node11" href="tables/staff_registrations.html" target="_top" title="staff_registrations" alt="" coords="1090,405,1385,646">
+<area shape="rect" id="node22" href="tables/users.html" target="_top" title="users" alt="" coords="755,479,978,661">
+<area shape="rect" id="node12" href="tables/data_sync_logs.html" target="_top" title="data_sync_logs" alt="" coords="758,2264,975,2446">
+<area shape="rect" id="node13" href="tables/identities.html" target="_top" title="identities" alt="" coords="1089,1323,1385,1505">
+<area shape="rect" id="node14" href="tables/search_audit_logs.html" target="_top" title="search_audit_logs" alt="" coords="1121,664,1354,846">
+<area shape="rect" id="node15" href="tables/semantic_resource_mappings.html" target="_top" title="semantic_resource_mappings" alt="" coords="1069,1752,1406,1993">
+<area shape="rect" id="node19" href="tables/user_roles.html" target="_top" title="user_roles" alt="" coords="1155,205,1320,387">
+<area shape="rect" id="node21" href="tables/roles.html" target="_top" title="roles" alt="" coords="791,249,942,402">
+<area shape="rect" id="node20" href="tables/role_permissions.html" target="_top" title="role_permissions" alt="" coords="1125,5,1350,187">
+</map>
+                                        <a name='diagram'><img id="compactDegreeImg" src="diagrams/summary/relationships.real.compact.png" usemap="#compactRelationshipsDiagram" class="diagram" border="0" align="left"></a>
+                                    </div>
+                                    <div class="chart tab-pane " id="largeDegreeImg-chart" style="position: relative; overflow-x:auto;">
+                                        <map id="largeRelationshipsDiagram" name="largeRelationshipsDiagram">
+<area shape="rect" id="node1" href="tables/document_status_history.html" target="_top" title="document_status_history" alt="" coords="1088,3041,1387,3403">
+<area shape="rect" id="node6" href="tables/documents.html" target="_top" title="documents" alt="" coords="709,2604,1025,3083">
+<area shape="rect" id="node7" href="tables/data_sources.html" target="_top" title="data_sources" alt="" coords="422,3391,613,3664">
+<area shape="rect" id="node18" href="tables/document_statuses.html" target="_top" title="document_statuses" alt="" coords="742,3100,991,3344">
+<area shape="rect" id="node2" href="tables/administrative_regions.html" target="_top" title="administrative_regions" alt="" coords="47,2844,327,3117">
+<area shape="rect" id="node3" href="tables/permissions.html" target="_top" title="permissions" alt="" coords="776,64,957,279">
+<area shape="rect" id="node4" href="tables/persons.html" target="_top" title="persons" alt="" coords="764,2037,969,2340">
+<area shape="rect" id="node5" href="tables/family_memberships.html" target="_top" title="family_memberships" alt="" coords="1108,1403,1367,1705">
+<area shape="rect" id="node9" href="tables/families.html" target="_top" title="families" alt="" coords="418,2263,618,2448">
+<area shape="rect" id="node16" href="tables/document_types.html" target="_top" title="document_types" alt="" coords="408,2465,628,2739">
+<area shape="rect" id="node17" href="tables/government_institutions.html" target="_top" title="government_institutions" alt="" coords="371,2756,665,3000">
+<area shape="rect" id="node8" href="tables/person_relationships.html" target="_top" title="person_relationships" alt="" coords="1107,1723,1368,2025">
+<area shape="rect" id="node10" href="tables/document_subjects.html" target="_top" title="document_subjects" alt="" coords="1115,2392,1360,2636">
+<area shape="rect" id="node11" href="tables/staff_registrations.html" target="_top" title="staff_registrations" alt="" coords="1090,469,1385,1036">
+<area shape="rect" id="node22" href="tables/users.html" target="_top" title="users" alt="" coords="755,675,978,1183">
+<area shape="rect" id="node12" href="tables/data_sync_logs.html" target="_top" title="data_sync_logs" alt="" coords="758,3361,975,3693">
+<area shape="rect" id="node13" href="tables/identities.html" target="_top" title="identities" alt="" coords="1089,2043,1385,2375">
+<area shape="rect" id="node14" href="tables/search_audit_logs.html" target="_top" title="search_audit_logs" alt="" coords="1121,1053,1354,1385">
+<area shape="rect" id="node15" href="tables/semantic_resource_mappings.html" target="_top" title="semantic_resource_mappings" alt="" coords="1069,2653,1406,2956">
+<area shape="rect" id="node19" href="tables/user_roles.html" target="_top" title="user_roles" alt="" coords="1155,237,1320,452">
+<area shape="rect" id="node21" href="tables/roles.html" target="_top" title="roles" alt="" coords="791,296,942,511">
+<area shape="rect" id="node20" href="tables/role_permissions.html" target="_top" title="role_permissions" alt="" coords="1125,5,1350,220">
+</map>
+                                        <a name='diagram'><img id="largeDegreeImg" src="diagrams/summary/relationships.real.large.png" usemap="#largeRelationshipsDiagram" class="diagram" border="0" align="left"></a>
+                                    </div>
+                                    <div class="chart tab-pane " id="compactimpliedDegreeImg-chart" style="position: relative; overflow-x:auto;">
+                                        <map id="compactImpliedRelationshipsDiagram" name="compactImpliedRelationshipsDiagram">
+<area shape="rect" id="node1" href="tables/document_status_history.html" target="_top" title="document_status_history" alt="" coords="1088,2035,1387,2275">
+<area shape="rect" id="node6" href="tables/documents.html" target="_top" title="documents" alt="" coords="709,1747,1025,2075">
+<area shape="rect" id="node7" href="tables/data_sources.html" target="_top" title="data_sources" alt="" coords="422,2293,613,2417">
+<area shape="rect" id="node18" href="tables/document_statuses.html" target="_top" title="document_statuses" alt="" coords="742,2093,991,2246">
+<area shape="rect" id="node2" href="tables/administrative_regions.html" target="_top" title="administrative_regions" alt="" coords="47,1935,327,2117">
+<area shape="rect" id="node3" href="tables/permissions.html" target="_top" title="permissions" alt="" coords="776,64,957,217">
+<area shape="rect" id="node4" href="tables/persons.html" target="_top" title="persons" alt="" coords="764,1340,969,1581">
+<area shape="rect" id="node5" href="tables/family_memberships.html" target="_top" title="family_memberships" alt="" coords="1108,864,1367,1075">
+<area shape="rect" id="node9" href="tables/families.html" target="_top" title="families" alt="" coords="418,1535,618,1687">
+<area shape="rect" id="node16" href="tables/document_types.html" target="_top" title="document_types" alt="" coords="408,1705,628,1858">
+<area shape="rect" id="node17" href="tables/government_institutions.html" target="_top" title="government_institutions" alt="" coords="371,1876,665,2058">
+<area shape="rect" id="node8" href="tables/person_relationships.html" target="_top" title="person_relationships" alt="" coords="1107,1093,1368,1305">
+<area shape="rect" id="node10" href="tables/document_subjects.html" target="_top" title="document_subjects" alt="" coords="1115,1523,1360,1734">
+<area shape="rect" id="node11" href="tables/staff_registrations.html" target="_top" title="staff_registrations" alt="" coords="1090,605,1385,846">
+<area shape="rect" id="node22" href="tables/users.html" target="_top" title="users" alt="" coords="755,508,978,690">
+<area shape="rect" id="node23" href="tables/password_reset_tokens.html" target="_top" title="password_reset_tokens" alt="" coords="376,601,659,725">
+<area shape="rect" id="node12" href="tables/data_sync_logs.html" target="_top" title="data_sync_logs" alt="" coords="758,2264,975,2446">
+<area shape="rect" id="node13" href="tables/identities.html" target="_top" title="identities" alt="" coords="1089,1323,1385,1505">
+<area shape="rect" id="node14" href="tables/search_audit_logs.html" target="_top" title="search_audit_logs" alt="" coords="1121,405,1354,587">
+<area shape="rect" id="node15" href="tables/semantic_resource_mappings.html" target="_top" title="semantic_resource_mappings" alt="" coords="1069,1752,1406,1993">
+<area shape="rect" id="node19" href="tables/user_roles.html" target="_top" title="user_roles" alt="" coords="1155,205,1320,387">
+<area shape="rect" id="node21" href="tables/roles.html" target="_top" title="roles" alt="" coords="791,249,942,402">
+<area shape="rect" id="node20" href="tables/role_permissions.html" target="_top" title="role_permissions" alt="" coords="1125,5,1350,187">
+</map>
+                                        <a name='diagram'><img id="compactimpliedDegreeImg" src="diagrams/summary/relationships.implied.compact.png" usemap="#compactImpliedRelationshipsDiagram" class="diagram" border="0" align="left"></a>
+                                    </div>
+                                    <div class="chart tab-pane " id="largeimpliedDegreeImg-chart" style="position: relative; overflow-x:auto;">
+                                        <map id="largeImpliedRelationshipsDiagram" name="largeImpliedRelationshipsDiagram">
+<area shape="rect" id="node1" href="tables/document_status_history.html" target="_top" title="document_status_history" alt="" coords="1088,3063,1387,3424">
+<area shape="rect" id="node6" href="tables/documents.html" target="_top" title="documents" alt="" coords="709,2625,1025,3104">
+<area shape="rect" id="node7" href="tables/data_sources.html" target="_top" title="data_sources" alt="" coords="422,3412,613,3685">
+<area shape="rect" id="node18" href="tables/document_statuses.html" target="_top" title="document_statuses" alt="" coords="742,3121,991,3365">
+<area shape="rect" id="node2" href="tables/administrative_regions.html" target="_top" title="administrative_regions" alt="" coords="47,2865,327,3139">
+<area shape="rect" id="node3" href="tables/permissions.html" target="_top" title="permissions" alt="" coords="776,60,957,275">
+<area shape="rect" id="node4" href="tables/persons.html" target="_top" title="persons" alt="" coords="764,2059,969,2361">
+<area shape="rect" id="node5" href="tables/family_memberships.html" target="_top" title="family_memberships" alt="" coords="1108,1424,1367,1727">
+<area shape="rect" id="node9" href="tables/families.html" target="_top" title="families" alt="" coords="418,2284,618,2469">
+<area shape="rect" id="node16" href="tables/document_types.html" target="_top" title="document_types" alt="" coords="408,2487,628,2760">
+<area shape="rect" id="node17" href="tables/government_institutions.html" target="_top" title="government_institutions" alt="" coords="371,2777,665,3021">
+<area shape="rect" id="node8" href="tables/person_relationships.html" target="_top" title="person_relationships" alt="" coords="1107,1744,1368,2047">
+<area shape="rect" id="node10" href="tables/document_subjects.html" target="_top" title="document_subjects" alt="" coords="1115,2413,1360,2657">
+<area shape="rect" id="node11" href="tables/staff_registrations.html" target="_top" title="staff_registrations" alt="" coords="1090,840,1385,1407">
+<area shape="rect" id="node22" href="tables/users.html" target="_top" title="users" alt="" coords="755,524,978,1032">
+<area shape="rect" id="node23" href="tables/password_reset_tokens.html" target="_top" title="password_reset_tokens" alt="" coords="376,796,659,952">
+<area shape="rect" id="node12" href="tables/data_sync_logs.html" target="_top" title="data_sync_logs" alt="" coords="758,3383,975,3715">
+<area shape="rect" id="node13" href="tables/identities.html" target="_top" title="identities" alt="" coords="1089,2064,1385,2396">
+<area shape="rect" id="node14" href="tables/search_audit_logs.html" target="_top" title="search_audit_logs" alt="" coords="1121,491,1354,823">
+<area shape="rect" id="node15" href="tables/semantic_resource_mappings.html" target="_top" title="semantic_resource_mappings" alt="" coords="1069,2675,1406,2977">
+<area shape="rect" id="node19" href="tables/user_roles.html" target="_top" title="user_roles" alt="" coords="1155,244,1320,459">
+<area shape="rect" id="node21" href="tables/roles.html" target="_top" title="roles" alt="" coords="791,292,942,507">
+<area shape="rect" id="node20" href="tables/role_permissions.html" target="_top" title="role_permissions" alt="" coords="1125,5,1350,220">
+</map>
+                                        <a name='diagram'><img id="largeimpliedDegreeImg" src="diagrams/summary/relationships.implied.large.png" usemap="#largeImpliedRelationshipsDiagram" class="diagram" border="0" align="left"></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div><!-- /.box-body -->
+                    </div>
+                </section>
+            </div>
+            <!-- /.content-wrapper -->
+            <footer class="main-footer">
+                <div>
+                    <div class="pull-right hidden-xs">
+                        <a href="https://github.com/schemaspy/schemaspy" title="GitHub for SchemaSpy"><i class="fa fa-github-square fa-2x"></i></a>
+                        <a href="http://stackoverflow.com/questions/tagged/schemaspy" title="StackOverflow for SchemaSpy"><i class="fa fa-stack-overflow fa-2x"></i></a>
+                    </div>
+                    <strong>Generated by <a href="http://schemaspy.org/" class="logo-text"><i class="fa fa-database"></i> SchemaSpy 6.2.4</a></strong>
+                </div>
+                <!-- /.container -->
+            </footer>
+        </div>
+        <!-- ./wrapper -->
+
+        <!-- jQuery 2.2.3 -->
+        <script src="bower/admin-lte/plugins/jQuery/jquery-2.2.3.min.js"></script>
+        <script src="bower/admin-lte/plugins/jQueryUI/jquery-ui.min.js"></script>
+        <!-- Bootstrap 3.3.5 -->
+        <script src="bower/admin-lte/bootstrap/js/bootstrap.min.js"></script>
+        <!-- DataTables -->
+        <script src="bower/datatables.net/jquery.dataTables.min.js"></script>
+        <script src="bower/datatables.net-bs/js/dataTables.bootstrap.min.js"></script>
+        <script src="bower/datatables.net-buttons/dataTables.buttons.min.js"></script>
+        <script src="bower/datatables.net-buttons-bs/js/buttons.bootstrap.min.js"></script>
+        <script src="bower/datatables.net-buttons/buttons.html5.min.js"></script>
+        <script src="bower/datatables.net-buttons/buttons.print.min.js"></script>
+        <script src="bower/datatables.net-buttons/buttons.colVis.min.js"></script>
+        <!-- SheetJS -->
+        <script src="bower/js-xlsx/xlsx.full.min.js"></script>
+        <!-- pdfmake -->
+        <script src="bower/pdfmake/pdfmake.min.js"></script>
+        <script src="bower/pdfmake/vfs_fonts.js"></script>
+        <!-- SlimScroll -->
+        <script src="bower/admin-lte/plugins/slimScroll/jquery.slimscroll.min.js"></script>
+        <!-- FastClick -->
+        <script src="bower/admin-lte/plugins/fastclick/fastclick.js"></script>
+        <!-- Salvattore -->
+        <script src="bower/salvattore/salvattore.min.js"></script>
+        <!-- AnchorJS -->
+        <script src="bower/anchor-js/anchor.min.js"></script>
+        <!-- CodeMirror -->
+        <script src="bower/codemirror/codemirror.js"></script>
+        <script src="bower/codemirror/sql.js"></script>
+        <!-- AdminLTE App -->
+        <script src="bower/admin-lte/dist/js/app.min.js"></script>
+        <script src="relationships.js"></script>
+        <script src="schemaSpy.js"></script>
+    </body>
+</html>

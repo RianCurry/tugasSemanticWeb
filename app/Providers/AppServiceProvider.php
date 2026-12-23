@@ -4,8 +4,10 @@ namespace App\Providers;
 
 use App\Enums\RoleName;
 use App\Models\Document;
+use App\Models\Person;
 use App\Models\User;
 use App\Policies\DocumentPolicy;
+use App\Policies\PersonPolicy;
 use App\Policies\UserPolicy;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -16,17 +18,11 @@ use Illuminate\Support\Str;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
         //
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
         $this->registerRateLimiters();
@@ -64,11 +60,14 @@ class AppServiceProvider extends ServiceProvider
     {
         Gate::policy(User::class, UserPolicy::class);
         Gate::policy(Document::class, DocumentPolicy::class);
+        Gate::policy(Person::class, PersonPolicy::class);
 
-        Gate::define('access-admin', fn (User $user): bool => $user->hasRole(RoleName::Administrator));
-        Gate::define('view-audit-logs', fn (User $user): bool => $user->hasRole(RoleName::Administrator));
-        Gate::define('view-ontology', fn (User $user): bool => $user->hasAnyRole([RoleName::Administrator, RoleName::Researcher]));
-        Gate::define('manage-sources', fn (User $user): bool => $user->hasAnyRole([RoleName::Administrator, RoleName::DataManager]));
-        Gate::define('search-citizens', fn (User $user): bool => $user->hasAnyRole([RoleName::Administrator, RoleName::Operator]));
+        Gate::define('access-admin', fn (User $user): bool => $user->isAdmin());
+        Gate::define('manage-users', fn (User $user): bool => $user->isAdmin() || $user->hasPermission('users.manage'));
+        Gate::define('view-audit-logs', fn (User $user): bool => $user->isAdmin() || $user->hasPermission('audit-logs.view'));
+        Gate::define('view-ontology', fn (User $user): bool => $user->isAdmin() || $user->hasPermission('ontology.view'));
+        Gate::define('manage-sources', fn (User $user): bool => $user->isAdmin() || $user->hasPermission('sources.view'));
+        Gate::define('view-system-status', fn (User $user): bool => $user->isAdmin() || $user->hasPermission('system.view'));
+        Gate::define('search-citizens', fn (User $user): bool => $user->isActiveAccount());
     }
 }

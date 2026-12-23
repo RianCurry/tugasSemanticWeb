@@ -1,0 +1,60 @@
+
+   PASS  Tests\Feature\PublicSearchAndRegistrationTest
+  ✓ guest can search without login and results hide sensitive data       2.39s  
+  ✓ public search rejects identity number field                          0.29s  
+  ✓ guest cannot access dashboard or admin                               0.31s  
+  ✓ staff registration creates pending account without role              0.50s  
+  ✓ pending account cannot login or access dashboard                     0.33s  
+  ✓ non admin cannot approve registration                                0.35s  
+  ✓ public cannot approve registration                                   0.36s  
+  ✓ super admin can approve registration and assign role                 0.41s  
+  ✓ admin instansi can approve registration in same institution          0.41s  
+  ✓ admin instansi cannot approve registration for other institution     0.37s  
+  ✓ admin instansi cannot assign super admin role                        0.37s  
+  ✓ admin instansi cannot approve without permission                     0.45s  
+  ✓ admin cannot approve own registration                                0.32s  
+  ✓ admin can reject registration                                        0.36s  
+  ✓ cannot reprocess processed registration                              0.35s  
+  ✓ privilege escalation via request is blocked                          0.39s  
+  ✓ bootstrap super admin command creates user without default credenti… 0.30s  
+  ✓ bootstrap super admin command refuses when already exists            0.34s  
+  ✓ public search handles fuseki unavailable                             0.34s  
+
+   PASS  Tests\Feature\CitizenSearchTest
+  ✓ single attribute search is rejected                                  0.38s  
+  ✓ two attribute search returns exact match                             0.28s  
+  ✓ partial name returns strong match                                    0.26s  
+  ✓ unknown citizen returns no match                                     0.32s  
+  ✓ multiple candidates return ambiguous match                           0.34s  
+  ✓ search can match mother name                                         0.32s  
+  ✓ search can match identity number                                     0.33s  
+  ✓ audit log does not store raw identity values                         0.32s  
+  ✓ user without search permission is forbidden                          0.24s  
+  ✓ search requires authentication                                       0.21s  
+  ✓ search is rate limited per user                                      0.31s  
+
+   PASS  Tests\Feature\SemanticSearchTest
+  ✓ search still works when fuseki is unavailable                        0.44s  
+  ✓ search works when fuseki is not configured                           0.32s  
+  ✓ semantic documents are merged when fuseki responds                   0.30s  
+
+   PASS  Tests\Feature\WebFrontendTest
+  ✓ guests are redirected from protected pages                           0.34s  
+  ✓ guest can open public search page                                    0.31s  
+  ✓ operator can open dashboard and search form                          0.55s  
+  ✓ search requires at least two attributes                              0.39s  
+  ✓ search results render match status and documents                     0.51s  
+  ✓ search results hide raw identity numbers                             0.52s  
+  ✓ ambiguous search shows manual verification notice                    0.46s  
+  ✓ citizen detail masks identity numbers                                0.43s  
+  ✓ citizen detail returns not found for invalid reference               0.38s  
+  ✓ operator can view document detail and history                        0.50s  
+  ✓ document pages are forbidden for researcher                          0.38s  
+  ✓ sources and status pages render                                      0.51s  
+  ✓ account page shows roles and capabilities                            0.42s  
+  ✓ admin pages enforce role restrictions                                0.55s  
+  ✓ search is visible in audit log for administrator                     0.49s  
+
+  Tests:    48 passed (182 assertions)
+  Duration: 20.39s
+

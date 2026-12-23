@@ -1,0 +1,23 @@
+
+   PASS  Tests\Feature\TestingAdminSeederTest
+  ✓ seeder creates one active administrator with hashed password         1.77s  
+  ✓ seeder is idempotent                                                 0.26s  
+  ✓ seeded admin can login and open dashboard                            0.54s  
+  ✓ seeded admin can login through api                                   0.27s  
+  ✓ wrong password is rejected                                           0.41s  
+  ✓ seeder refuses to run outside local and testing                      0.21s  
+
+   PASS  Tests\Feature\SecurityTest
+  ✓ search and document api do not expose sensitive numbers              0.64s  
+  ✓ web citizen and document pages do not expose sensitive numbers       0.59s  
+  ✓ guest cannot access sensitive web pages                              0.37s  
+  ✓ web login is rate limited                                            0.76s  
+  ✓ search audit does not store raw identity values                      0.41s  
+  ✓ person names are escaped to prevent xss                              0.46s  
+  ✓ authenticated api rate limiter blocks excessive requests             0.39s  
+  ✓ sparql is not exposed through the application                        0.34s  
+  ✓ search input cannot inject sql                                       0.43s  
+
+  Tests:    15 passed (64 assertions)
+  Duration: 8.07s
+

@@ -1,0 +1,11 @@
+
+   PASS  Tests\Feature\DocumentPolicyTest
+  ✓ roles allowed to view documents                                      2.40s  
+  ✓ roles denied document access still receive forbidden                 0.47s  
+  ✓ guest cannot view documents                                          0.33s  
+  ✓ super admin can open document detail from web                        0.59s  
+  ✓ web document detail is forbidden for restricted roles                0.45s  
+
+  Tests:    5 passed (24 assertions)
+  Duration: 4.41s
+

@@ -1,0 +1,75 @@
+digraph G {
+graph [rankdir=LR, labelloc=t, fontsize=18, fontname="Helvetica", label="PAO Semantic - Integrasi dan Data Semantik", splines=spline, nodesep=0.5, ranksep=0.8, pad=0.3, overlap=false];
+node [shape=plain, fontname="Helvetica", fontsize=10];
+edge [fontname="Helvetica", fontsize=9, color="#555555", arrowsize=0.8];
+"semantic_resource_mappings" [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD BGCOLOR="#2F5F8F" COLSPAN="3"><FONT COLOR="white"><B>semantic_resource_mappings</B></FONT></TD></TR>
+<TR><TD BGCOLOR="#E8EEF5"><B>Kolom</B></TD><TD BGCOLOR="#E8EEF5"><B>Tipe</B></TD><TD BGCOLOR="#E8EEF5"><B>Key</B></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#FFF9DB"><B>id</B></TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">PK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#F0FAF0"><B>person_id</B></TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">FK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#F0FAF0"><B>document_id</B></TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">FK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#F0FAF0"><B>family_id</B></TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">FK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">resource_uri</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(500)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">resource_type</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(50)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">created_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">updated_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+</TABLE>>];
+"data_sources" [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD BGCOLOR="#2F5F8F" COLSPAN="3"><FONT COLOR="white"><B>data_sources</B></FONT></TD></TR>
+<TR><TD BGCOLOR="#E8EEF5"><B>Kolom</B></TD><TD BGCOLOR="#E8EEF5"><B>Tipe</B></TD><TD BGCOLOR="#E8EEF5"><B>Key</B></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#FFF9DB"><B>id</B></TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">PK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">source_name</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(255)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">source_type</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(50)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">source_version</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(100)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">last_sync_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">created_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">updated_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+</TABLE>>];
+"data_sync_logs" [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD BGCOLOR="#2F5F8F" COLSPAN="3"><FONT COLOR="white"><B>data_sync_logs</B></FONT></TD></TR>
+<TR><TD BGCOLOR="#E8EEF5"><B>Kolom</B></TD><TD BGCOLOR="#E8EEF5"><B>Tipe</B></TD><TD BGCOLOR="#E8EEF5"><B>Key</B></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#FFF9DB"><B>id</B></TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">PK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#F0FAF0"><B>data_source_id</B></TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">FK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">sync_status</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(50)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">records_processed</TD><TD ALIGN="LEFT" BGCOLOR="white">integer</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">records_failed</TD><TD ALIGN="LEFT" BGCOLOR="white">integer</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">started_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">finished_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">created_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">updated_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+</TABLE>>];
+"search_audit_logs" [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD BGCOLOR="#2F5F8F" COLSPAN="3"><FONT COLOR="white"><B>search_audit_logs</B></FONT></TD></TR>
+<TR><TD BGCOLOR="#E8EEF5"><B>Kolom</B></TD><TD BGCOLOR="#E8EEF5"><B>Tipe</B></TD><TD BGCOLOR="#E8EEF5"><B>Key</B></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#FFF9DB"><B>id</B></TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">PK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#F0FAF0"><B>user_id</B></TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">FK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">search_type</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(50)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">search_result</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(50)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">criteria_count</TD><TD ALIGN="LEFT" BGCOLOR="white">integer</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">criteria_fingerprint</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(255)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">searched_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">created_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">updated_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+</TABLE>>];
+"users" [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD BGCOLOR="#2F5F8F" COLSPAN="3"><FONT COLOR="white"><B>users</B></FONT></TD></TR>
+<TR><TD BGCOLOR="#E8EEF5"><B>Kolom</B></TD><TD BGCOLOR="#E8EEF5"><B>Tipe</B></TD><TD BGCOLOR="#E8EEF5"><B>Key</B></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#FFF9DB"><B>id</B></TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">PK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">name</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(255)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">email</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(255)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">email_verified_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">password</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(255)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">remember_token</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(100)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">created_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">updated_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">account_status</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(20)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">phone</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(30)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">institution</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(255)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">organizational_unit</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(255)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">position</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(255)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">jurisdiction</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(255)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">suspended_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+</TABLE>>];
+"data_sync_logs" -> "data_sources" [label="data_source_id -&gt; id"];
+"search_audit_logs" -> "users" [label="user_id -&gt; id"];
+}

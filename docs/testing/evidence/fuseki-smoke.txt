@@ -1,0 +1,63 @@
+=== FUSEKI TEST INSTANCE SMOKE 2026-12-18T19:06:30+07:00 ===
+--- ping ---
+2026-12-18T19:06:30.948+07:00
+
+HTTP:200
+--- put default graph (ontology + synthetic individuals) ---
+{ 
+  "count" : 87 ,
+  "tripleCount" : 87 ,
+  "quadCount" : 0
+}
+
+HTTP:200
+--- SELECT count ---
+{ "head": {
+    "vars": [ "n" ]
+  } ,
+  "results": {
+    "bindings": [
+      { 
+        "n": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "87" }
+      }
+    ]
+  }
+}
+
+HTTP:200
+--- document-summary.rq ---
+{ "head": {
+    "vars": [ "document" , "documentReference" , "category" , "status" , "source" ]
+  } ,
+  "results": {
+    "bindings": [
+      
+    ]
+  }
+}
+
+HTTP:200
+--- person-family.rq ---
+{ "head": {
+    "vars": [ "person" , "personReference" , "motherReference" ]
+  } ,
+  "results": {
+    "bindings": [
+      { 
+        "person": { "type": "uri" , "value": "http://example.org/pao#person_001" } ,
+        "personReference": { "type": "literal" , "value": "SYN-0001" } ,
+        "motherReference": { "type": "literal" , "value": "SYN-0002" }
+      } ,
+      { 
+        "person": { "type": "uri" , "value": "http://example.org/pao#person_002" } ,
+        "personReference": { "type": "literal" , "value": "SYN-0002" }
+      } ,
+      { 
+        "person": { "type": "uri" , "value": "http://example.org/pao#person_003" } ,
+        "personReference": { "type": "literal" , "value": "SYN-0003" }
+      }
+    ]
+  }
+}
+
+HTTP:200

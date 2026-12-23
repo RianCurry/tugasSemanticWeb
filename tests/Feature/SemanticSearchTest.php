@@ -18,7 +18,7 @@ class SemanticSearchTest extends TestCase
 {
     use RefreshDatabase;
 
-    private User $operator;
+    private User $user;
 
     protected function setUp(): void
     {
@@ -26,9 +26,9 @@ class SemanticSearchTest extends TestCase
 
         $this->seed(RoleSeeder::class);
 
-        $role = Role::query()->where('name', RoleName::Operator->value)->firstOrFail();
-        $this->operator = User::factory()->create();
-        $this->operator->roles()->attach($role);
+        $role = Role::query()->where('name', RoleName::User->value)->firstOrFail();
+        $this->user = User::factory()->create();
+        $this->user->roles()->attach($role);
 
         config([
             'pao.fuseki.base_url' => 'http://127.0.0.1:3030',
@@ -39,7 +39,7 @@ class SemanticSearchTest extends TestCase
 
     public function test_search_still_works_when_fuseki_is_unavailable(): void
     {
-        Sanctum::actingAs($this->operator);
+        Sanctum::actingAs($this->user);
 
         $person = $this->personWithMapping();
 
@@ -60,7 +60,7 @@ class SemanticSearchTest extends TestCase
 
     public function test_search_works_when_fuseki_is_not_configured(): void
     {
-        Sanctum::actingAs($this->operator);
+        Sanctum::actingAs($this->user);
 
         config(['pao.fuseki.base_url' => null]);
 
@@ -77,7 +77,7 @@ class SemanticSearchTest extends TestCase
 
     public function test_semantic_documents_are_merged_when_fuseki_responds(): void
     {
-        Sanctum::actingAs($this->operator);
+        Sanctum::actingAs($this->user);
 
         $person = $this->personWithMapping();
 

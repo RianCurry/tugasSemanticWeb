@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UI-01 Pencarian Publik — Mockup</title><link rel="stylesheet" href="../shared.css">
+<style>body{background:radial-gradient(circle at top left,#e0e7ff,#f1f5f9 55%);} .public-header{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;background:rgba(255,255,255,.85);border-bottom:1px solid var(--border)} .public-wrap{max-width:1120px;margin:0 auto;padding:36px 24px}</style></head>
+<body>
+<header class="public-header">
+  <div class="brand"><span class="brand-mark">PAO</span> PAO Semantic</div>
+  <div class="inline"><a class="btn" href="UI-03.html">Pendaftaran petugas</a><a class="btn btn-primary" href="UI-02.html">Masuk</a></div>
+</header>
+<main class="public-wrap">
+  <span class="pill">Layanan Publik</span>
+  <div class="hero">
+    <h1>Cari Informasi Layanan Kependudukan</h1>
+    <p class="lead">Masukkan minimal dua atribut untuk mencari informasi dokumen dan persyaratan layanan. Layanan ini dapat digunakan tanpa login. Data pribadi sensitif tidak ditampilkan.</p>
+  </div>
+  <div class="grid grid-2" style="align-items:start">
+    <section class="card"><div class="card-header"><h2 class="card-title">Kriteria pencarian</h2></div>
+      <div class="card-body">
+        <div class="field"><label>Nama lengkap</label><input value="Siti Aminah"></div>
+        <div class="field"><label>Tanggal lahir</label><input value="1990-04-12" type="date"></div>
+        <div class="field"><label>Nama ibu kandung</label><input value="Rukmini"></div>
+        <div class="form-actions"><span class="btn btn-primary">Cari</span></div>
+      </div>
+    </section>
+    <aside class="card"><div class="card-header"><h2 class="card-title">Informasi layanan</h2></div>
+      <div class="card-body stack">
+        <div class="notice">Minimal dua atribut diperlukan untuk melindungi privasi dan menjaga akurasi hasil. Hasil hanya menampilkan informasi layanan publik, bukan data pribadi sensitif.</div>
+        <ul class="muted small" style="margin:0;padding-left:18px">
+          <li>Gunakan nama lengkap sesuai dokumen kependudukan.</li>
+          <li>Tanggal lahir membantu mempersempit hasil.</li>
+          <li>Nama ibu kandung membantu membedakan nama yang sama.</li>
+          <li>Hasil dapat berupa cocok penuh, cocok kuat, ambigu, atau tidak ditemukan.</li>
+        </ul>
+        <div class="small muted">Petugas berwenang? <a href="UI-02.html">Masuk</a> atau <a href="UI-03.html">ajukan pendaftaran petugas</a>.</div>
+      </div>
+    </aside>
+  </div>
+  <div class="grid grid-3" style="margin-top:24px">
+    <article class="card"><div class="card-body"><h3 class="card-title">Pencarian multi-atribut</h3><p class="muted small" style="margin:6px 0 0">Gabungkan nama, tanggal lahir, dan nama ibu dengan validasi minimal dua atribut.</p></div></article>
+    <article class="card"><div class="card-body"><h3 class="card-title">Resolusi entitas</h3><p class="muted small" style="margin:6px 0 0">Kandidat diberi peringkat; hasil ambigu tidak dipilih otomatis tanpa verifikasi.</p></div></article>
+    <article class="card"><div class="card-body"><h3 class="card-title">Provenance & audit</h3><p class="muted small" style="margin:6px 0 0">Sumber data dan jejak pencarian tercatat tanpa menyimpan nilai identitas mentah.</p></div></article>
+  </div>
+</main>
+<footer class="footer">PAO Semantic · Sistem informasi administrasi kependudukan berbasis ontologi</footer>
+</body></html>

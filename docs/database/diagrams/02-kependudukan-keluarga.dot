@@ -1,0 +1,80 @@
+digraph G {
+graph [rankdir=LR, labelloc=t, fontsize=18, fontname="Helvetica", label="PAO Semantic - Kependudukan dan Keluarga", splines=spline, nodesep=0.5, ranksep=0.8, pad=0.3, overlap=false];
+node [shape=plain, fontname="Helvetica", fontsize=10];
+edge [fontname="Helvetica", fontsize=9, color="#555555", arrowsize=0.8];
+"persons" [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD BGCOLOR="#2F5F8F" COLSPAN="3"><FONT COLOR="white"><B>persons</B></FONT></TD></TR>
+<TR><TD BGCOLOR="#E8EEF5"><B>Kolom</B></TD><TD BGCOLOR="#E8EEF5"><B>Tipe</B></TD><TD BGCOLOR="#E8EEF5"><B>Key</B></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#FFF9DB"><B>id</B></TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">PK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">person_reference</TD><TD ALIGN="LEFT" BGCOLOR="white">uuid</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">full_name</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(255)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">birth_date</TD><TD ALIGN="LEFT" BGCOLOR="white">date</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">gender_code</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(20)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#F0FAF0"><B>birth_region_id</B></TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">FK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">created_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">updated_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+</TABLE>>];
+"identities" [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD BGCOLOR="#2F5F8F" COLSPAN="3"><FONT COLOR="white"><B>identities</B></FONT></TD></TR>
+<TR><TD BGCOLOR="#E8EEF5"><B>Kolom</B></TD><TD BGCOLOR="#E8EEF5"><B>Tipe</B></TD><TD BGCOLOR="#E8EEF5"><B>Key</B></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#FFF9DB"><B>id</B></TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">PK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#F0FAF0"><B>person_id</B></TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">FK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">identity_type</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(50)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">identity_number_encrypted</TD><TD ALIGN="LEFT" BGCOLOR="white">text</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">identity_number_hash</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(255)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">valid_from</TD><TD ALIGN="LEFT" BGCOLOR="white">date</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">valid_until</TD><TD ALIGN="LEFT" BGCOLOR="white">date</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">created_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">updated_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+</TABLE>>];
+"administrative_regions" [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD BGCOLOR="#2F5F8F" COLSPAN="3"><FONT COLOR="white"><B>administrative_regions</B></FONT></TD></TR>
+<TR><TD BGCOLOR="#E8EEF5"><B>Kolom</B></TD><TD BGCOLOR="#E8EEF5"><B>Tipe</B></TD><TD BGCOLOR="#E8EEF5"><B>Key</B></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#FFF9DB"><B>id</B></TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">PK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#F0FAF0"><B>parent_region_id</B></TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">FK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">region_code</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(50)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">region_name</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(150)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">region_type</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(50)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">created_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">updated_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+</TABLE>>];
+"families" [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD BGCOLOR="#2F5F8F" COLSPAN="3"><FONT COLOR="white"><B>families</B></FONT></TD></TR>
+<TR><TD BGCOLOR="#E8EEF5"><B>Kolom</B></TD><TD BGCOLOR="#E8EEF5"><B>Tipe</B></TD><TD BGCOLOR="#E8EEF5"><B>Key</B></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#FFF9DB"><B>id</B></TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">PK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">family_reference</TD><TD ALIGN="LEFT" BGCOLOR="white">uuid</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">created_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">updated_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+</TABLE>>];
+"family_memberships" [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD BGCOLOR="#2F5F8F" COLSPAN="3"><FONT COLOR="white"><B>family_memberships</B></FONT></TD></TR>
+<TR><TD BGCOLOR="#E8EEF5"><B>Kolom</B></TD><TD BGCOLOR="#E8EEF5"><B>Tipe</B></TD><TD BGCOLOR="#E8EEF5"><B>Key</B></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#FFF9DB"><B>id</B></TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">PK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#F0FAF0"><B>family_id</B></TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">FK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#F0FAF0"><B>person_id</B></TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">FK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">membership_role</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(50)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">valid_from</TD><TD ALIGN="LEFT" BGCOLOR="white">date</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">valid_until</TD><TD ALIGN="LEFT" BGCOLOR="white">date</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">created_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">updated_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+</TABLE>>];
+"person_relationships" [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD BGCOLOR="#2F5F8F" COLSPAN="3"><FONT COLOR="white"><B>person_relationships</B></FONT></TD></TR>
+<TR><TD BGCOLOR="#E8EEF5"><B>Kolom</B></TD><TD BGCOLOR="#E8EEF5"><B>Tipe</B></TD><TD BGCOLOR="#E8EEF5"><B>Key</B></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#FFF9DB"><B>id</B></TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#FFF9DB">PK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#F0FAF0"><B>person_id</B></TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">FK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#F0FAF0"><B>related_person_id</B></TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">bigint</TD><TD ALIGN="LEFT" BGCOLOR="#F0FAF0">FK</TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">relationship_type</TD><TD ALIGN="LEFT" BGCOLOR="white">varchar(50)</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">valid_from</TD><TD ALIGN="LEFT" BGCOLOR="white">date</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">valid_until</TD><TD ALIGN="LEFT" BGCOLOR="white">date</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">created_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white">updated_at</TD><TD ALIGN="LEFT" BGCOLOR="white">timestamp without time zone</TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+</TABLE>>];
+"administrative_regions" -> "administrative_regions" [label="parent_region_id -&gt; id"];
+"family_memberships" -> "persons" [label="person_id -&gt; id"];
+"family_memberships" -> "families" [label="family_id -&gt; id"];
+"identities" -> "persons" [label="person_id -&gt; id"];
+"person_relationships" -> "persons" [label="related_person_id -&gt; id"];
+"person_relationships" -> "persons" [label="person_id -&gt; id"];
+"persons" -> "administrative_regions" [label="birth_region_id -&gt; id"];
+}

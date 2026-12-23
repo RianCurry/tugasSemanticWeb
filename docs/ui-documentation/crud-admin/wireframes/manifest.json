@@ -1,0 +1,38 @@
+[
+  {
+    "file": "staff-registration/CRUD-01-Read.html",
+    "ok": true
+  },
+  {
+    "file": "staff-registration/CRUD-02-Create.html",
+    "ok": true
+  },
+  {
+    "file": "staff-registration/CRUD-03-Update.html",
+    "ok": true
+  },
+  {
+    "file": "staff-registration/CRUD-04-Delete.html",
+    "ok": true
+  },
+  {
+    "file": "staff-registration/CRUD-05-Success.html",
+    "ok": true
+  },
+  {
+    "file": "users/CRUD-01-Read.html",
+    "ok": true
+  },
+  {
+    "file": "users/CRUD-02-Create.html",
+    "ok": true
+  },
+  {
+    "file": "users/CRUD-03-Update.html",
+    "ok": true
+  },
+  {
+    "file": "users/CRUD-04-Delete.html",
+    "ok": true
+  }
+]

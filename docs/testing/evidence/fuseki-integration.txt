@@ -1,0 +1,12 @@
+
+   PASS  Tests\Feature\FusekiIntegrationTest
+  ✓ configuration points to isolated test instance                       1.93s  
+  ✓ publish and verify against test graph                                1.62s  
+  ✓ sparql and stored queries return semantic documents and family       1.54s  
+  ✓ graph replace and update are observable                              0.62s  
+  ✓ fuseki outage keeps postgresql search and marks semantic unavailabl… 0.69s  
+  ✓ query failure raises unavailable exception                           0.13s  
+
+  Tests:    6 passed (29 assertions)
+  Duration: 6.87s
+

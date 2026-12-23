@@ -1,0 +1,173 @@
+{
+  "note": "Wireframe mockup low-fidelity (grayscale), bukan screenshot implementasi. Lihat docs/ui-redesign/implementation-screenshots untuk tangkapan implementasi nyata.",
+  "items": [
+    {
+      "file": "docs/ui-redesign/mockups/home-desktop.png",
+      "page": "P01 Beranda (publik)",
+      "type": "wireframe-mockup",
+      "fidelity": "low",
+      "color": "grayscale"
+    },
+    {
+      "file": "docs/ui-redesign/mockups/search-desktop.png",
+      "page": "P02 Pencarian",
+      "type": "wireframe-mockup",
+      "fidelity": "low",
+      "color": "grayscale"
+    },
+    {
+      "file": "docs/ui-redesign/mockups/search-results-desktop.png",
+      "page": "P03 Hasil pencarian (disamarkan)",
+      "type": "wireframe-mockup",
+      "fidelity": "low",
+      "color": "grayscale"
+    },
+    {
+      "file": "docs/ui-redesign/mockups/login-desktop.png",
+      "page": "P04 Login",
+      "type": "wireframe-mockup",
+      "fidelity": "low",
+      "color": "grayscale"
+    },
+    {
+      "file": "docs/ui-redesign/mockups/dashboard-user-desktop.png",
+      "page": "P05 Dashboard User",
+      "type": "wireframe-mockup",
+      "fidelity": "low",
+      "color": "grayscale"
+    },
+    {
+      "file": "docs/ui-redesign/mockups/dashboard-admin-desktop.png",
+      "page": "P06 Dashboard Admin",
+      "type": "wireframe-mockup",
+      "fidelity": "low",
+      "color": "grayscale"
+    },
+    {
+      "file": "docs/ui-redesign/mockups/admin-users-desktop.png",
+      "page": "P08 Manajemen Pengguna",
+      "type": "wireframe-mockup",
+      "fidelity": "low",
+      "color": "grayscale"
+    },
+    {
+      "file": "docs/ui-redesign/mockups/admin-persons-desktop.png",
+      "page": "P09 Data Penduduk (CRUD)",
+      "type": "wireframe-mockup",
+      "fidelity": "low",
+      "color": "grayscale"
+    },
+    {
+      "file": "docs/ui-redesign/mockups/status-desktop.png",
+      "page": "P16 Status Sistem",
+      "type": "wireframe-mockup",
+      "fidelity": "low",
+      "color": "grayscale"
+    },
+    {
+      "file": "docs/ui-redesign/mockups/error-403-desktop.png",
+      "page": "P20 403 Akses Ditolak",
+      "type": "wireframe-mockup",
+      "fidelity": "low",
+      "color": "grayscale"
+    }
+  ],
+  "implementationScreenshots": [
+    {
+      "file": "docs/ui-redesign/implementation-screenshots/account.png",
+      "page": "P07 Akun Saya",
+      "type": "implementation-screenshot",
+      "source": "rendered blade view (data contoh, bukan data warga nyata)"
+    },
+    {
+      "file": "docs/ui-redesign/implementation-screenshots/admin-persons-create.png",
+      "page": "P10 Tambah Penduduk",
+      "type": "implementation-screenshot",
+      "source": "rendered blade view (data contoh, bukan data warga nyata)"
+    },
+    {
+      "file": "docs/ui-redesign/implementation-screenshots/admin-persons-index.png",
+      "page": "P09 Daftar Penduduk",
+      "type": "implementation-screenshot",
+      "source": "rendered blade view (data contoh, bukan data warga nyata)"
+    },
+    {
+      "file": "docs/ui-redesign/implementation-screenshots/admin-persons-show.png",
+      "page": "P11 Detail Penduduk",
+      "type": "implementation-screenshot",
+      "source": "rendered blade view (data contoh, bukan data warga nyata)"
+    },
+    {
+      "file": "docs/ui-redesign/implementation-screenshots/admin-users.png",
+      "page": "P08 Administrasi Pengguna",
+      "type": "implementation-screenshot",
+      "source": "rendered blade view (data contoh, bukan data warga nyata)"
+    },
+    {
+      "file": "docs/ui-redesign/implementation-screenshots/dashboard-admin.png",
+      "page": "P06 Dashboard Admin",
+      "type": "implementation-screenshot",
+      "source": "rendered blade view (data contoh, bukan data warga nyata)"
+    },
+    {
+      "file": "docs/ui-redesign/implementation-screenshots/dashboard-user.png",
+      "page": "P05 Dashboard User",
+      "type": "implementation-screenshot",
+      "source": "rendered blade view (data contoh, bukan data warga nyata)"
+    },
+    {
+      "file": "docs/ui-redesign/implementation-screenshots/error-403.png",
+      "page": "P20 403 Akses Ditolak",
+      "type": "implementation-screenshot",
+      "source": "rendered blade view (data contoh, bukan data warga nyata)"
+    },
+    {
+      "file": "docs/ui-redesign/implementation-screenshots/error-404.png",
+      "page": "P21 404 Tidak Ditemukan",
+      "type": "implementation-screenshot",
+      "source": "rendered blade view (data contoh, bukan data warga nyata)"
+    },
+    {
+      "file": "docs/ui-redesign/implementation-screenshots/error-500.png",
+      "page": "P22 500 Kesalahan Sistem",
+      "type": "implementation-screenshot",
+      "source": "rendered blade view (data contoh, bukan data warga nyata)"
+    },
+    {
+      "file": "docs/ui-redesign/implementation-screenshots/home.png",
+      "page": "P01 Beranda",
+      "type": "implementation-screenshot",
+      "source": "rendered blade view (data contoh, bukan data warga nyata)"
+    },
+    {
+      "file": "docs/ui-redesign/implementation-screenshots/login.png",
+      "page": "P04 Login",
+      "type": "implementation-screenshot",
+      "source": "rendered blade view (data contoh, bukan data warga nyata)"
+    },
+    {
+      "file": "docs/ui-redesign/implementation-screenshots/search-results.png",
+      "page": "P03 Hasil Pencarian",
+      "type": "implementation-screenshot",
+      "source": "rendered blade view (data contoh, bukan data warga nyata)"
+    },
+    {
+      "file": "docs/ui-redesign/implementation-screenshots/search.png",
+      "page": "P02 Pencarian",
+      "type": "implementation-screenshot",
+      "source": "rendered blade view (data contoh, bukan data warga nyata)"
+    },
+    {
+      "file": "docs/ui-redesign/implementation-screenshots/sources.png",
+      "page": "P15 Sumber Data",
+      "type": "implementation-screenshot",
+      "source": "rendered blade view (data contoh, bukan data warga nyata)"
+    },
+    {
+      "file": "docs/ui-redesign/implementation-screenshots/status.png",
+      "page": "P16 Status Sistem",
+      "type": "implementation-screenshot",
+      "source": "rendered blade view (data contoh, bukan data warga nyata)"
+    }
+  ]
+}

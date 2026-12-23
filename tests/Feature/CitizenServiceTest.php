@@ -99,6 +99,11 @@ class CitizenServiceTest extends TestCase
         $this->assertTrue($person->is($found));
     }
 
+    public function test_it_returns_null_for_invalid_reference(): void
+    {
+        $this->assertNull($this->citizens->findByReference('not-a-reference'));
+    }
+
     public function test_profile_exposes_parent_names_from_relationships(): void
     {
         $mother = Person::factory()->create(['full_name' => 'Ibu Kartini']);

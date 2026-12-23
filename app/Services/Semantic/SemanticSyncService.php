@@ -77,6 +77,85 @@ class SemanticSyncService
     }
 
     /**
+     * Sync a single person resource to Fuseki using SPARQL UPDATE (delta, idempotent).
+     * Deletes existing triples for the person URI + its identity nodes, then inserts current triples.
+     *
+     * @return array{mode: string, mapping_created: bool, bytes: int}
+     */
+    public function syncPerson(Person $person): array
+    {
+        $uri = $this->ontology->personUri($person->person_reference);
+        $mapping = SemanticResourceMapping::query()->firstOrCreate(
+            ['resource_uri' => $uri],
+            ['person_id' => $person->id, 'resource_type' => 'PERSON'],
+        );
+
+        $payload = $this->builder->buildPerson($person);
+        $update = $this->buildPersonReplaceUpdate($uri, $payload);
+        $this->client->update($update);
+
+        return ['mode' => 'delta', 'mapping_created' => $mapping->wasRecentlyCreated, 'bytes' => strlen($payload)];
+    }
+
+    /**
+     * Remove a person resource from Fuseki and clean its RDF mapping (idempotent).
+     *
+     * @return array{mode: string, mapping_deleted: int}
+     */
+    public function deletePerson(string $personReference): array
+    {
+        $uri = $this->ontology->personUri($personReference);
+        $update = $this->buildPersonDeleteUpdate($uri);
+        $this->client->update($update);
+
+        $deleted = SemanticResourceMapping::query()
+            ->where('resource_type', 'PERSON')
+            ->where('resource_uri', $uri)
+            ->delete();
+
+        return ['mode' => 'delta', 'mapping_deleted' => $deleted];
+    }
+
+    private function buildPersonReplaceUpdate(string $personUri, string $personTriples): string
+    {
+        $delete = $this->buildPersonDeleteWhere($personUri);
+        $triples = trim($personTriples);
+
+        if ($triples === '') {
+            return "DELETE { {$delete['delete']} } WHERE { {$delete['where']} };";
+        }
+
+        return "DELETE { {$delete['delete']} } WHERE { {$delete['where']} }; INSERT DATA { {$triples} }";
+    }
+
+    private function buildPersonDeleteUpdate(string $personUri): string
+    {
+        $delete = $this->buildPersonDeleteWhere($personUri);
+
+        return "DELETE { {$delete['delete']} } WHERE { {$delete['where']} };";
+    }
+
+    /**
+     * @return array{delete: string, where: string}
+     */
+    private function buildPersonDeleteWhere(string $personUri): array
+    {
+        $uri = '<'.$personUri.'>';
+        $delete = "{$uri} ?p ?o . ?s ?sp {$uri} . ?identity ?ip ?io . ?s2 ?sp2 ?identity .";
+        $where = "  { {$uri} ?p ?o . }
+  UNION { ?s ?sp {$uri} . }
+  UNION { {$uri} <http://pao.local/ontology/pao#hasIdentity> ?identity . ?identity ?ip ?io . }
+  UNION { {$uri} <http://pao.local/ontology/pao#hasIdentity> ?identity . ?s2 ?sp2 ?identity . }";
+
+        // use configured namespace for hasIdentity predicate
+        $ns = $this->ontology->namespace();
+        $hasIdentity = '<'.$ns.'hasIdentity>';
+        $where = str_replace('<http://pao.local/ontology/pao#hasIdentity>', $hasIdentity, $where);
+
+        return ['delete' => $delete, 'where' => $where];
+    }
+
+    /**
      * Compare operational counts against the semantic graph.
      *
      * @return array<string, mixed>

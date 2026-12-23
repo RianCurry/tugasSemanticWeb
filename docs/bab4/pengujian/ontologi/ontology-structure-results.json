@@ -1,0 +1,72 @@
+[
+  {
+    "code": "OWL-01",
+    "name": "File ontologi tersedia",
+    "status": "Berhasil",
+    "detail": "Semua file ditemukan dan terbaca. Ukuran (byte): {'ontology/population-administration.owl': 27523, 'ontology/population-administration.ttl': 12000, 'ontology/population-shapes.ttl': 3023, 'ontology/synthetic-individuals.ttl': 4818}",
+    "evidence": ""
+  },
+  {
+    "code": "OWL-02",
+    "name": "Sintaks RDF",
+    "status": "Berhasil",
+    "detail": "Semua file Turtle/fixture lolos validasi sintaks riot.",
+    "evidence": "[main] INFO org.apache.jena.riot - File: ontology/population-administration.ttl\n[main] INFO org.apache.jena.riot - File: ontology/population-shapes.ttl\n[main] INFO org.apache.jena.riot - File: ontology/synthetic-individuals.ttl\n[main] INFO org.apache.jena.riot - File: ontology/fixtures/invalid-document.ttl"
+  },
+  {
+    "code": "OWL-03",
+    "name": "Deklarasi ontologi",
+    "status": "Berhasil",
+    "detail": "Metadata ontologi terbaca via SPARQL.",
+    "evidence": "?ont\t?label\t?version\t?versionIRI\t?creator\n<http://example.org/pao>\t\"Population Administration Ontology (PAO)\"@en\t\"1.0.0\"\t<http://example.org/pao/1.0.0>\t\"PAO Semantic Project\""
+  },
+  {
+    "code": "OWL-04",
+    "name": "Deklarasi kelas",
+    "status": "Berhasil",
+    "detail": "Jumlah kelas terdeteksi: 41.",
+    "evidence": "<http://example.org/pao#AdministrativeRegion>\n<http://example.org/pao#ArrivalCertificate>\n<http://example.org/pao#BirthCertificate>\n<http://example.org/pao#ChildIdentityCard>\n<http://example.org/pao#ChildLegitimationCertificate>\n<http://example.org/pao#ChildRecognitionCertificate>\n<http://example.org/pao#Citizen>\n<http://example.org/pao#City>\n<http://example.org/pao#CivilRegistrationDocument>\n<http://example.org/pao#DataProvenance>\n<http://example.org/pao#DeathCertificate>\n<http://example.org/pao#District>\n<http://example.org/pao#DivorceCertificate>\n<http://example.org/pao#DocumentStatus>\n<http://example.org/pao#DocumentStatusAssertion>\n<http://example.org/pao#DocumentType>\n<http://example.org/pao#ElectronicIdentityCard>\n<http://example.org/pao#Family>\n<http://example.org/pao#FamilyCard>\n<http://example.org/pao#FamilyDocument>\n<http://example.org/pao#FamilyMembership>\n<http://example.org/pao#FamilyRelationship>\n<http://example.org/pao#FamilyUnit>\n<http://example.org/pao#GovernmentInstitution>\n<http://example.org/pao#Identity>\n<http://example.org/pao#IdentityDocument>\n<http://example.org/pao#MarriageCertificate>\n<http://example.org/pao#MovingCertificate>\n<http://example.org/pao#OfficialDataSource>\n<http://example.org/pao#OtherPopulationCertificate>\n<http://example.org/pao#ParentChildRelationship>\n<http://example.org/pao#Person>\n<http://example.org/pao#PersonalIdentity>\n<http://example.org/pao#PopulationAdministrationCertificate>\n<http://example.org/pao#PopulationDocument>\n<http://example.org/pao#Province>\n<http://example.org/pao#Regency>\n<http://example.org/pao#SpouseRelationship>\n<http://example.org/pao#SyntheticDataSource>\n<http://example.org/pao#TemporaryResidenceCertificate>\n<http://example.org/pao#Village>"
+  },
+  {
+    "code": "OWL-05",
+    "name": "Object Property",
+    "status": "Berhasil",
+    "detail": "Jumlah object property: 15.",
+    "evidence": "<http://example.org/pao#assertsStatus>\n<http://example.org/pao#belongsToFamily>\n<http://example.org/pao#hasChild>\n<http://example.org/pao#hasDocument>\n<http://example.org/pao#hasDocumentType>\n<http://example.org/pao#hasFamilyMember>\n<http://example.org/pao#hasFather>\n<http://example.org/pao#hasIdentity>\n<http://example.org/pao#hasMother>\n<http://example.org/pao#hasParent>\n<http://example.org/pao#hasStatusAssertion>\n<http://example.org/pao#issuedBy>\n<http://example.org/pao#issuedInRegion>\n<http://example.org/pao#residesIn>\n<http://example.org/pao#sourcedFrom>"
+  },
+  {
+    "code": "OWL-06",
+    "name": "Datatype Property",
+    "status": "Berhasil",
+    "detail": "Jumlah datatype property: 18.",
+    "evidence": "<http://example.org/pao#birthDate>\n<http://example.org/pao#documentDescription>\n<http://example.org/pao#documentExpiryDate>\n<http://example.org/pao#documentIssueDate>\n<http://example.org/pao#documentLastUpdated>\n<http://example.org/pao#documentReference>\n<http://example.org/pao#fullName>\n<http://example.org/pao#genderCode>\n<http://example.org/pao#identityReference>\n<http://example.org/pao#personReference>\n<http://example.org/pao#sourceName>\n<http://example.org/pao#sourceType>\n<http://example.org/pao#sourceUpdatedAt>\n<http://example.org/pao#sourceVersion>\n<http://example.org/pao#statusNote>\n<http://example.org/pao#statusRecordedAt>\n<http://example.org/pao#statusValidFrom>\n<http://example.org/pao#statusValidUntil>"
+  },
+  {
+    "code": "OWL-07",
+    "name": "Domain dan Range",
+    "status": "Berhasil",
+    "detail": "Total baris properti: 33. Properti tanpa domain: 0. Properti tanpa range: 0.",
+    "evidence": "?p\t?domain\t?range\n<http://example.org/pao#assertsStatus>\t<http://example.org/pao#DocumentStatusAssertion>\t<http://example.org/pao#DocumentStatus>\n<http://example.org/pao#belongsToFamily>\t<http://example.org/pao#Citizen>\t<http://example.org/pao#FamilyUnit>\n<http://example.org/pao#birthDate>\t<http://example.org/pao#Person>\t<http://www.w3.org/2001/XMLSchema#date>\n<http://example.org/pao#documentDescription>\t<http://example.org/pao#PopulationDocument>\t<http://www.w3.org/2001/XMLSchema#string>\n<http://example.org/pao#documentExpiryDate>\t<http://example.org/pao#PopulationDocument>\t<http://www.w3.org/2001/XMLSchema#date>\n<http://example.org/pao#documentIssueDate>\t<http://example.org/pao#PopulationDocument>\t<http://www.w3.org/2001/XMLSchema#date>\n<http://example.org/pao#documentLastUpdated>\t<http://example.org/pao#PopulationDocument>\t<http://www.w3.org/2001/XMLSchema#dateTime>\n<http://example.org/pao#documentReference>\t<http://example.org/pao#PopulationDocument>\t<http://www.w3.org/2001/XMLSchema#string>\n<http://example.org/pao#fullName>\t<http://example.org/pao#Person>\t<http://www.w3.org/2001/XMLSchema#string>\n<http://example.org/pao#genderCode>\t<http://example.org/pao#Person>\t<http://www.w3.org/2001/XMLSchema#string>\n<http://example.org/pao#hasChild>\t<http://example.org/pao#Citizen>\t<http://example.org/pao#Citizen>\n<http://example.org/pao#hasDocument>\t<http://example.org/pao#Citizen>\t<http://example.org/pao#PopulationDocument>\n<http://example.org/pao#hasDocumentType>\t<http://example.org/pao#PopulationDocument>\t<http://example.org/pao#DocumentType>\n<http://example.org/pao#hasFamilyMember>\t<http://example.org/pao#FamilyUnit>\t<http://example.org/pao#Citizen>\n<http://example.org/pao#hasFather>\t<http://example.org/pao#Citizen>\t<http://example.org/pao#Citizen>\n<http://example.org/pao#hasIdentity>\t<http://example.org/pao#Citizen>\t<http://example.org/pao#PersonalIdentity>\n<http://example.org/pao#hasMother>\t<http://example.org/pao#Citizen>\t<http://example.org/pao#Citizen>\n<http://example.org/pao#hasParent>\t<http://example.org/pao#Citizen>\t<http://example.org/pao#Citizen>\n<http://example.org/pao#hasStatusAssertion>\t<http://example.org/pao#PopulationDocument>\t<http://example.org/pao#DocumentStatusAssertion>\n<http://example.org/pao#identityReference>\t<http://example.org/pao#PersonalIdentity>\t<http://www.w3.org/2001/XMLSchema#string>\n<http://example.org/pao#issuedBy>\t<http://example.org/pao#PopulationDocument>\t<http://example.org/pao#GovernmentInstitution>\n<http://example.org/pao#issuedInRegion>\t<http://example.org/pao#PopulationDocument>\t<http://example.org/pao#AdministrativeRegion>\n<http://example.org/pao#personReference>\t<http://example.org/pao#Citizen>\t<http://www.w3.org/2001/XMLSchema#string>\n<http://example.org/pao#residesIn>\t<http://example.org/pao#Citizen>\t<http://example.org/pao#AdministrativeRegion>\n<http://example.org/pao#sourceName>\t<http://example.org/pao#DataProvenance>\t<http://www.w3.org/2001/XMLSchema#string>\n<http://example.org/pao#sourceType>\t<http://example.org/pao#DataProvenance>\t<http://www.w3.org/2001/XMLSchema#string>\n<http://example.org/pao#sourceUpdatedAt>\t<http://example.org/pao#DataProvenance>\t<http://www.w3.org/2001/XMLSchema#dateTime>\n<http://example.org/pao#sourceVersion>\t<http://example.org/pao#DataProvenance>\t<http://www.w3.org/2001/XMLSchema#string>\n<http://example.org/pao#sourcedFrom>\t<http://example.org/pao#DocumentStatusAssertion>\t<http://example.org/pao#DataProvenance>\n<http://example.org/pao#statusNote>\t<http://example.org/pao#DocumentStatusAssertion>\t<http://www.w3.org/2001/XMLSchema#string>\n<http://example.org/pao#statusRecordedAt>\t<http://example.org/pao#DocumentStatusAssertion>\t<http://www.w3.org/2001/XMLSchema#dateTime>\n<http://example.org/pao#statusValidFrom>\t<http://example.org/pao#DocumentStatusAssertion>\t<http://www.w3.org/2001/XMLSchema#dateTime>\n<http://example.org/pao#statusValidUntil>\t<http://example.org/pao#DocumentStatusAssertion>\t<http://www.w3.org/2001/XMLSchema#dateTime>"
+  },
+  {
+    "code": "OWL-08",
+    "name": "Individu",
+    "status": "Berhasil",
+    "detail": "Jumlah baris individu/tipe (synthetic-individuals.ttl, limit 200): 19.",
+    "evidence": "?s\t?type\n<http://example.org/pao#birthCertificateType>\t<http://example.org/pao#DocumentType>\n<http://example.org/pao#city_bandung>\t<http://example.org/pao#City>\n<http://example.org/pao#disdukcapil_bandung>\t<http://example.org/pao#GovernmentInstitution>\n<http://example.org/pao#district_sukajadi>\t<http://example.org/pao#District>\n<http://example.org/pao#document_001>\t<http://example.org/pao#ElectronicIdentityCard>\n<http://example.org/pao#document_002>\t<http://example.org/pao#BirthCertificate>\n<http://example.org/pao#family_001>\t<http://example.org/pao#FamilyUnit>\n<http://example.org/pao#identity_001>\t<http://example.org/pao#PersonalIdentity>\n<http://example.org/pao#identity_002>\t<http://example.org/pao#PersonalIdentity>\n<http://example.org/pao#identity_003>\t<http://example.org/pao#PersonalIdentity>\n<http://example.org/pao#ktpType>\t<http://example.org/pao#DocumentType>\n<http://example.org/pao#person_001>\t<http://example.org/pao#Citizen>\n<http://example.org/pao#person_002>\t<http://example.org/pao#Citizen>\n<http://example.org/pao#person_003>\t<http://example.org/pao#Citizen>\n<http://example.org/pao#province_java_barat>\t<http://example.org/pao#Province>\n<http://example.org/pao#statusAssertion_001>\t<http://example.org/pao#DocumentStatusAssertion>\n<http://example.org/pao#statusAssertion_002>\t<http://example.org/pao#DocumentStatusAssertion>\n<http://example.org/pao#syntheticSource>\t<http://example.org/pao#SyntheticDataSource>\n<http://example.org/pao#village_sukawarna>\t<http://example.org/pao#Village>"
+  },
+  {
+    "code": "OWL-09",
+    "name": "Namespace",
+    "status": "Berhasil",
+    "detail": "Prefix terdeklarasi: 6. Namespace utama: http://example.org/pao#",
+    "evidence": "pao: http://example.org/pao#\nowl: http://www.w3.org/2002/07/owl#\nrdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#\nrdfs: http://www.w3.org/2000/01/rdf-schema#\nxsd: http://www.w3.org/2001/XMLSchema#\ndct: http://purl.org/dc/terms/"
+  },
+  {
+    "code": "OWL-10",
+    "name": "RDF Graph",
+    "status": "Berhasil",
+    "detail": "Graph TTL dapat dimuat/dihitung oleh riot.",
+    "evidence": "[main] INFO org.apache.jena.riot - File: ontology/population-administration.ttl\nontology/population-administration.ttl : Triples = 280\n[main] INFO org.apache.jena.riot - File: ontology/synthetic-individuals.ttl\nontology/synthetic-individuals.ttl : Triples = 87\n[main] INFO org.apache.jena.riot - File: ontology/population-shapes.ttl\nontology/population-shapes.ttl : Triples = 74\nTotal           : 0.56 sec : 441 Triples : 786.10 per second"
+  }
+]

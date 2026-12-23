@@ -44,7 +44,7 @@ class ApiIntegrationTest extends TestCase
 
     public function test_api_auth_alias_issues_and_accepts_a_token(): void
     {
-        $user = $this->userWithRole(RoleName::Operator, ['email' => 'api-alias@pao.test']);
+        $user = $this->userWithRole(RoleName::User, ['email' => 'api-alias@pao.test']);
 
         $login = $this->postJson('/api/auth/login', [
             'email' => $user->email,
@@ -59,7 +59,7 @@ class ApiIntegrationTest extends TestCase
             ->getJson('/api/auth/me')
             ->assertOk()
             ->assertJsonPath('data.email', $user->email)
-            ->assertJsonPath('data.roles.0', RoleName::Operator->value);
+            ->assertJsonPath('data.roles.0', RoleName::User->value);
 
         $this->withHeader('Authorization', 'Bearer '.$token)
             ->getJson('/api/v1/auth/me')
@@ -69,7 +69,7 @@ class ApiIntegrationTest extends TestCase
 
     public function test_search_alias_matches_the_versioned_contract(): void
     {
-        Sanctum::actingAs($this->userWithRole(RoleName::Operator));
+        Sanctum::actingAs($this->userWithRole(RoleName::User));
 
         $person = $this->person('Budi Santoso', '1990-05-17');
 
@@ -99,7 +99,7 @@ class ApiIntegrationTest extends TestCase
 
     public function test_search_results_are_paginated_and_page_size_is_bounded(): void
     {
-        Sanctum::actingAs($this->userWithRole(RoleName::Operator));
+        Sanctum::actingAs($this->userWithRole(RoleName::User));
 
         foreach (range(1, 3) as $index) {
             $this->person('Budi Santoso', '1990-05-17');

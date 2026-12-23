@@ -5,13 +5,14 @@ namespace App\Http\Controllers\Web\Admin;
 use App\Enums\MatchStatus;
 use App\Http\Controllers\Controller;
 use App\Models\SearchAuditLog;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
 class AuditLogController extends Controller
 {
     public function index(): View
     {
-        $this->authorize('view-audit-logs');
+        Gate::authorize('view-audit-logs');
 
         $logs = SearchAuditLog::query()
             ->with('user:id,name,email')

@@ -1,0 +1,37 @@
+
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#111;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.wf{width:1440px;margin:0 auto;padding:24px;border:2px solid #111;background:#fff;min-height:900px}
+.header{border:2px solid #111;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.brand{border:2px solid #111;padding:6px 14px;font-weight:700}
+.nav{display:flex;gap:10px}.nav span{border:1px solid #777;padding:6px 12px}
+.user{border:1px solid #777;padding:6px 10px}
+.breadcrumb{border:1px solid #999;padding:6px 10px;display:inline-block;margin-bottom:12px;color:#444}
+.page-head{border:2px solid #111;padding:14px 18px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center}
+.page-head .left{display:flex;flex-direction:column;gap:8px;flex:1}
+.line{border-bottom:2px solid #111;height:10px}
+.line.sm{width:38%}.line.md{width:60%}.line.lg{width:82%}.line.faint{border-color:#999}
+.buttons{display:flex;gap:8px}.btn{border:2px solid #111;padding:8px 14px;min-width:70px;text-align:center}
+.btn.soft{border-color:#777;color:#444}
+.row{display:flex;gap:18px;margin-bottom:18px}.col{flex:1}
+.box{border:2px solid #111;padding:14px;min-height:100px;margin-bottom:14px}
+.box.soft{border-color:#777}.box.dashed{border-style:dashed}
+.box-title{border-bottom:1px solid #777;padding-bottom:8px;margin-bottom:12px;font-weight:700}
+.form-row{margin-bottom:14px}.label{border-bottom:1px solid #666;width:42%;margin-bottom:6px}
+.input{border:2px solid #111;height:30px;padding:6px 8px}
+.textarea{border:2px solid #111;height:66px;padding:8px}
+.notice{border:1px dashed #555;padding:12px;background:#fff;min-height:45px}
+.badge{border:1px solid #555;padding:3px 8px;display:inline-block;margin-right:6px}
+.table{border:2px solid #111;width:100%;margin-top:8px}
+.th{border-bottom:2px solid #111;background:#f3f3f3;padding:8px;display:flex;gap:8px;font-weight:700}
+.td{border-top:1px solid #999;padding:8px;display:flex;gap:8px;align-items:center;min-height:30px}
+.cell{border:1px solid #999;padding:4px 6px;flex:1;color:#333}
+.empty{border:2px dashed #777;padding:28px;text-align:center;color:#555}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.card{border:2px solid #111;padding:14px;min-height:88px}
+.card .num{border-bottom:2px solid #111;height:24px;width:55%;margin-bottom:10px}
+.footer{border-top:2px solid #111;padding:12px;text-align:center;margin-top:18px;color:#444}
+.cols-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cols-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.center{display:grid;place-items:center;min-height:760px}
+.modal{width:560px;border:2px solid #111;background:#fff}

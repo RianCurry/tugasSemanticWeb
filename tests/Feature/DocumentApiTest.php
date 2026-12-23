@@ -35,24 +35,23 @@ class DocumentApiTest extends TestCase
         $this->getJson('/api/v1/documents/'.$document->document_reference.'/history')->assertUnauthorized();
     }
 
-    public function test_roles_without_document_access_are_forbidden(): void
+    public function test_inactive_user_cannot_access_documents(): void
     {
         $document = $this->documentFixture();
+        $user = $this->userWithRole(RoleName::User);
+        $user->forceFill(['account_status' => 'suspended'])->save();
+        Sanctum::actingAs($user);
 
-        foreach ([RoleName::Researcher, RoleName::DataManager] as $role) {
-            Sanctum::actingAs($this->userWithRole($role));
-
-            $this->getJson('/api/v1/documents/'.$document->document_reference)->assertForbidden();
-            $this->getJson('/api/v1/documents/'.$document->document_reference.'/history')->assertForbidden();
-        }
+        $this->getJson('/api/v1/documents/'.$document->document_reference)->assertForbidden();
+        $this->getJson('/api/v1/documents/'.$document->document_reference.'/history')->assertForbidden();
     }
 
-    public function test_operator_can_view_document_information_without_sensitive_number(): void
+    public function test_admin_can_view_document_information_without_sensitive_number(): void
     {
         $document = $this->documentFixture();
         $person = $document->subjects()->firstOrFail()->person;
 
-        Sanctum::actingAs($this->userWithRole(RoleName::Operator));
+        Sanctum::actingAs($this->userWithRole(RoleName::Admin));
 
         $response = $this->getJson('/api/v1/documents/'.$document->document_reference)
             ->assertOk()
@@ -70,11 +69,20 @@ class DocumentApiTest extends TestCase
         $this->assertArrayNotHasKey('document_number_encrypted', $response->json('data'));
     }
 
+    public function test_non_admin_user_cannot_view_document(): void
+    {
+        $document = $this->documentFixture();
+        Sanctum::actingAs($this->userWithRole(RoleName::User));
+
+        $this->getJson('/api/v1/documents/'.$document->document_reference)->assertForbidden();
+        $this->getJson('/api/v1/documents/'.$document->document_reference.'/history')->assertForbidden();
+    }
+
     public function test_document_can_be_resolved_by_numeric_id_and_alias_route(): void
     {
         $document = $this->documentFixture();
 
-        Sanctum::actingAs($this->userWithRole(RoleName::Administrator));
+        Sanctum::actingAs($this->userWithRole(RoleName::Admin));
 
         $this->getJson('/api/documents/'.$document->id)
             ->assertOk()
@@ -95,7 +103,7 @@ class DocumentApiTest extends TestCase
             'status_note' => 'Verifikasi lanjutan',
         ]);
 
-        Sanctum::actingAs($this->userWithRole(RoleName::Operator));
+        Sanctum::actingAs($this->userWithRole(RoleName::Admin));
 
         $this->getJson('/api/v1/documents/'.$document->document_reference.'/history')
             ->assertOk()
@@ -109,7 +117,7 @@ class DocumentApiTest extends TestCase
 
     public function test_unknown_document_returns_not_found(): void
     {
-        Sanctum::actingAs($this->userWithRole(RoleName::Operator));
+        Sanctum::actingAs($this->userWithRole(RoleName::Admin));
 
         $this->getJson('/api/v1/documents/00000000-0000-4000-8000-000000000000')
             ->assertNotFound();

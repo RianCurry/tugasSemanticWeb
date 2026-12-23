@@ -158,71 +158,109 @@ class RdfGraphBuilder
             ->get();
 
         foreach ($persons as $person) {
-            $uri = $this->ontology->personUri($person->person_reference);
+            $this->appendPerson($lines, $person, $familyReferences, $personReferences, $documentReferences);
+        }
+    }
 
-            $this->triple($lines, $uri, 'rdf:type', $this->ontology->iri('Citizen'));
-            $this->literal($lines, $uri, 'pao:personReference', $person->person_reference);
+    /**
+     * Build N-Triples for a single person (pseudonymous ABox only).
+     */
+    public function buildPerson(Person $person): string
+    {
+        $person->loadMissing([
+            'identities',
+            'relationships' => fn ($query) => $query->whereNull('valid_until'),
+            'familyMemberships' => fn ($query) => $query->whereNull('valid_until'),
+            'documentSubjects',
+        ]);
 
-            foreach ($person->identities as $identity) {
-                $identityUri = $this->ontology->iri('identity/'.$identity->id);
+        $familyReferences = Family::query()->pluck('family_reference', 'id');
+        $personReferences = Person::query()->pluck('person_reference', 'id');
+        $documentReferences = Document::query()->pluck('document_reference', 'id');
 
-                $this->triple($lines, $uri, 'pao:hasIdentity', $identityUri);
-                $this->triple($lines, $identityUri, 'rdf:type', $this->ontology->iri('PersonalIdentity'));
-                $this->literal($lines, $identityUri, 'pao:identityReference', 'IDENTITY-'.$identity->id);
+        $lines = [];
+        $this->appendPerson($lines, $person, $familyReferences, $personReferences, $documentReferences);
+
+        return implode("\n", $lines).($lines === [] ? '' : "\n");
+    }
+
+    /**
+     * @param  list<string>  $lines
+     * @param  Collection<int, string>  $familyReferences
+     * @param  Collection<int, string>  $personReferences
+     * @param  Collection<int, string>  $documentReferences
+     */
+    private function appendPerson(
+        array &$lines,
+        Person $person,
+        $familyReferences,
+        $personReferences,
+        $documentReferences,
+    ): void {
+        $uri = $this->ontology->personUri($person->person_reference);
+
+        $this->triple($lines, $uri, 'rdf:type', $this->ontology->iri('Citizen'));
+        $this->literal($lines, $uri, 'pao:personReference', $person->person_reference);
+
+        foreach ($person->identities as $identity) {
+            $identityUri = $this->ontology->iri('identity/'.$identity->id);
+
+            $this->triple($lines, $uri, 'pao:hasIdentity', $identityUri);
+            $this->triple($lines, $identityUri, 'rdf:type', $this->ontology->iri('PersonalIdentity'));
+            $this->literal($lines, $identityUri, 'pao:identityReference', 'IDENTITY-'.$identity->id);
+        }
+
+        foreach ($person->relationships as $relationship) {
+            $relatedReference = $personReferences[$relationship->related_person_id] ?? null;
+
+            if ($relatedReference === null) {
+                continue;
             }
 
-            foreach ($person->relationships as $relationship) {
-                $relatedReference = $personReferences[$relationship->related_person_id] ?? null;
+            $predicate = match ($relationship->relationship_type) {
+                'MOTHER' => 'pao:hasMother',
+                'FATHER' => 'pao:hasFather',
+                default => null,
+            };
 
-                if ($relatedReference === null) {
-                    continue;
-                }
-
-                $predicate = match ($relationship->relationship_type) {
-                    'MOTHER' => 'pao:hasMother',
-                    'FATHER' => 'pao:hasFather',
-                    default => null,
-                };
-
-                if ($predicate === null) {
-                    continue;
-                }
-
-                $this->triple(
-                    $lines,
-                    $uri,
-                    $predicate,
-                    $this->ontology->personUri($relatedReference),
-                );
+            if ($predicate === null) {
+                continue;
             }
 
-            foreach ($person->familyMemberships as $membership) {
-                $familyReference = $familyReferences[$membership->family_id] ?? null;
+            $this->triple(
+                $lines,
+                $uri,
+                $predicate,
+                $this->ontology->personUri($relatedReference),
+            );
+        }
 
-                if ($familyReference === null) {
-                    continue;
-                }
+        foreach ($person->familyMemberships as $membership) {
+            $familyReference = $familyReferences[$membership->family_id] ?? null;
 
-                $familyUri = $this->ontology->familyUri($familyReference);
-
-                $this->triple($lines, $uri, 'pao:belongsToFamily', $familyUri);
-                $this->triple($lines, $familyUri, 'pao:hasFamilyMember', $uri);
+            if ($familyReference === null) {
+                continue;
             }
 
-            foreach ($person->documentSubjects as $subject) {
-                $documentReference = $documentReferences[$subject->document_id] ?? null;
+            $familyUri = $this->ontology->familyUri($familyReference);
 
-                if ($documentReference === null) {
-                    continue;
-                }
+            $this->triple($lines, $uri, 'pao:belongsToFamily', $familyUri);
+            $this->triple($lines, $familyUri, 'pao:hasFamilyMember', $uri);
+        }
 
-                $this->triple(
-                    $lines,
-                    $uri,
-                    'pao:hasDocument',
-                    $this->ontology->documentUri($documentReference),
-                );
+        foreach ($person->documentSubjects as $subject) {
+            $documentReference = $documentReferences[$subject->document_id] ?? null;
+
+            if ($documentReference === null) {
+                continue;
             }
+
+            $this->triple(
+                $lines,
+                $uri,
+                'pao:hasDocument',
+                $this->ontology->documentUri($documentReference),
+            );
         }
     }
 

@@ -1,0 +1,709 @@
+<?xml version="1.0" encoding="UTF-8"?><database name="pao" schema="public" type="PostgreSQL - 18.4">
+   <sequences>
+      <sequence increment="1" name="administrative_regions_id_seq" startValue="1"/>
+      <sequence increment="1" name="data_sources_id_seq" startValue="1"/>
+      <sequence increment="1" name="data_sync_logs_id_seq" startValue="1"/>
+      <sequence increment="1" name="document_status_history_id_seq" startValue="1"/>
+      <sequence increment="1" name="document_statuses_id_seq" startValue="1"/>
+      <sequence increment="1" name="document_subjects_id_seq" startValue="1"/>
+      <sequence increment="1" name="document_types_id_seq" startValue="1"/>
+      <sequence increment="1" name="documents_id_seq" startValue="1"/>
+      <sequence increment="1" name="failed_jobs_id_seq" startValue="1"/>
+      <sequence increment="1" name="families_id_seq" startValue="1"/>
+      <sequence increment="1" name="family_memberships_id_seq" startValue="1"/>
+      <sequence increment="1" name="government_institutions_id_seq" startValue="1"/>
+      <sequence increment="1" name="identities_id_seq" startValue="1"/>
+      <sequence increment="1" name="jobs_id_seq" startValue="1"/>
+      <sequence increment="1" name="migrations_id_seq" startValue="1"/>
+      <sequence increment="1" name="permissions_id_seq" startValue="1"/>
+      <sequence increment="1" name="person_relationships_id_seq" startValue="1"/>
+      <sequence increment="1" name="personal_access_tokens_id_seq" startValue="1"/>
+      <sequence increment="1" name="persons_id_seq" startValue="1"/>
+      <sequence increment="1" name="role_permissions_id_seq" startValue="1"/>
+      <sequence increment="1" name="roles_id_seq" startValue="1"/>
+      <sequence increment="1" name="search_audit_logs_id_seq" startValue="1"/>
+      <sequence increment="1" name="semantic_resource_mappings_id_seq" startValue="1"/>
+      <sequence increment="1" name="staff_registrations_id_seq" startValue="1"/>
+      <sequence increment="1" name="user_roles_id_seq" startValue="1"/>
+      <sequence increment="1" name="users_id_seq" startValue="1"/>
+   </sequences>
+   <tables>
+      <table name="administrative_regions" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('administrative_regions_id_seq'::regclass)" digits="0" id="0" name="id" nullable="false" remarks="" size="19" type="bigserial" typeCode="-5">
+            <child column="parent_region_id" foreignKey="administrative_regions_parent_region_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="administrative_regions"/>
+            <child column="issued_region_id" foreignKey="documents_issued_region_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="documents"/>
+            <child column="region_id" foreignKey="government_institutions_region_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="government_institutions"/>
+            <child column="birth_region_id" foreignKey="persons_birth_region_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="persons"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="parent_region_id" nullable="true" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="administrative_regions_parent_region_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="administrative_regions"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="region_code" nullable="false" remarks="" size="50" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="region_name" nullable="false" remarks="" size="150" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="region_type" nullable="false" remarks="" size="50" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="created_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="updated_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="administrative_regions_pkey" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <index name="administrative_regions_parent_region_id_index" unique="false">
+            <column ascending="true" name="parent_region_id"/>
+         </index>
+         <index name="administrative_regions_region_code_unique" unique="true">
+            <column ascending="true" name="region_code"/>
+         </index>
+      </table>
+      <table name="cache" numRows="12" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="key" nullable="false" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="value" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="expiration" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <primaryKey column="key" sequenceNumberInPK="1"/>
+         <index name="cache_pkey" unique="true">
+            <column ascending="true" name="key"/>
+         </index>
+         <index name="cache_expiration_index" unique="false">
+            <column ascending="true" name="expiration"/>
+         </index>
+      </table>
+      <table name="cache_locks" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="key" nullable="false" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="owner" nullable="false" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="expiration" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <primaryKey column="key" sequenceNumberInPK="1"/>
+         <index name="cache_locks_pkey" unique="true">
+            <column ascending="true" name="key"/>
+         </index>
+         <index name="cache_locks_expiration_index" unique="false">
+            <column ascending="true" name="expiration"/>
+         </index>
+      </table>
+      <table name="data_sources" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('data_sources_id_seq'::regclass)" digits="0" id="0" name="id" nullable="false" remarks="" size="19" type="bigserial" typeCode="-5">
+            <child column="data_source_id" foreignKey="data_sync_logs_data_source_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="data_sync_logs"/>
+            <child column="data_source_id" foreignKey="document_status_history_data_source_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="document_status_history"/>
+            <child column="data_source_id" foreignKey="documents_data_source_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="documents"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="source_name" nullable="false" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="source_type" nullable="false" remarks="" size="50" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="source_version" nullable="true" remarks="" size="100" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="last_sync_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="created_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="updated_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="data_sources_pkey" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <checkConstraint constraint="((source_type)::text = ANY ((ARRAY['SYNTHETIC'::character varying, 'OFFICIAL'::character varying])::text[]))" name="data_sources_source_type_check"/>
+      </table>
+      <table name="data_sync_logs" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('data_sync_logs_id_seq'::regclass)" digits="0" id="0" name="id" nullable="false" remarks="" size="19" type="bigserial" typeCode="-5"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="data_source_id" nullable="false" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="data_sync_logs_data_source_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="data_sources"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="sync_status" nullable="false" remarks="" size="50" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="0" digits="0" id="3" name="records_processed" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="0" digits="0" id="4" name="records_failed" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="started_at" nullable="false" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="finished_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="created_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="8" name="updated_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="data_sync_logs_pkey" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <index name="data_sync_logs_data_source_id_started_at_index" unique="false">
+            <column ascending="true" name="data_source_id"/>
+            <column ascending="true" name="started_at"/>
+         </index>
+         <checkConstraint constraint="((records_processed &gt;= 0) AND (records_failed &gt;= 0))" name="data_sync_logs_counters_check"/>
+      </table>
+      <table name="document_status_history" numRows="190" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('document_status_history_id_seq'::regclass)" digits="0" id="0" name="id" nullable="false" remarks="" size="19" type="bigserial" typeCode="-5"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="document_id" nullable="false" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="document_status_history_document_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="documents"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="status_id" nullable="false" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="document_status_history_status_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="document_statuses"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="data_source_id" nullable="false" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="document_status_history_data_source_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="data_sources"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="valid_from" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="valid_until" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="recorded_at" nullable="false" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="status_note" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="8" name="created_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="9" name="updated_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="document_status_history_pkey" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <index name="document_status_history_document_id_recorded_at_index" unique="false">
+            <column ascending="true" name="document_id"/>
+            <column ascending="true" name="recorded_at"/>
+         </index>
+         <checkConstraint constraint="((valid_until IS NULL) OR (valid_from IS NULL) OR (valid_until &gt;= valid_from))" name="document_status_history_valid_range_check"/>
+      </table>
+      <table name="document_statuses" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('document_statuses_id_seq'::regclass)" digits="0" id="0" name="id" nullable="false" remarks="" size="19" type="bigserial" typeCode="-5">
+            <child column="status_id" foreignKey="document_status_history_status_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="document_status_history"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="code" nullable="false" remarks="" size="50" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="name" nullable="false" remarks="" size="100" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="description" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="created_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="updated_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="document_statuses_pkey" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <index name="document_statuses_code_unique" unique="true">
+            <column ascending="true" name="code"/>
+         </index>
+      </table>
+      <table name="document_subjects" numRows="260" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('document_subjects_id_seq'::regclass)" digits="0" id="0" name="id" nullable="false" remarks="" size="19" type="bigserial" typeCode="-5"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="document_id" nullable="false" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="document_subjects_document_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="documents"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="person_id" nullable="false" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="document_subjects_person_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="persons"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="subject_role" nullable="false" remarks="" size="50" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="created_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="updated_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="document_subjects_pkey" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <index name="document_subjects_document_id_person_id_index" unique="false">
+            <column ascending="true" name="document_id"/>
+            <column ascending="true" name="person_id"/>
+         </index>
+         <index name="document_subjects_document_id_person_id_subject_role_unique" unique="true">
+            <column ascending="true" name="document_id"/>
+            <column ascending="true" name="person_id"/>
+            <column ascending="true" name="subject_role"/>
+         </index>
+      </table>
+      <table name="document_types" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('document_types_id_seq'::regclass)" digits="0" id="0" name="id" nullable="false" remarks="" size="19" type="bigserial" typeCode="-5">
+            <child column="document_type_id" foreignKey="documents_document_type_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="documents"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="code" nullable="false" remarks="" size="50" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="name" nullable="false" remarks="" size="150" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="category" nullable="false" remarks="" size="100" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="description" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="created_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="updated_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="document_types_pkey" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <index name="document_types_code_unique" unique="true">
+            <column ascending="true" name="code"/>
+         </index>
+      </table>
+      <table name="documents" numRows="175" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('documents_id_seq'::regclass)" digits="0" id="0" name="id" nullable="false" remarks="" size="19" type="bigserial" typeCode="-5">
+            <child column="document_id" foreignKey="document_status_history_document_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="document_status_history"/>
+            <child column="document_id" foreignKey="document_subjects_document_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="document_subjects"/>
+            <child column="document_id" foreignKey="semantic_resource_mappings_document_id_foreign" implied="false" onDeleteCascade="true" schema="public" table="semantic_resource_mappings"/>
+         </column>
+         <column autoUpdated="false" defaultValue="gen_random_uuid()" digits="0" id="1" name="document_reference" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="document_type_id" nullable="false" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="documents_document_type_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="document_types"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="family_id" nullable="true" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="documents_family_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="families"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="issued_by_id" nullable="true" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="documents_issued_by_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="government_institutions"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="issued_region_id" nullable="true" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="documents_issued_region_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="administrative_regions"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="data_source_id" nullable="false" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="documents_data_source_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="data_sources"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="document_number_encrypted" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="8" name="document_number_hash" nullable="true" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="9" name="issue_date" nullable="true" remarks="" size="13" type="date" typeCode="91"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="10" name="expiry_date" nullable="true" remarks="" size="13" type="date" typeCode="91"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="11" name="last_updated" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="12" name="created_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="13" name="updated_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="documents_pkey" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <index name="documents_document_number_hash_unique" unique="true">
+            <column ascending="true" name="document_number_hash"/>
+         </index>
+         <index name="documents_document_reference_unique" unique="true">
+            <column ascending="true" name="document_reference"/>
+         </index>
+         <index name="documents_document_type_id_index" unique="false">
+            <column ascending="true" name="document_type_id"/>
+         </index>
+         <checkConstraint constraint="((expiry_date IS NULL) OR (issue_date IS NULL) OR (expiry_date &gt;= issue_date))" name="documents_expiry_after_issue_check"/>
+      </table>
+      <table name="failed_jobs" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('failed_jobs_id_seq'::regclass)" digits="0" id="0" name="id" nullable="false" remarks="" size="19" type="bigserial" typeCode="-5"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="uuid" nullable="false" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="connection" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="queue" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="payload" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="exception" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="CURRENT_TIMESTAMP" digits="0" id="6" name="failed_at" nullable="false" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="failed_jobs_pkey" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <index name="failed_jobs_uuid_unique" unique="true">
+            <column ascending="true" name="uuid"/>
+         </index>
+      </table>
+      <table name="families" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('families_id_seq'::regclass)" digits="0" id="0" name="id" nullable="false" remarks="" size="19" type="bigserial" typeCode="-5">
+            <child column="family_id" foreignKey="documents_family_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="documents"/>
+            <child column="family_id" foreignKey="family_memberships_family_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="family_memberships"/>
+            <child column="family_id" foreignKey="semantic_resource_mappings_family_id_foreign" implied="false" onDeleteCascade="true" schema="public" table="semantic_resource_mappings"/>
+         </column>
+         <column autoUpdated="false" defaultValue="gen_random_uuid()" digits="0" id="1" name="family_reference" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="created_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="updated_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="families_pkey" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <index name="families_family_reference_unique" unique="true">
+            <column ascending="true" name="family_reference"/>
+         </index>
+      </table>
+      <table name="family_memberships" numRows="106" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('family_memberships_id_seq'::regclass)" digits="0" id="0" name="id" nullable="false" remarks="" size="19" type="bigserial" typeCode="-5"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="family_id" nullable="false" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="family_memberships_family_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="families"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="person_id" nullable="false" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="family_memberships_person_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="persons"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="membership_role" nullable="false" remarks="" size="50" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="valid_from" nullable="false" remarks="" size="13" type="date" typeCode="91"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="valid_until" nullable="true" remarks="" size="13" type="date" typeCode="91"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="created_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="updated_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="family_memberships_pkey" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <index name="family_memberships_family_id_person_id_index" unique="false">
+            <column ascending="true" name="family_id"/>
+            <column ascending="true" name="person_id"/>
+         </index>
+         <index name="family_memberships_family_id_person_id_valid_from_unique" unique="true">
+            <column ascending="true" name="family_id"/>
+            <column ascending="true" name="person_id"/>
+            <column ascending="true" name="valid_from"/>
+         </index>
+         <checkConstraint constraint="((valid_until IS NULL) OR (valid_until &gt;= valid_from))" name="family_memberships_valid_range_check"/>
+      </table>
+      <table name="government_institutions" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('government_institutions_id_seq'::regclass)" digits="0" id="0" name="id" nullable="false" remarks="" size="19" type="bigserial" typeCode="-5">
+            <child column="issued_by_id" foreignKey="documents_issued_by_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="documents"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="institution_code" nullable="false" remarks="" size="50" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="institution_name" nullable="false" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="region_id" nullable="true" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="government_institutions_region_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="administrative_regions"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="created_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="updated_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="government_institutions_pkey" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <index name="government_institutions_institution_code_unique" unique="true">
+            <column ascending="true" name="institution_code"/>
+         </index>
+      </table>
+      <table name="identities" numRows="108" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('identities_id_seq'::regclass)" digits="0" id="0" name="id" nullable="false" remarks="" size="19" type="bigserial" typeCode="-5"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="person_id" nullable="false" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="identities_person_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="persons"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="identity_type" nullable="false" remarks="" size="50" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="identity_number_encrypted" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="identity_number_hash" nullable="false" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="valid_from" nullable="true" remarks="" size="13" type="date" typeCode="91"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="valid_until" nullable="true" remarks="" size="13" type="date" typeCode="91"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="created_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="8" name="updated_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="identities_pkey" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <index name="identities_identity_number_hash_unique" unique="true">
+            <column ascending="true" name="identity_number_hash"/>
+         </index>
+         <index name="identities_person_id_index" unique="false">
+            <column ascending="true" name="person_id"/>
+         </index>
+         <checkConstraint constraint="((valid_until IS NULL) OR (valid_from IS NULL) OR (valid_until &gt;= valid_from))" name="identities_valid_range_check"/>
+      </table>
+      <table name="job_batches" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="id" nullable="false" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="name" nullable="false" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="total_jobs" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="pending_jobs" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="failed_jobs" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="failed_job_ids" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="options" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="cancelled_at" nullable="true" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="8" name="created_at" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="9" name="finished_at" nullable="true" remarks="" size="10" type="int4" typeCode="4"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="job_batches_pkey" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+      </table>
+      <table name="jobs" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('jobs_id_seq'::regclass)" digits="0" id="0" name="id" nullable="false" remarks="" size="19" type="bigserial" typeCode="-5"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="queue" nullable="false" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="payload" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="attempts" nullable="false" remarks="" size="5" type="int2" typeCode="5"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="reserved_at" nullable="true" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="available_at" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="created_at" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="jobs_pkey" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <index name="jobs_queue_index" unique="false">
+            <column ascending="true" name="queue"/>
+         </index>
+      </table>
+      <table name="migrations" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('migrations_id_seq'::regclass)" digits="0" id="0" name="id" nullable="false" remarks="" size="10" type="serial" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="migration" nullable="false" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="batch" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="migrations_pkey" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+      </table>
+      <table name="password_reset_tokens" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="email" nullable="false" remarks="" size="255" type="varchar" typeCode="12">
+            <child column="email" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="staff_registrations"/>
+            <child column="email" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="users"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="token" nullable="false" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="created_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <primaryKey column="email" sequenceNumberInPK="1"/>
+         <index name="password_reset_tokens_pkey" unique="true">
+            <column ascending="true" name="email"/>
+         </index>
+      </table>
+      <table name="permissions" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('permissions_id_seq'::regclass)" digits="0" id="0" name="id" nullable="false" remarks="" size="19" type="bigserial" typeCode="-5">
+            <child column="permission_id" foreignKey="role_permissions_permission_id_foreign" implied="false" onDeleteCascade="true" schema="public" table="role_permissions"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="name" nullable="false" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="description" nullable="true" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="created_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="updated_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="permissions_pkey" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <index name="permissions_name_unique" unique="true">
+            <column ascending="true" name="name"/>
+         </index>
+      </table>
+      <table name="person_relationships" numRows="125" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('person_relationships_id_seq'::regclass)" digits="0" id="0" name="id" nullable="false" remarks="" size="19" type="bigserial" typeCode="-5"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="person_id" nullable="false" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="person_relationships_person_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="persons"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="related_person_id" nullable="false" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="person_relationships_related_person_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="persons"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="relationship_type" nullable="false" remarks="" size="50" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="valid_from" nullable="true" remarks="" size="13" type="date" typeCode="91"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="valid_until" nullable="true" remarks="" size="13" type="date" typeCode="91"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="created_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="updated_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="person_relationships_pkey" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <index name="person_relationships_one_open_father" unique="true">
+            <column ascending="true" name="person_id"/>
+         </index>
+         <index name="person_relationships_one_open_mother" unique="true">
+            <column ascending="true" name="person_id"/>
+         </index>
+         <index name="person_relationships_person_id_relationship_type_index" unique="false">
+            <column ascending="true" name="person_id"/>
+            <column ascending="true" name="relationship_type"/>
+         </index>
+         <index name="person_relationships_related_person_id_index" unique="false">
+            <column ascending="true" name="related_person_id"/>
+         </index>
+         <checkConstraint constraint="(person_id &lt;&gt; related_person_id)" name="person_relationships_no_self_check"/>
+         <checkConstraint constraint="((valid_until IS NULL) OR (valid_from IS NULL) OR (valid_until &gt;= valid_from))" name="person_relationships_valid_range_check"/>
+      </table>
+      <table name="personal_access_tokens" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('personal_access_tokens_id_seq'::regclass)" digits="0" id="0" name="id" nullable="false" remarks="" size="19" type="bigserial" typeCode="-5"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="tokenable_type" nullable="false" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="tokenable_id" nullable="false" remarks="" size="19" type="int8" typeCode="-5"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="name" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="token" nullable="false" remarks="" size="64" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="abilities" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="last_used_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="expires_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="8" name="created_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="9" name="updated_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="personal_access_tokens_pkey" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <index name="personal_access_tokens_expires_at_index" unique="false">
+            <column ascending="true" name="expires_at"/>
+         </index>
+         <index name="personal_access_tokens_token_unique" unique="true">
+            <column ascending="true" name="token"/>
+         </index>
+         <index name="personal_access_tokens_tokenable_type_tokenable_id_index" unique="false">
+            <column ascending="true" name="tokenable_type"/>
+            <column ascending="true" name="tokenable_id"/>
+         </index>
+      </table>
+      <table name="persons" numRows="108" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('persons_id_seq'::regclass)" digits="0" id="0" name="id" nullable="false" remarks="" size="19" type="bigserial" typeCode="-5">
+            <child column="person_id" foreignKey="document_subjects_person_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="document_subjects"/>
+            <child column="person_id" foreignKey="family_memberships_person_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="family_memberships"/>
+            <child column="person_id" foreignKey="identities_person_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="identities"/>
+            <child column="person_id" foreignKey="person_relationships_person_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="person_relationships"/>
+            <child column="related_person_id" foreignKey="person_relationships_related_person_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="person_relationships"/>
+            <child column="person_id" foreignKey="semantic_resource_mappings_person_id_foreign" implied="false" onDeleteCascade="true" schema="public" table="semantic_resource_mappings"/>
+         </column>
+         <column autoUpdated="false" defaultValue="gen_random_uuid()" digits="0" id="1" name="person_reference" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="full_name" nullable="false" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="birth_date" nullable="true" remarks="" size="13" type="date" typeCode="91"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="gender_code" nullable="true" remarks="" size="20" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="birth_region_id" nullable="true" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="persons_birth_region_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="administrative_regions"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="created_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="updated_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="persons_pkey" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <index name="persons_birth_date_index" unique="false">
+            <column ascending="true" name="birth_date"/>
+         </index>
+         <index name="persons_full_name_index" unique="false">
+            <column ascending="true" name="full_name"/>
+         </index>
+         <index name="persons_lower_full_name_trgm" unique="false"/>
+         <index name="persons_person_reference_unique" unique="true">
+            <column ascending="true" name="person_reference"/>
+         </index>
+      </table>
+      <table name="role_permissions" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('role_permissions_id_seq'::regclass)" digits="0" id="0" name="id" nullable="false" remarks="" size="19" type="bigserial" typeCode="-5"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="role_id" nullable="false" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="role_permissions_role_id_foreign" implied="false" onDeleteCascade="true" schema="public" table="roles"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="permission_id" nullable="false" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="role_permissions_permission_id_foreign" implied="false" onDeleteCascade="true" schema="public" table="permissions"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="created_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="updated_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="role_permissions_pkey" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <index name="role_permissions_role_id_permission_id_unique" unique="true">
+            <column ascending="true" name="role_id"/>
+            <column ascending="true" name="permission_id"/>
+         </index>
+      </table>
+      <table name="roles" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('roles_id_seq'::regclass)" digits="0" id="0" name="id" nullable="false" remarks="" size="19" type="bigserial" typeCode="-5">
+            <child column="role_id" foreignKey="role_permissions_role_id_foreign" implied="false" onDeleteCascade="true" schema="public" table="role_permissions"/>
+            <child column="role_id" foreignKey="user_roles_role_id_foreign" implied="false" onDeleteCascade="true" schema="public" table="user_roles"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="name" nullable="false" remarks="" size="50" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="description" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="created_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="updated_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="roles_pkey" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <index name="roles_name_unique" unique="true">
+            <column ascending="true" name="name"/>
+         </index>
+      </table>
+      <table name="search_audit_logs" numRows="184" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('search_audit_logs_id_seq'::regclass)" digits="0" id="0" name="id" nullable="false" remarks="" size="19" type="bigserial" typeCode="-5"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="user_id" nullable="true" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="search_audit_logs_user_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="users"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="search_type" nullable="false" remarks="" size="50" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="search_result" nullable="false" remarks="" size="50" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="criteria_count" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="criteria_fingerprint" nullable="true" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="searched_at" nullable="false" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="created_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="8" name="updated_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="search_audit_logs_pkey" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <index name="search_audit_logs_user_id_searched_at_index" unique="false">
+            <column ascending="true" name="user_id"/>
+            <column ascending="true" name="searched_at"/>
+         </index>
+         <checkConstraint constraint="(criteria_count &gt;= 0)" name="search_audit_logs_criteria_count_check"/>
+      </table>
+      <table name="semantic_resource_mappings" numRows="311" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('semantic_resource_mappings_id_seq'::regclass)" digits="0" id="0" name="id" nullable="false" remarks="" size="19" type="bigserial" typeCode="-5"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="person_id" nullable="true" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="semantic_resource_mappings_person_id_foreign" implied="false" onDeleteCascade="true" schema="public" table="persons"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="document_id" nullable="true" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="semantic_resource_mappings_document_id_foreign" implied="false" onDeleteCascade="true" schema="public" table="documents"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="family_id" nullable="true" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="semantic_resource_mappings_family_id_foreign" implied="false" onDeleteCascade="true" schema="public" table="families"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="resource_uri" nullable="false" remarks="" size="500" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="resource_type" nullable="false" remarks="" size="50" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="created_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="updated_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="semantic_resource_mappings_pkey" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <index name="semantic_resource_mappings_resource_uri_unique" unique="true">
+            <column ascending="true" name="resource_uri"/>
+         </index>
+         <checkConstraint constraint="(num_nonnulls(person_id, document_id, family_id) = 1)" name="semantic_resource_mappings_one_owner_check"/>
+      </table>
+      <table name="sessions" numRows="41" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="id" nullable="false" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="user_id" nullable="true" remarks="" size="19" type="int8" typeCode="-5"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="ip_address" nullable="true" remarks="" size="45" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="user_agent" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="payload" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="last_activity" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="sessions_pkey" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <index name="sessions_last_activity_index" unique="false">
+            <column ascending="true" name="last_activity"/>
+         </index>
+         <index name="sessions_user_id_index" unique="false">
+            <column ascending="true" name="user_id"/>
+         </index>
+      </table>
+      <table name="staff_registrations" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('staff_registrations_id_seq'::regclass)" digits="0" id="0" name="id" nullable="false" remarks="" size="19" type="bigserial" typeCode="-5"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="user_id" nullable="false" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="staff_registrations_user_id_foreign" implied="false" onDeleteCascade="true" schema="public" table="users"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="full_name" nullable="false" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="email" nullable="false" remarks="" size="255" type="varchar" typeCode="12">
+            <parent column="email" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="password_reset_tokens"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="phone" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="institution" nullable="false" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="organizational_unit" nullable="false" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="position" nullable="false" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="8" name="jurisdiction" nullable="true" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="9" name="access_reason" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="10" name="supporting_document_path" nullable="true" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="'pending'::character varying" digits="0" id="11" name="status" nullable="false" remarks="" size="20" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="12" name="reviewed_by" nullable="true" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="staff_registrations_reviewed_by_foreign" implied="false" onDeleteCascade="false" schema="public" table="users"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="13" name="reviewed_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="14" name="rejection_reason" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="15" name="created_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="16" name="updated_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="staff_registrations_pkey" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <index name="staff_registrations_email_index" unique="false">
+            <column ascending="true" name="email"/>
+         </index>
+         <index name="staff_registrations_status_index" unique="false">
+            <column ascending="true" name="status"/>
+         </index>
+         <index name="staff_registrations_user_id_unique" unique="true">
+            <column ascending="true" name="user_id"/>
+         </index>
+      </table>
+      <table name="user_roles" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('user_roles_id_seq'::regclass)" digits="0" id="0" name="id" nullable="false" remarks="" size="19" type="bigserial" typeCode="-5"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="user_id" nullable="false" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="user_roles_user_id_foreign" implied="false" onDeleteCascade="true" schema="public" table="users"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="role_id" nullable="false" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="user_roles_role_id_foreign" implied="false" onDeleteCascade="true" schema="public" table="roles"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="created_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="updated_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="user_roles_pkey" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <index name="user_roles_user_id_role_id_unique" unique="true">
+            <column ascending="true" name="user_id"/>
+            <column ascending="true" name="role_id"/>
+         </index>
+      </table>
+      <table name="users" numRows="4" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('users_id_seq'::regclass)" digits="0" id="0" name="id" nullable="false" remarks="" size="19" type="bigserial" typeCode="-5">
+            <child column="user_id" foreignKey="search_audit_logs_user_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="search_audit_logs"/>
+            <child column="reviewed_by" foreignKey="staff_registrations_reviewed_by_foreign" implied="false" onDeleteCascade="false" schema="public" table="staff_registrations"/>
+            <child column="user_id" foreignKey="staff_registrations_user_id_foreign" implied="false" onDeleteCascade="true" schema="public" table="staff_registrations"/>
+            <child column="user_id" foreignKey="user_roles_user_id_foreign" implied="false" onDeleteCascade="true" schema="public" table="user_roles"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="name" nullable="false" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="email" nullable="false" remarks="" size="255" type="varchar" typeCode="12">
+            <parent column="email" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="password_reset_tokens"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="email_verified_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="password" nullable="false" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="remember_token" nullable="true" remarks="" size="100" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="created_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="updated_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="'active'::character varying" digits="0" id="8" name="account_status" nullable="false" remarks="" size="20" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="9" name="phone" nullable="true" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="10" name="institution" nullable="true" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="11" name="organizational_unit" nullable="true" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="12" name="position" nullable="true" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="13" name="jurisdiction" nullable="true" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="14" name="suspended_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="users_pkey" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <index name="users_account_status_index" unique="false">
+            <column ascending="true" name="account_status"/>
+         </index>
+         <index name="users_email_unique" unique="true">
+            <column ascending="true" name="email"/>
+         </index>
+      </table>
+   </tables>
+</database>

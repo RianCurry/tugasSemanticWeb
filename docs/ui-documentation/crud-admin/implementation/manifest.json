@@ -1,0 +1,56 @@
+[
+  {
+    "name": "staff-registration Read",
+    "file": "staff-registration/CRUD-01-Read.png",
+    "ok": true,
+    "url": "http://127.0.0.1:8765/admin/staff-registrations"
+  },
+  {
+    "name": "staff-registration Create",
+    "file": "staff-registration/CRUD-02-Create.png",
+    "ok": true,
+    "url": "http://127.0.0.1:8765/dashboard"
+  },
+  {
+    "name": "staff-registration Update",
+    "file": "staff-registration/CRUD-03-Update.png",
+    "ok": true,
+    "url": "http://127.0.0.1:8765/admin/staff-registrations/2"
+  },
+  {
+    "name": "staff-registration Delete (unsupported)",
+    "file": "staff-registration/CRUD-04-Delete.png",
+    "ok": true,
+    "url": "http://127.0.0.1:8765/admin/staff-registrations(no delete action)"
+  },
+  {
+    "name": "staff-registration Success",
+    "file": "staff-registration/CRUD-05-Success.png",
+    "ok": true,
+    "url": "http://127.0.0.1:8765/admin/staff-registrations/2(approval form; status change not executed)"
+  },
+  {
+    "name": "users Read",
+    "file": "users/CRUD-01-Read.png",
+    "ok": true,
+    "url": "http://127.0.0.1:8765/admin/users"
+  },
+  {
+    "name": "users Create (unsupported)",
+    "file": "users/CRUD-02-Create.png",
+    "ok": true,
+    "url": "http://127.0.0.1:8765/admin/users(read-only; no CRUD action)"
+  },
+  {
+    "name": "users Update (unsupported)",
+    "file": "users/CRUD-03-Update.png",
+    "ok": true,
+    "url": "http://127.0.0.1:8765/admin/users(read-only; no CRUD action)"
+  },
+  {
+    "name": "users Delete (unsupported)",
+    "file": "users/CRUD-04-Delete.png",
+    "ok": true,
+    "url": "http://127.0.0.1:8765/admin/users(read-only; no CRUD action)"
+  }
+]

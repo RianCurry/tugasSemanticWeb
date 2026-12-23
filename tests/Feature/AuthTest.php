@@ -70,7 +70,7 @@ class AuthTest extends TestCase
 
     public function test_api_login_returns_token_and_roles(): void
     {
-        $user = $this->userWithRole(RoleName::Operator, ['email' => 'operator@pao.test']);
+        $user = $this->userWithRole(RoleName::User, ['email' => 'user@pao.test']);
 
         $response = $this->postJson('/api/v1/auth/login', [
             'email' => $user->email,
@@ -82,7 +82,7 @@ class AuthTest extends TestCase
             ->assertJsonPath('success', true)
             ->assertJsonPath('data.token_type', 'Bearer')
             ->assertJsonPath('data.user.email', $user->email)
-            ->assertJsonPath('data.user.roles.0', RoleName::Operator->value)
+            ->assertJsonPath('data.user.roles.0', RoleName::User->value)
             ->assertJsonStructure([
                 'data' => [
                     'token',
@@ -113,14 +113,14 @@ class AuthTest extends TestCase
 
     public function test_api_me_returns_the_authenticated_user(): void
     {
-        $user = $this->userWithRole(RoleName::Researcher, ['email' => 'researcher@pao.test']);
+        $user = $this->userWithRole(RoleName::User, ['email' => 'user2@pao.test']);
 
         Sanctum::actingAs($user);
 
         $this->getJson('/api/v1/auth/me')
             ->assertOk()
             ->assertJsonPath('data.email', $user->email)
-            ->assertJsonPath('data.roles.0', RoleName::Researcher->value);
+            ->assertJsonPath('data.roles.0', RoleName::User->value);
     }
 
     public function test_api_logout_revokes_the_current_token(): void
@@ -143,7 +143,7 @@ class AuthTest extends TestCase
 
     public function test_non_admin_is_forbidden_from_admin_endpoint(): void
     {
-        $user = $this->userWithRole(RoleName::Operator);
+        $user = $this->userWithRole(RoleName::User);
 
         Sanctum::actingAs($user);
 
@@ -152,7 +152,7 @@ class AuthTest extends TestCase
 
     public function test_administrator_can_list_users(): void
     {
-        $admin = $this->userWithRole(RoleName::Administrator, ['email' => 'admin@pao.test']);
+        $admin = $this->userWithRole(RoleName::Admin, ['email' => 'admin@pao.test']);
         User::factory()->create(['email' => 'other@pao.test']);
 
         Sanctum::actingAs($admin);

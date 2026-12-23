@@ -19,11 +19,16 @@ class SearchCitizenRequest extends FormRequest
      */
     public function rules(): array
     {
+        $user = $this->user();
+        $isAdmin = $user !== null && $user->isAdmin();
+
         return [
             'full_name' => ['nullable', 'string', 'max:255'],
             'birth_date' => ['nullable', 'string', 'max:10', $this->dateRule()],
             'mother_name' => ['nullable', 'string', 'max:255'],
-            'identity_number' => ['nullable', 'string', 'max:64'],
+            'identity_number' => $isAdmin
+                ? ['nullable', 'string', 'max:64']
+                : ['prohibited'],
             'page' => ['nullable', 'integer', 'min:1'],
             'per_page' => ['nullable', 'integer', 'min:1', 'max:'.(int) config('pao.search.max_per_page', 50)],
         ];
@@ -39,6 +44,7 @@ class SearchCitizenRequest extends FormRequest
             'birth_date.max' => 'Tanggal lahir terlalu panjang.',
             'mother_name.max' => 'Nama ibu terlalu panjang.',
             'identity_number.max' => 'Nomor identitas terlalu panjang.',
+            'identity_number.prohibited' => 'Nomor identitas hanya dapat digunakan oleh admin.',
         ];
     }
 

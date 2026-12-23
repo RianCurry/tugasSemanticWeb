@@ -18,7 +18,7 @@ class CitizenSearchTest extends TestCase
 {
     use RefreshDatabase;
 
-    private User $operator;
+    private User $user;
 
     private PiiProtector $protector;
 
@@ -28,13 +28,13 @@ class CitizenSearchTest extends TestCase
 
         $this->seed(RoleSeeder::class);
 
-        $this->operator = $this->userWithRole(RoleName::Operator);
+        $this->user = $this->userWithRole(RoleName::User);
         $this->protector = app(PiiProtector::class);
     }
 
     public function test_single_attribute_search_is_rejected(): void
     {
-        Sanctum::actingAs($this->operator);
+        Sanctum::actingAs($this->user);
 
         $this->postJson('/api/v1/search/citizens', ['full_name' => 'Budi Santoso'])
             ->assertStatus(422)
@@ -45,7 +45,7 @@ class CitizenSearchTest extends TestCase
 
     public function test_two_attribute_search_returns_exact_match(): void
     {
-        Sanctum::actingAs($this->operator);
+        Sanctum::actingAs($this->user);
 
         $person = $this->person('Budi Santoso', '1990-05-17');
 
@@ -62,7 +62,7 @@ class CitizenSearchTest extends TestCase
 
         $log = SearchAuditLog::query()->sole();
 
-        $this->assertSame($this->operator->id, $log->user_id);
+        $this->assertSame($this->user->id, $log->user_id);
         $this->assertSame('ATTRIBUTE', $log->search_type);
         $this->assertSame('EXACT', $log->search_result);
         $this->assertSame(2, $log->criteria_count);
@@ -70,7 +70,7 @@ class CitizenSearchTest extends TestCase
 
     public function test_partial_name_returns_strong_match(): void
     {
-        Sanctum::actingAs($this->operator);
+        Sanctum::actingAs($this->user);
 
         $this->person('Budi Santoso', '1990-05-17');
 
@@ -84,7 +84,7 @@ class CitizenSearchTest extends TestCase
 
     public function test_unknown_citizen_returns_no_match(): void
     {
-        Sanctum::actingAs($this->operator);
+        Sanctum::actingAs($this->user);
 
         $this->person('Budi Santoso', '1990-05-17');
 
@@ -102,7 +102,7 @@ class CitizenSearchTest extends TestCase
 
     public function test_multiple_candidates_return_ambiguous_match(): void
     {
-        Sanctum::actingAs($this->operator);
+        Sanctum::actingAs($this->user);
 
         $this->person('Budi Santoso', '1990-05-17');
         $this->person('Budi Santoso', '1990-05-17');
@@ -120,7 +120,7 @@ class CitizenSearchTest extends TestCase
 
     public function test_search_can_match_mother_name(): void
     {
-        Sanctum::actingAs($this->operator);
+        Sanctum::actingAs($this->user);
 
         $mother = $this->person('Siti Aminah', '1965-02-02');
         $child = $this->person('Andi Pratama', '2002-04-15', mother: $mother);
@@ -134,9 +134,10 @@ class CitizenSearchTest extends TestCase
             ->assertJsonPath('data.candidates.0.person_reference', $child->person_reference);
     }
 
-    public function test_search_can_match_identity_number(): void
+    public function test_admin_can_search_by_identity_number(): void
     {
-        Sanctum::actingAs($this->operator);
+        $admin = $this->userWithRole(RoleName::Admin);
+        Sanctum::actingAs($admin);
 
         $person = $this->person('Andi Pratama', '2002-04-15', nik: '3273010101010001');
 
@@ -149,9 +150,19 @@ class CitizenSearchTest extends TestCase
             ->assertJsonPath('data.candidates.0.person_reference', $person->person_reference);
     }
 
+    public function test_non_admin_cannot_search_by_identity_number(): void
+    {
+        Sanctum::actingAs($this->user);
+
+        $this->postJson('/api/v1/search/citizens', [
+            'birth_date' => '2002-04-15',
+            'identity_number' => '3273 0101 0101 0001',
+        ])->assertStatus(422)->assertJsonValidationErrors('identity_number');
+    }
+
     public function test_audit_log_does_not_store_raw_identity_values(): void
     {
-        Sanctum::actingAs($this->operator);
+        Sanctum::actingAs($this->user);
 
         $this->person('Budi Santoso', '1990-05-17');
 
@@ -176,9 +187,11 @@ class CitizenSearchTest extends TestCase
         $this->assertSame($expected, $log->criteria_fingerprint);
     }
 
-    public function test_user_without_search_permission_is_forbidden(): void
+    public function test_inactive_user_cannot_search(): void
     {
-        Sanctum::actingAs($this->userWithRole(RoleName::Researcher));
+        $inactive = $this->userWithRole(RoleName::User);
+        $inactive->forceFill(['account_status' => 'suspended'])->save();
+        Sanctum::actingAs($inactive);
 
         $this->postJson('/api/v1/search/citizens', [
             'full_name' => 'Budi Santoso',
@@ -198,7 +211,7 @@ class CitizenSearchTest extends TestCase
     {
         config(['pao.search.rate_per_minute' => 2]);
 
-        Sanctum::actingAs($this->operator);
+        Sanctum::actingAs($this->user);
 
         $payload = [
             'full_name' => 'Budi Santoso',

@@ -4,21 +4,14 @@ namespace App\Enums;
 
 enum RoleName: string
 {
-    case Administrator = 'administrator';
-    case Operator = 'operator';
-    case DataManager = 'data_manager';
-    case Researcher = 'researcher';
+    case User = 'user';
+    case Admin = 'admin';
 
-    /**
-     * Human-readable label for the role.
-     */
     public function label(): string
     {
         return match ($this) {
-            self::Administrator => 'Administrator',
-            self::Operator => 'Operator',
-            self::DataManager => 'Data Manager',
-            self::Researcher => 'Researcher',
+            self::User => 'User',
+            self::Admin => 'Admin',
         };
     }
 

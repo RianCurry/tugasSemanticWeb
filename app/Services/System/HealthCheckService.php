@@ -58,17 +58,28 @@ class HealthCheckService
                 );
             }
 
-            $response = $request->get(rtrim((string) $config['base_url'], '/'));
+            $base = rtrim((string) $config['base_url'], '/');
+            $response = $request->get($base.'/$/ping');
+
+            if ($response->status() === 404) {
+                $response = $request->get($base);
+            }
+
+            $reachable = $response->successful();
 
             return [
-                'status' => $response->status() > 0 ? 'reachable' : 'unavailable',
+                'status' => $reachable ? 'reachable' : 'unavailable',
                 'http_status' => $response->status(),
                 'latency_ms' => $this->elapsed($start),
             ];
         } catch (Throwable $e) {
             Log::warning('health.fuseki.unreachable', ['exception' => $e->getMessage()]);
 
-            return ['status' => 'unavailable', 'latency_ms' => $this->elapsed($start)];
+            return [
+                'status' => 'unavailable',
+                'latency_ms' => $this->elapsed($start),
+                'error' => 'Koneksi ke Fuseki gagal.',
+            ];
         }
     }
 

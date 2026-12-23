@@ -29,6 +29,12 @@ class ApiAuthController extends Controller
             ->where('email', $request->string('email')->value())
             ->firstOrFail();
 
+        if (! $user->isActiveAccount()) {
+            throw ValidationException::withMessages([
+                'email' => 'Akun belum aktif atau tidak memiliki akses.',
+            ]);
+        }
+
         $token = $user->createToken($request->input('device_name', 'api'));
 
         return response()->json([

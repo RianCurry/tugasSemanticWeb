@@ -4,12 +4,15 @@ namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
 use App\Models\DataSource;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
 class SourceController extends Controller
 {
     public function index(): View
     {
+        Gate::authorize('manage-sources');
+
         $sources = DataSource::query()
             ->withCount(['documents', 'statusHistory', 'syncLogs'])
             ->with(['syncLogs' => fn ($query) => $query->latest('started_at')->limit(1)])

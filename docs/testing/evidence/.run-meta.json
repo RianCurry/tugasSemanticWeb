@@ -1,0 +1,7 @@
+{
+  "generated_at": "2026-12-20 10:50:55 WIB",
+  "validation": "[validation] 1/5 Memeriksa sintaks Turtle...\n[main] INFO org.apache.jena.riot - File: ontology/population-administration.ttl\n[main] INFO org.apache.jena.riot - File: ontology/population-shapes.ttl\n[main] INFO org.apache.jena.riot - File: ontology/synthetic-individuals.ttl\n[main] INFO org.apache.jena.riot - File: ontology/fixtures/invalid-document.ttl\n[validation] 2/5 Memeriksa kesetaraan OWL (RDF/XML) dan Turtle...\n[validation] 3/5 Menggabungkan ontologi untuk target SHACL...\n[validation] 4/5 Menjalankan SHACL pada data sintetis (harus conforms)...\n[validation]     Menjalankan SHACL pada fixture invalid (harus violation)...\n[validation] 5/5 Menjalankan query SPARQL contoh...\n[validation]     OK: ontology/queries/document-summary.rq\n[validation]     OK: ontology/queries/person-family.rq\n[validation] SEMUA VALIDASI LULUS.\n",
+  "hermit": "[reasoner] Mengonversi ABox sintetis ke RDF/XML...\n[reasoner] Menjalankan HermiT...\nConsistent: true\nUnsatisfiable classes: 0\nSuperclasses of <http://example.org/pao#ElectronicIdentityCard>:\n  - http://www.w3.org/2002/07/owl#Thing\n  - http://example.org/pao#IdentityDocument\n  - http://example.org/pao#PopulationDocument\nTypes of <http://example.org/pao#document_001>:\n  - http://www.w3.org/2002/07/owl#Thing\n  - http://example.org/pao#ElectronicIdentityCard\n  - http://example.org/pao#IdentityDocument\n  - http://example.org/pao#PopulationDocument\n",
+  "validation_exit": 0,
+  "hermit_exit": 0
+}

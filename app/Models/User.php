@@ -26,6 +26,13 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'account_status',
+        'phone',
+        'institution',
+        'organizational_unit',
+        'position',
+        'jurisdiction',
+        'suspended_at',
     ];
 
     /**
@@ -48,6 +55,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'suspended_at' => 'datetime',
         ];
     }
 
@@ -59,6 +67,11 @@ class User extends Authenticatable
     public function searchAuditLogs(): HasMany
     {
         return $this->hasMany(SearchAuditLog::class);
+    }
+
+    public function isActiveAccount(): bool
+    {
+        return ($this->account_status ?? 'active') === 'active';
     }
 
     public function hasRole(RoleName|string $role): bool
@@ -87,5 +100,25 @@ class User extends Authenticatable
     public function roleNames(): array
     {
         return $this->roles()->pluck('name')->all();
+    }
+
+    public function hasPermission(string $permission): bool
+    {
+        return $this->roles()
+            ->whereHas('permissions', fn ($q) => $q->where('name', $permission))
+            ->exists();
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->hasRole(RoleName::Admin);
+    }
+
+    /**
+     * Backward-compatible alias for older checks.
+     */
+    public function isSuperAdmin(): bool
+    {
+        return $this->isAdmin();
     }
 }

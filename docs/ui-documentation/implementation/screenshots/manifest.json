@@ -1,0 +1,121 @@
+[
+  {
+    "id": "UI-01",
+    "name": "Halaman Pencarian Publik",
+    "ok": true,
+    "url": "http://127.0.0.1:8765/",
+    "file": "/home/lian/proyek/simantic-desember/docs/ui-documentation/implementation/screenshots/UI-01-implementation.png"
+  },
+  {
+    "id": "UI-02",
+    "name": "Halaman Login",
+    "ok": true,
+    "url": "http://127.0.0.1:8765/login",
+    "file": "/home/lian/proyek/simantic-desember/docs/ui-documentation/implementation/screenshots/UI-02-implementation.png"
+  },
+  {
+    "id": "UI-03",
+    "name": "Halaman Pendaftaran Petugas",
+    "ok": true,
+    "url": "http://127.0.0.1:8765/pendaftaran-petugas",
+    "file": "/home/lian/proyek/simantic-desember/docs/ui-documentation/implementation/screenshots/UI-03-implementation.png"
+  },
+  {
+    "id": "UI-04",
+    "name": "Halaman Pendaftaran Berhasil",
+    "ok": true,
+    "url": "http://127.0.0.1:8765/pendaftaran-petugas/berhasil",
+    "file": "/home/lian/proyek/simantic-desember/docs/ui-documentation/implementation/screenshots/UI-04-implementation.png"
+  },
+  {
+    "id": "UI-05",
+    "name": "Dashboard",
+    "ok": true,
+    "url": "http://127.0.0.1:8765/dashboard",
+    "file": "/home/lian/proyek/simantic-desember/docs/ui-documentation/implementation/screenshots/UI-05-implementation.png"
+  },
+  {
+    "id": "UI-06",
+    "name": "Halaman Hasil Pencarian",
+    "ok": true,
+    "url": "http://127.0.0.1:8765/login",
+    "file": "/home/lian/proyek/simantic-desember/docs/ui-documentation/implementation/screenshots/UI-06-implementation.png"
+  },
+  {
+    "id": "UI-07",
+    "name": "Halaman Detail Penduduk",
+    "ok": true,
+    "url": "http://127.0.0.1:8765/login",
+    "file": "/home/lian/proyek/simantic-desember/docs/ui-documentation/implementation/screenshots/UI-07-implementation.png"
+  },
+  {
+    "id": "UI-08",
+    "name": "Halaman Detail Dokumen",
+    "ok": true,
+    "url": "http://127.0.0.1:8765/login",
+    "file": "/home/lian/proyek/simantic-desember/docs/ui-documentation/implementation/screenshots/UI-08-implementation.png"
+  },
+  {
+    "id": "UI-09",
+    "name": "Halaman Riwayat Status Dokumen",
+    "ok": true,
+    "url": "http://127.0.0.1:8765/login",
+    "file": "/home/lian/proyek/simantic-desember/docs/ui-documentation/implementation/screenshots/UI-09-implementation.png"
+  },
+  {
+    "id": "UI-10",
+    "name": "Halaman Sumber Data",
+    "ok": true,
+    "url": "http://127.0.0.1:8765/login",
+    "file": "/home/lian/proyek/simantic-desember/docs/ui-documentation/implementation/screenshots/UI-10-implementation.png"
+  },
+  {
+    "id": "UI-11",
+    "name": "Halaman Status Sistem",
+    "ok": true,
+    "url": "http://127.0.0.1:8765/login",
+    "file": "/home/lian/proyek/simantic-desember/docs/ui-documentation/implementation/screenshots/UI-11-implementation.png"
+  },
+  {
+    "id": "UI-12",
+    "name": "Halaman Akun Saya",
+    "ok": true,
+    "url": "http://127.0.0.1:8765/login",
+    "file": "/home/lian/proyek/simantic-desember/docs/ui-documentation/implementation/screenshots/UI-12-implementation.png"
+  },
+  {
+    "id": "UI-13",
+    "name": "Halaman Administrasi Pengguna",
+    "ok": true,
+    "url": "http://127.0.0.1:8765/login",
+    "file": "/home/lian/proyek/simantic-desember/docs/ui-documentation/implementation/screenshots/UI-13-implementation.png"
+  },
+  {
+    "id": "UI-14",
+    "name": "Halaman Pendaftaran Petugas (Admin)",
+    "ok": true,
+    "url": "http://127.0.0.1:8765/login",
+    "file": "/home/lian/proyek/simantic-desember/docs/ui-documentation/implementation/screenshots/UI-14-implementation.png"
+  },
+  {
+    "id": "UI-15",
+    "name": "Halaman Detail Pendaftaran Petugas (Admin)",
+    "ok": true,
+    "url": "http://127.0.0.1:8765/login",
+    "file": "/home/lian/proyek/simantic-desember/docs/ui-documentation/implementation/screenshots/UI-15-implementation.png"
+  },
+  {
+    "id": "UI-16",
+    "name": "Halaman Audit Log",
+    "ok": true,
+    "url": "http://127.0.0.1:8765/login",
+    "file": "/home/lian/proyek/simantic-desember/docs/ui-documentation/implementation/screenshots/UI-16-implementation.png"
+  },
+  {
+    "id": "UI-17",
+    "name": "Halaman Ontologi",
+    "ok": true,
+    "url": "http://127.0.0.1:8765/login",
+    "file": "/home/lian/proyek/simantic-desember/docs/ui-documentation/implementation/screenshots/UI-17-implementation.png"
+  }
+]

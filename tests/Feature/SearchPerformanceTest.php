@@ -30,8 +30,8 @@ class SearchPerformanceTest extends TestCase
         $this->seed(RoleSeeder::class);
         config(['pao.search.rate_per_minute' => 1000]);
 
-        $operator = $this->userWithRole(RoleName::Operator);
-        Sanctum::actingAs($operator);
+        $user = $this->userWithRole(RoleName::User);
+        Sanctum::actingAs($user);
 
         Person::factory()->count(self::DATASET_SIZE)->create();
 

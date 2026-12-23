@@ -30,29 +30,35 @@ class WebFrontendTest extends TestCase
 
     public function test_guests_are_redirected_from_protected_pages(): void
     {
-        foreach (['/dashboard', '/search', '/sources', '/status', '/account'] as $path) {
+        foreach (['/dashboard', '/account', '/admin/sources', '/admin/status', '/admin/users'] as $path) {
             $this->get($path)->assertRedirect('/login');
         }
     }
 
-    public function test_operator_can_open_dashboard_and_search_form(): void
+    public function test_guest_can_open_public_search_page(): void
     {
-        $operator = $this->userWithRole(RoleName::Operator);
+        $this->get('/')->assertOk()->assertSee('PAO Semantic');
+        $this->get('/search')->assertOk()->assertSee('Pencarian Data Penduduk');
+    }
 
-        $this->actingAs($operator)->get('/dashboard')
+    public function test_user_can_open_dashboard_and_search_form(): void
+    {
+        $user = $this->userWithRole(RoleName::User);
+
+        $this->actingAs($user)->get('/dashboard')
             ->assertOk()
             ->assertSee('Dashboard')
-            ->assertSee('Total pencarian');
+            ->assertSee('Pencarian Warga');
 
-        $this->actingAs($operator)->get('/search')
+        $this->actingAs($user)->get('/search')
             ->assertOk()
-            ->assertSee('Pencarian penduduk')
+            ->assertSee('Pencarian Data Penduduk')
             ->assertSee('Nama ibu kandung');
     }
 
     public function test_search_requires_at_least_two_attributes(): void
     {
-        $operator = $this->userWithRole(RoleName::Operator);
+        $operator = $this->userWithRole(RoleName::User);
 
         $this->actingAs($operator)
             ->from('/search')
@@ -61,12 +67,12 @@ class WebFrontendTest extends TestCase
             ->assertSessionHasErrors('criteria');
     }
 
-    public function test_search_results_render_match_status_and_documents(): void
+    public function test_search_results_render_match_status_for_admin(): void
     {
-        $operator = $this->userWithRole(RoleName::Operator);
+        $admin = $this->userWithRole(RoleName::Admin);
         [$document, $person] = $this->documentFixture('Budi Santoso', '1990-05-17');
 
-        $this->actingAs($operator)
+        $this->actingAs($admin)
             ->post('/search', [
                 'full_name' => 'Budi Santoso',
                 'birth_date' => '1990-05-17',
@@ -80,7 +86,7 @@ class WebFrontendTest extends TestCase
 
     public function test_search_results_hide_raw_identity_numbers(): void
     {
-        $operator = $this->userWithRole(RoleName::Operator);
+        $operator = $this->userWithRole(RoleName::User);
         [, $person] = $this->documentFixture('Siti Aminah', '1985-03-12', '3273010101010001');
 
         $this->actingAs($operator)
@@ -94,7 +100,7 @@ class WebFrontendTest extends TestCase
 
     public function test_ambiguous_search_shows_manual_verification_notice(): void
     {
-        $operator = $this->userWithRole(RoleName::Operator);
+        $operator = $this->userWithRole(RoleName::User);
         $this->person('Budi Santoso', '1990-05-17');
         $this->person('Budi Santoso', '1990-05-17');
 
@@ -108,12 +114,12 @@ class WebFrontendTest extends TestCase
             ->assertSee('verifikasi manual');
     }
 
-    public function test_citizen_detail_masks_identity_numbers(): void
+    public function test_citizen_detail_masks_identity_numbers_for_admin(): void
     {
-        $operator = $this->userWithRole(RoleName::Operator);
+        $admin = $this->userWithRole(RoleName::Admin);
         $person = $this->person('Rina Wulandari', '1992-07-08', '3273010101019999');
 
-        $this->actingAs($operator)
+        $this->actingAs($admin)
             ->get('/citizens/'.$person->person_reference)
             ->assertOk()
             ->assertSee('Rina Wulandari')
@@ -121,48 +127,67 @@ class WebFrontendTest extends TestCase
             ->assertDontSee('3273010101019999');
     }
 
-    public function test_operator_can_view_document_detail_and_history(): void
+    public function test_user_cannot_view_citizen_detail(): void
     {
-        $operator = $this->userWithRole(RoleName::Operator);
+        $user = $this->userWithRole(RoleName::User);
+        $person = $this->person('Rina Wulandari', '1992-07-08');
+
+        $this->actingAs($user)
+            ->get('/citizens/'.$person->person_reference)
+            ->assertForbidden();
+    }
+
+    public function test_citizen_detail_returns_not_found_for_invalid_reference(): void
+    {
+        $admin = $this->userWithRole(RoleName::Admin);
+
+        $this->actingAs($admin)
+            ->get('/citizens/not-a-reference')
+            ->assertNotFound();
+    }
+
+    public function test_admin_can_view_document_detail_and_history(): void
+    {
+        $admin = $this->userWithRole(RoleName::Admin);
         [$document] = $this->documentFixture('Budi Santoso', '1990-05-17');
 
-        $this->actingAs($operator)
+        $this->actingAs($admin)
             ->get('/documents/'.$document->document_reference)
             ->assertOk()
             ->assertSee('KTP Elektronik')
             ->assertSee('DUKCAPIL_SIMULASI')
             ->assertDontSee('encrypted-secret-number');
 
-        $this->actingAs($operator)
+        $this->actingAs($admin)
             ->get('/documents/'.$document->document_reference.'/history')
             ->assertOk()
             ->assertSee('Riwayat status')
             ->assertSee('VALID');
     }
 
-    public function test_document_pages_are_forbidden_for_researcher(): void
+    public function test_user_cannot_view_document_pages(): void
     {
-        $researcher = $this->userWithRole(RoleName::Researcher);
+        $user = $this->userWithRole(RoleName::User);
         [$document] = $this->documentFixture('Budi Santoso', '1990-05-17');
 
-        $this->actingAs($researcher)
+        $this->actingAs($user)
             ->get('/documents/'.$document->document_reference)
             ->assertForbidden();
 
-        $this->actingAs($researcher)
+        $this->actingAs($user)
             ->get('/documents/'.$document->document_reference.'/history')
             ->assertForbidden();
     }
 
-    public function test_sources_and_status_pages_render(): void
+    public function test_sources_and_status_pages_render_for_admin(): void
     {
-        $operator = $this->userWithRole(RoleName::Operator);
+        $admin = $this->userWithRole(RoleName::Admin);
 
-        $this->actingAs($operator)->get('/sources')
+        $this->actingAs($admin)->get('/admin/sources')
             ->assertOk()
             ->assertSee('DUKCAPIL_SIMULASI');
 
-        $this->actingAs($operator)->get('/status')
+        $this->actingAs($admin)->get('/admin/status')
             ->assertOk()
             ->assertSee('Status sistem')
             ->assertSee('PostgreSQL');
@@ -170,37 +195,37 @@ class WebFrontendTest extends TestCase
 
     public function test_account_page_shows_roles_and_capabilities(): void
     {
-        $operator = $this->userWithRole(RoleName::Operator);
+        $operator = $this->userWithRole(RoleName::User);
 
         $this->actingAs($operator)->get('/account')
             ->assertOk()
             ->assertSee($operator->email)
-            ->assertSee('Operator')
+            ->assertSee('User')
             ->assertSee('Pencarian penduduk');
     }
 
     public function test_admin_pages_enforce_role_restrictions(): void
     {
-        $operator = $this->userWithRole(RoleName::Operator);
-        $admin = $this->userWithRole(RoleName::Administrator);
-        $researcher = $this->userWithRole(RoleName::Researcher);
+        $user = $this->userWithRole(RoleName::User);
+        $admin = $this->userWithRole(RoleName::Admin);
 
-        $this->actingAs($operator)->get('/admin/users')->assertForbidden();
-        $this->actingAs($operator)->get('/admin/audit-logs')->assertForbidden();
-        $this->actingAs($operator)->get('/admin/ontology')->assertForbidden();
+        $this->actingAs($user)->get('/admin/users')->assertForbidden();
+        $this->actingAs($user)->get('/admin/audit-logs')->assertForbidden();
+        $this->actingAs($user)->get('/admin/ontology')->assertForbidden();
+        $this->actingAs($user)->get('/admin/sources')->assertForbidden();
+        $this->actingAs($user)->get('/admin/status')->assertForbidden();
 
-        $this->actingAs($admin)->get('/admin/users')->assertOk()->assertSee($operator->email);
+        $this->actingAs($admin)->get('/admin/users')->assertOk()->assertSee($user->email);
         $this->actingAs($admin)->get('/admin/audit-logs')->assertOk();
         $this->actingAs($admin)->get('/admin/ontology')->assertOk()->assertSee('Ontologi PAO');
-
-        $this->actingAs($researcher)->get('/admin/ontology')->assertOk();
-        $this->actingAs($researcher)->get('/admin/users')->assertForbidden();
+        $this->actingAs($admin)->get('/admin/sources')->assertOk();
+        $this->actingAs($admin)->get('/admin/status')->assertOk();
     }
 
     public function test_search_is_visible_in_audit_log_for_administrator(): void
     {
-        $operator = $this->userWithRole(RoleName::Operator);
-        $admin = $this->userWithRole(RoleName::Administrator);
+        $operator = $this->userWithRole(RoleName::User);
+        $admin = $this->userWithRole(RoleName::Admin);
         $this->person('Budi Santoso', '1990-05-17');
 
         $this->actingAs($operator)->post('/search', [

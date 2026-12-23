@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UI-05 Dashboard — PAO Semantic (Mockup)</title><link rel="stylesheet" href="../shared.css"></head>
+<body>
+<header class="site-header">
+  <div class="brand"><span class="brand-mark">PAO</span> PAO Semantic</div>
+  <nav class="nav"><a class="active" href="UI-05.html">Dashboard</a><a class="" href="UI-01.html">Pencarian</a><a class="" href="UI-10.html">Sumber</a><a class="" href="UI-11.html">Status</a><a href="UI-13.html" class="">Pengguna</a><a href="UI-14.html" class="">Pendaftaran</a><a href="UI-15.html" class="">Audit</a><a href="UI-16.html" class="">Ontologi</a></nav>
+  <div class="user-menu"><span><strong>Admin Sistem</strong> · Administrator</span><span class="btn btn-sm">Keluar</span></div>
+</header>
+<main class="container">
+<div class="page-header">
+  <div><h1 class="page-title">Dashboard</h1><p class="page-subtitle">Ringkasan aktivitas pencarian, status layanan, dan pembaruan sumber data. Statistik disajikan secara agregat tanpa mengungkap identitas individu.</p></div>
+  <div class="inline"><span class="btn btn-primary">Mulai pencarian</span><span class="btn">Lihat status sistem</span></div>
+</div>
+<section class="grid grid-4">
+  <div class="card"><div class="card-body"><div class="stat-value">128</div><div class="stat-label">Total pencarian</div></div></div>
+  <div class="card"><div class="card-body"><div class="stat-value">84</div><div class="stat-label">Hasil ditemukan</div></div></div>
+  <div class="card"><div class="card-body"><div class="stat-value">12</div><div class="stat-label">Hasil ambigu</div></div></div>
+  <div class="card"><div class="card-body"><div class="stat-value">32</div><div class="stat-label">Tidak ditemukan</div></div></div>
+</section>
+<section class="grid grid-2" style="margin-top:16px">
+  <div class="card"><div class="card-header"><h2 class="card-title">PostgreSQL</h2></div><div class="card-body"><p style="margin:0 0 8px"><span class="badge badge-success">Terhubung</span> <span class="muted small">Latensi 3 ms</span></p><p class="muted small" style="margin:0">Basis data utama untuk data kependudukan dan provenance dokumen.</p></div></div>
+  <div class="card"><div class="card-header"><h2 class="card-title">Apache Jena Fuseki</h2></div><div class="card-body"><p style="margin:0 0 8px"><span class="badge badge-muted">Belum dikonfigurasi</span></p><p class="muted small" style="margin:0">Semantic Web bersifat pelengkap; pencarian dasar tetap berjalan tanpa Fuseki.</p></div></div>
+</section>
+<section class="card" style="margin-top:16px">
+  <div class="card-header"><h2 class="card-title">Pembaruan sumber data</h2><span class="small muted">Lihat semua sumber</span></div>
+  <div class="table-wrap"><table><thead><tr><th>Sumber</th><th>Tipe</th><th>Dokumen</th><th>Sinkronisasi terakhir</th></tr></thead><tbody>
+    <tr><td><strong>Dataset Kependudukan Contoh</strong><div class="muted small">Versi 1.0</div></td><td>SEED</td><td>1.250</td><td>19/12/2026 08:00</td></tr>
+    <tr><td><strong>Sinkronisasi Dukcapil (Simulasi)</strong><div class="muted small">Versi 2026.12</div></td><td>SYNC</td><td>340</td><td>18/12/2026 16:30</td></tr>
+  </tbody></table></div>
+</section>
+<section class="card" style="margin-top:16px">
+  <div class="card-header"><h2 class="card-title">Aktivitas pencarian terbaru</h2><span class="small muted">Buka audit log</span></div>
+  <div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Pengguna</th><th>Tipe</th><th>Atribut</th><th>Hasil</th></tr></thead><tbody>
+    <tr><td>19/12/2026 14:21</td><td>Operator Demo</td><td>citizen</td><td>2</td><td><span class="badge badge-success">Cocok penuh</span></td></tr>
+    <tr><td>19/12/2026 14:10</td><td>Admin Sistem</td><td>citizen</td><td>3</td><td><span class="badge badge-warning">Ambigu</span></td></tr>
+    <tr><td>19/12/2026 13:55</td><td>Operator Demo</td><td>citizen</td><td>2</td><td><span class="badge badge-muted">Tidak ditemukan</span></td></tr>
+  </tbody></table></div>
+</section>
+</main>
+<footer class="footer">PAO Semantic · Sistem informasi administrasi kependudukan berbasis ontologi</footer>
+</body></html>

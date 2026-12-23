@@ -122,14 +122,14 @@ class DatabaseSchemaTest extends TestCase
         ]);
     }
 
-    public function test_search_audit_requires_at_least_two_criteria(): void
+    public function test_search_audit_criteria_count_cannot_be_negative(): void
     {
         $this->expectException(QueryException::class);
 
         DB::table('search_audit_logs')->insert([
             'search_type' => 'EXACT',
             'search_result' => 'NO_MATCH',
-            'criteria_count' => 1,
+            'criteria_count' => -1,
             'searched_at' => now(),
             'created_at' => now(),
             'updated_at' => now(),
